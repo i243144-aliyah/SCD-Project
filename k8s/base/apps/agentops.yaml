@@ -1,0 +1,35 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: agentops
+spec:
+  selector:
+    matchLabels:
+      app: agentops
+  template:
+    metadata:
+      labels:
+        app: agentops
+    spec:
+      securityContext:
+        runAsUser: 1000
+        runAsGroup: 1000
+      containers:
+        - name: app
+          image: idea/agentops:unbuilt
+          ports:
+            - name: http
+              containerPort: 8000
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: agentops
+spec:
+  type: ClusterIP
+  selector:
+    app: agentops
+  ports:
+    - name: http
+      port: 8000
+      targetPort: http

@@ -1,0 +1,35 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: validators
+spec:
+  selector:
+    matchLabels:
+      app: validators
+  template:
+    metadata:
+      labels:
+        app: validators
+    spec:
+      securityContext:
+        runAsUser: 1000
+        runAsGroup: 1000
+      containers:
+        - name: app
+          image: idea/validators:unbuilt
+          ports:
+            - name: http
+              containerPort: 8000
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: validators
+spec:
+  type: ClusterIP
+  selector:
+    app: validators
+  ports:
+    - name: http
+      port: 8000
+      targetPort: http

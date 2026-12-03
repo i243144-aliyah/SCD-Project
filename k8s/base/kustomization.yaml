@@ -8,3 +8,51 @@ resources:
   - redis.yaml
   - network-policy.yaml
   - ../../db/init
+  - ingress.yaml
+  - apps/gateway.yaml
+  - apps/store.yaml
+  - apps/orchestrator.yaml
+  - apps/scouts.yaml
+  - apps/tool-layer.yaml
+  - apps/kb.yaml
+  - apps/analyst.yaml
+  - apps/ideation.yaml
+  - apps/validators.yaml
+  - apps/scorer.yaml
+  - apps/verdict.yaml
+  - apps/critic.yaml
+  - apps/agentops.yaml
+  - apps/ui.yaml
+patches:
+  - target:
+      kind: Deployment
+    path: app-defaults.yaml
+images:
+  - name: idea/gateway
+    newName: localhost:5000/idea/gateway
+  - name: idea/store
+    newName: localhost:5000/idea/store
+  - name: idea/orchestrator
+    newName: localhost:5000/idea/orchestrator
+  - name: idea/scouts
+    newName: localhost:5000/idea/scouts
+  - name: idea/tool-layer
+    newName: localhost:5000/idea/tool-layer
+  - name: idea/kb
+    newName: localhost:5000/idea/kb
+  - name: idea/analyst
+    newName: localhost:5000/idea/analyst
+  - name: idea/ideation
+    newName: localhost:5000/idea/ideation
+  - name: idea/validators
+    newName: localhost:5000/idea/validators
+  - name: idea/scorer
+    newName: localhost:5000/idea/scorer
+  - name: idea/verdict
+    newName: localhost:5000/idea/verdict
+  - name: idea/critic
+    newName: localhost:5000/idea/critic
+  - name: idea/agentops
+    newName: localhost:5000/idea/agentops
+  - name: idea/ui
+    newName: localhost:5000/idea/ui
