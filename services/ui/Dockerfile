@@ -5,7 +5,7 @@ RUN npm ci
 COPY services/ui/ ./
 RUN npm run build
 
-FROM nginxinc/nginx-unprivileged:1.28-alpine@sha256:7377697a821c131a924a7105fafbe7414db4e9fcc77a6f08f776f33f141ec3f8
+FROM nginx/nginx-unprivileged:1.30.8-alpine3.24@sha256:00dd7b9d89a7683b2681184cbaa9535aa98d93d3a138ddd9ad323a16f000e35c
 COPY --from=build /app/dist/ /usr/share/nginx/html/
 COPY services/ui/nginx.conf /etc/nginx/conf.d/default.conf
 COPY services/ui/runtime-config.sh /docker-entrypoint.d/40-runtime-config.sh
