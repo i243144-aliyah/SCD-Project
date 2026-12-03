@@ -6,3 +6,4 @@
 | 2026-12-03 | Codex CLI | P01 implement and test the shared ideacommon package and verify Ollama structured output | (human to fill) | (human to fill) |
 | 2026-12-03 | Codex CLI | Diagnose the P01 Ollama smoke HTTP 500 and surface the server response | (human to fill) | (human to fill) |
 | 2026-12-03 | Codex CLI | P02 create the local Docker Compose stack and backend service generator, then verify the stack and a disposable service | (human to fill) | (human to fill) |
+| 2026-12-03 | Codex CLI | P03 provision and verify the Calico cluster, image registry, database, cache, and host Ollama route | (human to fill) | (human to fill) |
