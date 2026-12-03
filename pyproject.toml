@@ -1,0 +1,14 @@
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+namespace_packages = true
+explicit_package_bases = true
+files = ["libs", "services"]
+
+[tool.pytest.ini_options]
+asyncio_default_fixture_loop_scope = "fixture-scope"
+markers = ["integration: requires external services"]
