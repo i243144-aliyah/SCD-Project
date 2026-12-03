@@ -116,7 +116,14 @@ async def test_provider_transport_failure() -> None:
 async def test_ollama_smoke() -> None:
     settings = load_settings().model_copy(update={"llm_provider": "ollama"})
     async with LLMClient(settings) as client:
-        result = await client.complete(MESSAGES, schema=Answer, model=MODEL)
+        try:
+            result = await client.complete(MESSAGES, schema=Answer, model=MODEL)
+        except httpx.HTTPStatusError as exc:
+            pytest.fail(
+                f"Ollama chat returned HTTP {exc.response.status_code} for {MODEL}. "
+                f"Response body: {exc.response.text[:1000]!r}",
+                pytrace=False,
+            )
     parsed = result.parsed
     assert isinstance(parsed, Answer)
     print(f"Ollama parsed result: {parsed.model_dump()}")

@@ -5,6 +5,7 @@ VENV_PYTHON := .venv/bin/python
 venv:
 	python3.12 -m venv .venv
 	$(VENV_PYTHON) -m pip install -r requirements-dev.txt
+	$(VENV_PYTHON) -m pip install --no-build-isolation -e libs/ideacommon
 
 lint:
 	$(VENV_PYTHON) -m ruff check .
