@@ -4,6 +4,7 @@ anyio==4.16.0
 ast_serialize==0.13.1
 attrs==26.1.0
 certifi==2026.11.20
+click==8.5.1
 fastapi==0.165.0
 h11==0.16.0
 httpcore==1.0.9
@@ -38,4 +39,5 @@ types-jsonschema==4.26.0.20261006
 types-PyYAML==6.0.12.20261122
 typing-inspection==0.4.5
 typing_extensions==4.16.0
+uvicorn==0.55.0
 wheel==0.48.0
