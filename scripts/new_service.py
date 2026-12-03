@@ -45,7 +45,9 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
 
 def create_app() -> FastAPI:
     settings = load_settings()
-    app = FastAPI(title=SERVICE_NAME, lifespan=lifespan)
+    app = FastAPI(
+        title=SERVICE_NAME, lifespan=lifespan, docs_url=None, redoc_url=None, openapi_url=None,
+    )
     install_error_handlers(app)
     install_metrics(app)
     app.include_router(

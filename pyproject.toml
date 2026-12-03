@@ -11,6 +11,6 @@ mypy_path = ["libs/ideacommon"]
 
 [tool.pytest.ini_options]
 asyncio_default_fixture_loop_scope = "fixture-scope"
-addopts = "-m 'not integration'"
+addopts = "--import-mode=importlib -m 'not integration'"
 pythonpath = ["."]
 markers = ["integration: requires external services"]

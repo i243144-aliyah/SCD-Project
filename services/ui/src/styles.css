@@ -1,0 +1,58 @@
+:root {
+  font-family: "Segoe UI", system-ui, sans-serif;
+  color: #172535;
+  background: #edf3f8;
+  line-height: 1.5;
+}
+
+body {
+  margin: 0;
+  min-width: 16rem;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+}
+
+.status-panel {
+  box-sizing: border-box;
+  width: min(32rem, calc(100vw - 2rem));
+  padding: clamp(1.5rem, 5vw, 3rem);
+  border: 1px solid #cbd7e3;
+  border-radius: 1rem;
+  background: #fff;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(2rem, 7vw, 3rem);
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+}
+
+.gateway-status {
+  display: inline-flex;
+  gap: 0.625rem;
+  align-items: center;
+  margin: 1.5rem 0 0;
+  padding: 0.45rem 0.875rem;
+  border-radius: 0.5rem;
+  color: #364b60;
+  background: #eff3f8;
+}
+
+.gateway-status[data-state="ready"] {
+  color: #145942;
+  background: #e4f6ec;
+}
+
+.gateway-status[data-state="unavailable"] {
+  color: #8a2c2c;
+  background: #fcecec;
+}
+
+.status-indicator {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: currentColor;
+}

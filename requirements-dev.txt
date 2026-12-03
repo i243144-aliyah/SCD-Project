@@ -21,6 +21,8 @@ packaging==26.4
 pathspec==1.1.1
 pluggy==1.7.0
 prometheus_client==0.26.0
+psycopg==3.3.9
+psycopg-binary==3.3.9
 pydantic==2.14.4
 pydantic-settings==2.16.4
 pydantic_core==2.50.5
@@ -29,6 +31,7 @@ pytest==9.2.0
 pytest-asyncio==1.5.0
 python-dotenv==1.2.4
 PyYAML==6.0.4
+redis==8.2.0
 referencing==0.37.0
 respx==0.23.1
 rpds-py==2026.9.1

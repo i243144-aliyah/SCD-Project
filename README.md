@@ -51,10 +51,12 @@ different reachable IPv4 address.
 ```sh
 scripts/cluster_up.sh
 scripts/make_secrets.sh
-kubectl --context idea-validator apply -k k8s/base
 kubectl --context idea-validator apply -f "$(scripts/render_ollama_host.sh)"
-scripts/ollama_check.sh
 ```
+
+Follow the [walking skeleton runbook](docs/runbook.md) to deploy the tagged
+images along with Postgres and Redis. After deployment, run
+`scripts/ollama_check.sh` to verify the host Ollama route.
 
 Run `scripts/registry_forward.sh` in a separate terminal while pushing.
 `scripts/build_images.sh --push [service...]` builds and delivers images.
