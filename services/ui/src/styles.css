@@ -56,3 +56,58 @@ h1 {
   border-radius: 50%;
   background: currentColor;
 }
+
+.status-panel {
+  margin-block: 2rem;
+}
+
+form, section {
+  margin-top: 1.5rem;
+}
+
+label {
+  display: block;
+  margin-bottom: 0.375rem;
+  font-weight: 600;
+}
+
+textarea {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 6rem;
+  padding: 0.65rem;
+  border: 1px solid #94a9be;
+  border-radius: 0.5rem;
+  color: inherit;
+  font: inherit;
+  resize: vertical;
+}
+
+button {
+  margin-top: 0.75rem;
+  padding: 0.55rem 1rem;
+  border: 0;
+  border-radius: 0.5rem;
+  background: #1c4365;
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+h2 {
+  margin-bottom: 0.5rem;
+  font-size: 1.15rem;
+}
+
+pre {
+  max-height: 20rem;
+  overflow: auto;
+  padding: 0.75rem;
+  border-radius: 0.5rem;
+  background: #eff3f8;
+}

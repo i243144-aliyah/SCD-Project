@@ -88,6 +88,8 @@ WORKDIR /app
 COPY services/{service}/requirements.txt .
 COPY libs/ideacommon/ ./libs/ideacommon/
 COPY config/pricing.yaml ./config/pricing.yaml
+ARG PIP_INDEX_URL
+ARG PIP_TRUSTED_HOST
 RUN pip install --no-cache-dir --prefix=/install -r requirements.txt ./libs/ideacommon
 
 FROM {image}

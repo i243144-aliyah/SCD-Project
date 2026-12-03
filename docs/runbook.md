@@ -28,3 +28,13 @@ kubectl --context idea-validator -n ingress-nginx port-forward service/ingress-n
 Open `http://127.0.0.1:8080/` and look for **Gateway ready**. The UI reads its
 API address from `/config.js` at runtime. Ingress routes `/api/ready` to the
 gateway's `/ready`. Stop the port forward with Ctrl+C when finished.
+
+## Thin-slice validation
+
+After deploying the thin slice, `scripts/e2e_smoke.sh` starts a validation
+through ingress and checks the final verdict and streamed completion. For the
+browser check, use the same port forward above, enter an idea, and press
+**Validate**. The event list shows `run_started`, `verdict`, and `done`.
+The run uses the example portfolio verdict. To correlate a smoke run with
+its service traces, filter `kubectl --context idea-validator -n idea-validator
+logs deployment/agentops` by the run ID printed by the script.

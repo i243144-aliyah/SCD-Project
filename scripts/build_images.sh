@@ -33,12 +33,19 @@ if (( ${#services[@]} == 0 )); then
     exit 0
 fi
 
+pip_args=()
+for variable in PIP_INDEX_URL PIP_TRUSTED_HOST; do
+    if [[ -n ${!variable:-} ]]; then
+        pip_args+=(--build-arg "$variable")
+    fi
+done
+
 for service in "${services[@]}"; do
     image="idea/$service:$tag"
     log="/tmp/build-$service.log"
     temporary=$(mktemp "/tmp/build-$service.XXXXXX")
     status=0
-    timeout 300 docker build --build-arg "GIT_SHA=$sha" \
+    timeout 600 docker build --build-arg "GIT_SHA=$sha" "${pip_args[@]}" \
         -t "$image" -f "services/$service/Dockerfile" . > "$temporary" 2>&1 || status=$?
     mv -fT -- "$temporary" "$log"
     tail -n 10 -- "$log"

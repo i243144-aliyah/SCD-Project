@@ -10,6 +10,8 @@ from ideacommon.health import make_health_router
 from ideacommon.logging import configure_logging
 from ideacommon.metrics import install_metrics
 
+from .routes.verdict import verdict_router
+
 SERVICE_NAME = "verdict"
 MODULE_ID = "M11"
 
@@ -30,6 +32,7 @@ def create_app() -> FastAPI:
     app.include_router(
         make_health_router(SERVICE_NAME, settings=settings, module_id=MODULE_ID),
     )
+    app.include_router(verdict_router(settings))
     return app
 
 

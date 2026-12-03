@@ -3,6 +3,7 @@
 from datetime import UTC, date, datetime
 from enum import StrEnum
 from typing import Annotated, Literal
+from uuid import UUID
 
 from pydantic import BaseModel, Field, HttpUrl, JsonValue, StringConstraints, model_validator
 
@@ -228,6 +229,25 @@ class RunEvent(BaseModel):
     type: EventType
     data: dict[str, JsonValue] = Field(default_factory=dict)
     ts: datetime = Field(default_factory=utc_now)
+
+
+class ValidateRequest(BaseModel):
+    idea_text: Annotated[str, StringConstraints(max_length=5000, pattern=r"\S")]
+    profile: Profile
+
+
+class RunCreate(ValidateRequest):
+    kind: Literal["validate"]
+
+
+class RunState(BaseModel):
+    run_id: UUID
+    status: Literal["running", "done", "error"]
+    verdict: Verdict | None = None
+
+
+class VerdictRequest(BaseModel):
+    run_id: UUID
 
 
 class ApprovalRequest(BaseModel):
