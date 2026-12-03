@@ -10,3 +10,4 @@
 | 2026-12-03 | Codex CLI | P04 build and deploy the walking skeleton, including backend readiness, the React UI and ingress smoke checks | (human to fill) | (human to fill) |
 | 2026-12-03 | Codex CLI | P05 connect gateway, orchestrator, Redis SSE, the worked-example verdict, AgentOps, and UI, then verify on Kubernetes | (human to fill) | (human to fill) |
 | 2026-12-03 | Codex CLI | P06 add and locally verify the pull-request checks and collaboration templates | (human to fill) | (human to fill) |
+| 2026-12-03 | Codex CLI | Diagnose PR 7 manifest checksum failures and add verified release-download fallback | (human to fill) | (human to fill) |

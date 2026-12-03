@@ -102,12 +102,32 @@ jobs:
       - name: Download pinned validators
         working-directory: ${{ runner.temp }}
         run: |
-          curl -fsS --max-time 240 -O https://github.com/kubernetes-sigs/kustomize/releases/download/kustomize/v5.8.1/kustomize_v5.8.1_linux_amd64.tar.gz
-          curl -fsS --max-time 240 -O https://github.com/yannh/kubeconform/releases/download/v0.8.0/kubeconform-linux-amd64.tar.gz
-          sha256sum --check <<'SUMS'
-          029a7f0f4e1932c52a0476cf02a0fd855c0bb85694b82c338fc648dcb53a819d  kustomize_v5.8.1_linux_amd64.tar.gz
-          9bc2bffbf71f261128533edaf912153948b7ff238f9a531ae6d34466ec287883  kubeconform-linux-amd64.tar.gz
-          SUMS
+          download_verified() {
+            local name=$1 expected=$2 release_url=$3 asset_url=$4 url
+            local nonce="${GITHUB_RUN_ID:-local}-${GITHUB_RUN_ATTEMPT:-1}-$(date +%s)"
+            for url in "$release_url" "$asset_url"; do
+              if curl -fsSL --compressed --retry 2 --max-time 240 \
+                -H 'Accept: application/octet-stream' -H 'Cache-Control: no-cache' \
+                -o "$name" "$url?download=$nonce"; then
+                if printf '%s  %s\n' "$expected" "$name" | sha256sum --check; then
+                  return 0
+                fi
+                printf 'Received %s bytes with SHA-256 ' "$(wc -c < "$name")" >&2
+                sha256sum "$name" >&2
+              fi
+            done
+            printf 'Could not download a verified archive for %s\n' "$name" >&2
+            return 1
+          }
+
+          download_verified kustomize_v5.8.1_linux_amd64.tar.gz \
+            029a7f0f4e1932c52a0476cf02a0fd855c0bb85694b82c338fc648dcb53a819d \
+            https://github.com/kubernetes-sigs/kustomize/releases/download/kustomize/v5.8.1/kustomize_v5.8.1_linux_amd64.tar.gz \
+            https://api.github.com/repos/kubernetes-sigs/kustomize/releases/assets/353160972
+          download_verified kubeconform-linux-amd64.tar.gz \
+            9bc2bffbf71f261128533edaf912153948b7ff238f9a531ae6d34466ec287883 \
+            https://github.com/yannh/kubeconform/releases/download/v0.8.0/kubeconform-linux-amd64.tar.gz \
+            https://api.github.com/repos/yannh/kubeconform/releases/assets/438612666
           tar -xzf kustomize_v5.8.1_linux_amd64.tar.gz kustomize
           tar -xzf kubeconform-linux-amd64.tar.gz kubeconform
           printf '%s\n' "$RUNNER_TEMP" >> "$GITHUB_PATH"
