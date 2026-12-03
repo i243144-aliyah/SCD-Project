@@ -37,6 +37,7 @@ class Settings(BaseSettings):
     producthunt_token: SecretStr | None = None
     http_user_agent: str | None = None
     git_sha: str = "unknown"
+    cors_allowed_origins: str = ""
 
     llm_timeout_seconds: PositiveFloat = 180
     llm_replay_mode: Literal["record", "replay"] = "replay"

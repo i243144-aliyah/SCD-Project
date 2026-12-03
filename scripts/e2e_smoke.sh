@@ -1,0 +1,78 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+if [[ $# -gt 1 ]]; then
+    printf '%s\n' 'Usage: scripts/e2e_smoke.sh [ingress-base-url]' >&2
+    exit 1
+fi
+
+base=${1:-}
+forward_pid=
+forward_log=
+cleanup() {
+    if [[ -n $forward_pid ]]; then
+        kill "$forward_pid" 2>/dev/null || true
+        wait "$forward_pid" 2>/dev/null || true
+    fi
+    if [[ -n $forward_log ]]; then
+        rm -f -- "$forward_log"
+    fi
+}
+trap cleanup EXIT
+
+if [[ -z $base ]]; then
+    forward_log=$(mktemp)
+    kubectl --context idea-validator -n ingress-nginx port-forward --address 127.0.0.1 \
+        service/ingress-nginx-controller :80 > "$forward_log" 2>&1 &
+    forward_pid=$!
+    for ((attempt = 0; attempt < 40; attempt++)); do
+        address=$(sed -n 's/^Forwarding from \(127\.0\.0\.1:[0-9]*\) -> .*/\1/p' "$forward_log")
+        if [[ -n $address ]]; then
+            base="http://$address"
+            break
+        fi
+        if ! kill -0 "$forward_pid" 2>/dev/null; then break; fi
+        sleep 0.25
+    done
+    if [[ -z $base ]]; then
+        cat "$forward_log" >&2
+        exit 1
+    fi
+fi
+
+api="${base%/}/api"
+started=$(curl -fsS --max-time 12 -H 'Content-Type: application/json' "$api/validate" --data-binary @- <<'JSON'
+{
+  "idea_text": "A portfolio planner for students",
+  "profile": {
+    "user_id": "smoke", "skills": ["python"], "hours_per_week": 10, "weeks_available": 12,
+    "team_size": 2, "compute": "laptop", "goal": "portfolio", "interests": []
+  }
+}
+JSON
+)
+run_id=$(jq -er '.run_id | select(type == "string" and length > 0)' <<< "$started")
+printf 'Run %s accepted through ingress\n' "$run_id"
+
+state=
+for ((attempt = 0; attempt < 30; attempt++)); do
+    state=$(curl -fsS --max-time 5 "$api/runs/$run_id")
+    status=$(jq -er '.status' <<< "$state")
+    if [[ $status == done || $status == error ]]; then break; fi
+    sleep 1
+done
+jq -e --arg run_id "$run_id" '
+    .status == "done" and .run_id == $run_id
+    and .verdict.run_id == $run_id and .verdict.verdict == "GO" and .verdict.score == 70.5
+' <<< "$state" >/dev/null || { printf 'FAIL run status: %s\n' "$state" >&2; exit 1; }
+
+events=$(curl -fsS --no-buffer --max-time 15 -H 'Accept: text/event-stream' "$api/runs/$run_id/events")
+sed -n 's/^event: /SSE /p' <<< "$events"
+grep -Fxq 'event: done' <<< "$events"
+sed -n 's/^data: //p' <<< "$events" |
+    jq -es --arg run_id "$run_id" '
+        map(.type) == ["run_started", "verdict", "done"]
+        and all(.[]; .run_id == $run_id)
+        and .[1].data.verdict == "GO"
+    ' >/dev/null
+printf '%s\n' 'PASS verdict GO 70.5 and SSE done'

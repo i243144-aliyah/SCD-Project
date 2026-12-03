@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import ValidationForm from "./ValidationForm";
 
 declare global {
   interface Window {
@@ -48,6 +49,7 @@ export default function App() {
         <span aria-hidden="true" className="status-indicator" />
         {statusText[status]}
       </p>
+      <ValidationForm />
     </main>
   );
 }
