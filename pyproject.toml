@@ -7,8 +7,9 @@ python_version = "3.12"
 strict = true
 namespace_packages = true
 explicit_package_bases = true
-files = ["libs", "services"]
+mypy_path = ["libs/ideacommon"]
 
 [tool.pytest.ini_options]
 asyncio_default_fixture_loop_scope = "fixture-scope"
+addopts = "-m 'not integration'"
 markers = ["integration: requires external services"]

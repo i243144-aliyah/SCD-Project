@@ -1,0 +1,27 @@
+{
+  "properties": {
+    "T_go": {
+      "default": 70,
+      "maximum": 100,
+      "minimum": 0,
+      "title": "T Go",
+      "type": "number"
+    },
+    "T_no": {
+      "default": 50,
+      "maximum": 100,
+      "minimum": 0,
+      "title": "T No",
+      "type": "number"
+    },
+    "floor": {
+      "default": 1.5,
+      "maximum": 5,
+      "minimum": 0,
+      "title": "Floor",
+      "type": "number"
+    }
+  },
+  "title": "Thresholds",
+  "type": "object"
+}

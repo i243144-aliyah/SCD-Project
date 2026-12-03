@@ -1,0 +1,570 @@
+{
+  "$defs": {
+    "Dimension": {
+      "enum": [
+        "demand_pain",
+        "competition",
+        "differentiation",
+        "feasibility",
+        "risk",
+        "learning"
+      ],
+      "title": "Dimension",
+      "type": "string"
+    },
+    "DimensionScore": {
+      "properties": {
+        "abstained": {
+          "default": false,
+          "title": "Abstained",
+          "type": "boolean"
+        },
+        "confidence": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Confidence",
+          "type": "number"
+        },
+        "dimension": {
+          "$ref": "#/$defs/Dimension"
+        },
+        "evidence_ids": {
+          "items": {
+            "pattern": "^card_[0-9a-f]{8}#c\\d+$",
+            "type": "string"
+          },
+          "title": "Evidence Ids",
+          "type": "array"
+        },
+        "extras": {
+          "additionalProperties": {
+            "$ref": "#/$defs/JsonValue"
+          },
+          "title": "Extras",
+          "type": "object"
+        },
+        "features": {
+          "additionalProperties": {
+            "$ref": "#/$defs/JsonValue"
+          },
+          "title": "Features",
+          "type": "object"
+        },
+        "model": {
+          "title": "Model",
+          "type": "string"
+        },
+        "reason": {
+          "title": "Reason",
+          "type": "string"
+        },
+        "rubric_version": {
+          "title": "Rubric Version",
+          "type": "string"
+        },
+        "score": {
+          "maximum": 5,
+          "minimum": 0,
+          "title": "Score",
+          "type": "number"
+        }
+      },
+      "required": [
+        "dimension",
+        "score",
+        "confidence",
+        "evidence_ids",
+        "features",
+        "reason",
+        "rubric_version",
+        "model"
+      ],
+      "title": "DimensionScore",
+      "type": "object"
+    },
+    "Gates": {
+      "properties": {
+        "duplicate": {
+          "default": "not_run",
+          "enum": [
+            "pass",
+            "fail",
+            "not_run"
+          ],
+          "title": "Duplicate",
+          "type": "string"
+        },
+        "evidence": {
+          "default": "not_run",
+          "enum": [
+            "pass",
+            "fail",
+            "not_run"
+          ],
+          "title": "Evidence",
+          "type": "string"
+        },
+        "feasibility": {
+          "default": "not_run",
+          "enum": [
+            "pass",
+            "fail",
+            "not_run"
+          ],
+          "title": "Feasibility",
+          "type": "string"
+        },
+        "risk": {
+          "default": "not_run",
+          "enum": [
+            "pass",
+            "fail",
+            "not_run"
+          ],
+          "title": "Risk",
+          "type": "string"
+        }
+      },
+      "title": "Gates",
+      "type": "object"
+    },
+    "GoChange": {
+      "properties": {
+        "change": {
+          "title": "Change",
+          "type": "string"
+        },
+        "delta": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Delta"
+        },
+        "dimension": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Dimension"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "new_score": {
+          "anyOf": [
+            {
+              "maximum": 100,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "New Score"
+        },
+        "new_verdict": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/VerdictLabel"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "stable_after": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Stable After"
+        }
+      },
+      "required": [
+        "change"
+      ],
+      "title": "GoChange",
+      "type": "object"
+    },
+    "JsonValue": {},
+    "Sensitivity": {
+      "properties": {
+        "flipped": {
+          "minimum": 0,
+          "title": "Flipped",
+          "type": "integer"
+        },
+        "flips": {
+          "items": {
+            "$ref": "#/$defs/SensitivityFlip"
+          },
+          "title": "Flips",
+          "type": "array"
+        },
+        "runs": {
+          "minimum": 0,
+          "title": "Runs",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "runs",
+        "flipped"
+      ],
+      "title": "Sensitivity",
+      "type": "object"
+    },
+    "SensitivityFlip": {
+      "properties": {
+        "adjustment": {
+          "title": "Adjustment",
+          "type": "number"
+        },
+        "dimension": {
+          "$ref": "#/$defs/Dimension"
+        },
+        "kind": {
+          "enum": [
+            "weight",
+            "score"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "verdict": {
+          "$ref": "#/$defs/VerdictLabel"
+        }
+      },
+      "required": [
+        "dimension",
+        "adjustment",
+        "verdict",
+        "kind"
+      ],
+      "title": "SensitivityFlip",
+      "type": "object"
+    },
+    "Stability": {
+      "enum": [
+        "STABLE",
+        "BORDERLINE"
+      ],
+      "title": "Stability",
+      "type": "string"
+    },
+    "Thresholds": {
+      "properties": {
+        "T_go": {
+          "default": 70,
+          "maximum": 100,
+          "minimum": 0,
+          "title": "T Go",
+          "type": "number"
+        },
+        "T_no": {
+          "default": 50,
+          "maximum": 100,
+          "minimum": 0,
+          "title": "T No",
+          "type": "number"
+        },
+        "floor": {
+          "default": 1.5,
+          "maximum": 5,
+          "minimum": 0,
+          "title": "Floor",
+          "type": "number"
+        }
+      },
+      "title": "Thresholds",
+      "type": "object"
+    },
+    "VerdictLabel": {
+      "enum": [
+        "GO",
+        "PIVOT",
+        "NO-GO",
+        "INSUFFICIENT_EVIDENCE"
+      ],
+      "title": "VerdictLabel",
+      "type": "string"
+    },
+    "VerdictVersions": {
+      "properties": {
+        "config_hash": {
+          "title": "Config Hash",
+          "type": "string"
+        },
+        "engine_version": {
+          "title": "Engine Version",
+          "type": "string"
+        },
+        "profile_version": {
+          "minimum": 1,
+          "title": "Profile Version",
+          "type": "integer"
+        },
+        "rubric_set_version": {
+          "title": "Rubric Set Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "engine_version",
+        "rubric_set_version",
+        "profile_version",
+        "config_hash"
+      ],
+      "title": "VerdictVersions",
+      "type": "object"
+    },
+    "Weights": {
+      "properties": {
+        "competition": {
+          "maximum": 100,
+          "minimum": 0,
+          "title": "Competition",
+          "type": "number"
+        },
+        "demand_pain": {
+          "maximum": 100,
+          "minimum": 0,
+          "title": "Demand Pain",
+          "type": "number"
+        },
+        "differentiation": {
+          "maximum": 100,
+          "minimum": 0,
+          "title": "Differentiation",
+          "type": "number"
+        },
+        "feasibility": {
+          "maximum": 100,
+          "minimum": 0,
+          "title": "Feasibility",
+          "type": "number"
+        },
+        "learning": {
+          "maximum": 100,
+          "minimum": 0,
+          "title": "Learning",
+          "type": "number"
+        },
+        "risk": {
+          "maximum": 100,
+          "minimum": 0,
+          "title": "Risk",
+          "type": "number"
+        }
+      },
+      "required": [
+        "demand_pain",
+        "competition",
+        "differentiation",
+        "feasibility",
+        "risk",
+        "learning"
+      ],
+      "title": "Weights",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "blockers": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Blockers",
+      "type": "array"
+    },
+    "confidence": {
+      "anyOf": [
+        {
+          "maximum": 1,
+          "minimum": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Confidence"
+    },
+    "duplicate_product": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Duplicate Product"
+    },
+    "failed_gate": {
+      "anyOf": [
+        {
+          "enum": [
+            "evidence",
+            "feasibility",
+            "risk",
+            "duplicate"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Failed Gate"
+    },
+    "gate_details": {
+      "additionalProperties": {
+        "$ref": "#/$defs/JsonValue"
+      },
+      "title": "Gate Details",
+      "type": "object"
+    },
+    "gates": {
+      "$ref": "#/$defs/Gates"
+    },
+    "hours_gap": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Hours Gap"
+    },
+    "idea_id": {
+      "title": "Idea Id",
+      "type": "string"
+    },
+    "missing": {
+      "items": {
+        "$ref": "#/$defs/Dimension"
+      },
+      "title": "Missing",
+      "type": "array"
+    },
+    "run_id": {
+      "title": "Run Id",
+      "type": "string"
+    },
+    "score": {
+      "anyOf": [
+        {
+          "maximum": 100,
+          "minimum": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Score"
+    },
+    "scores": {
+      "items": {
+        "$ref": "#/$defs/DimensionScore"
+      },
+      "title": "Scores",
+      "type": "array"
+    },
+    "sensitivity": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Sensitivity"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "stability": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Stability"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "thresholds": {
+      "$ref": "#/$defs/Thresholds"
+    },
+    "verdict": {
+      "$ref": "#/$defs/VerdictLabel"
+    },
+    "version": {
+      "minimum": 1,
+      "title": "Version",
+      "type": "integer"
+    },
+    "versions": {
+      "$ref": "#/$defs/VerdictVersions"
+    },
+    "weakest_dimension": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Dimension"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "weights": {
+      "$ref": "#/$defs/Weights"
+    },
+    "what_would_make_go": {
+      "items": {
+        "$ref": "#/$defs/GoChange"
+      },
+      "title": "What Would Make Go",
+      "type": "array"
+    }
+  },
+  "required": [
+    "idea_id",
+    "version",
+    "run_id",
+    "verdict",
+    "gates",
+    "weights",
+    "thresholds",
+    "scores",
+    "versions"
+  ],
+  "title": "Verdict",
+  "type": "object"
+}

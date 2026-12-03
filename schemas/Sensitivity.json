@@ -1,0 +1,81 @@
+{
+  "$defs": {
+    "Dimension": {
+      "enum": [
+        "demand_pain",
+        "competition",
+        "differentiation",
+        "feasibility",
+        "risk",
+        "learning"
+      ],
+      "title": "Dimension",
+      "type": "string"
+    },
+    "SensitivityFlip": {
+      "properties": {
+        "adjustment": {
+          "title": "Adjustment",
+          "type": "number"
+        },
+        "dimension": {
+          "$ref": "#/$defs/Dimension"
+        },
+        "kind": {
+          "enum": [
+            "weight",
+            "score"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "verdict": {
+          "$ref": "#/$defs/VerdictLabel"
+        }
+      },
+      "required": [
+        "dimension",
+        "adjustment",
+        "verdict",
+        "kind"
+      ],
+      "title": "SensitivityFlip",
+      "type": "object"
+    },
+    "VerdictLabel": {
+      "enum": [
+        "GO",
+        "PIVOT",
+        "NO-GO",
+        "INSUFFICIENT_EVIDENCE"
+      ],
+      "title": "VerdictLabel",
+      "type": "string"
+    }
+  },
+  "properties": {
+    "flipped": {
+      "minimum": 0,
+      "title": "Flipped",
+      "type": "integer"
+    },
+    "flips": {
+      "items": {
+        "$ref": "#/$defs/SensitivityFlip"
+      },
+      "title": "Flips",
+      "type": "array"
+    },
+    "runs": {
+      "minimum": 0,
+      "title": "Runs",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "runs",
+    "flipped"
+  ],
+  "title": "Sensitivity",
+  "type": "object"
+}

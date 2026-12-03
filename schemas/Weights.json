@@ -1,0 +1,50 @@
+{
+  "properties": {
+    "competition": {
+      "maximum": 100,
+      "minimum": 0,
+      "title": "Competition",
+      "type": "number"
+    },
+    "demand_pain": {
+      "maximum": 100,
+      "minimum": 0,
+      "title": "Demand Pain",
+      "type": "number"
+    },
+    "differentiation": {
+      "maximum": 100,
+      "minimum": 0,
+      "title": "Differentiation",
+      "type": "number"
+    },
+    "feasibility": {
+      "maximum": 100,
+      "minimum": 0,
+      "title": "Feasibility",
+      "type": "number"
+    },
+    "learning": {
+      "maximum": 100,
+      "minimum": 0,
+      "title": "Learning",
+      "type": "number"
+    },
+    "risk": {
+      "maximum": 100,
+      "minimum": 0,
+      "title": "Risk",
+      "type": "number"
+    }
+  },
+  "required": [
+    "demand_pain",
+    "competition",
+    "differentiation",
+    "feasibility",
+    "risk",
+    "learning"
+  ],
+  "title": "Weights",
+  "type": "object"
+}

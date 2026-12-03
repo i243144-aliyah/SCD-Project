@@ -1,0 +1,54 @@
+{
+  "$defs": {
+    "Dimension": {
+      "enum": [
+        "demand_pain",
+        "competition",
+        "differentiation",
+        "feasibility",
+        "risk",
+        "learning"
+      ],
+      "title": "Dimension",
+      "type": "string"
+    },
+    "VerdictLabel": {
+      "enum": [
+        "GO",
+        "PIVOT",
+        "NO-GO",
+        "INSUFFICIENT_EVIDENCE"
+      ],
+      "title": "VerdictLabel",
+      "type": "string"
+    }
+  },
+  "properties": {
+    "adjustment": {
+      "title": "Adjustment",
+      "type": "number"
+    },
+    "dimension": {
+      "$ref": "#/$defs/Dimension"
+    },
+    "kind": {
+      "enum": [
+        "weight",
+        "score"
+      ],
+      "title": "Kind",
+      "type": "string"
+    },
+    "verdict": {
+      "$ref": "#/$defs/VerdictLabel"
+    }
+  },
+  "required": [
+    "dimension",
+    "adjustment",
+    "verdict",
+    "kind"
+  ],
+  "title": "SensitivityFlip",
+  "type": "object"
+}

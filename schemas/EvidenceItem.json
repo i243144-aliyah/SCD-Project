@@ -1,0 +1,44 @@
+{
+  "properties": {
+    "card_id": {
+      "pattern": "^card_[0-9a-f]{8}$",
+      "title": "Card Id",
+      "type": "string"
+    },
+    "evidence_id": {
+      "pattern": "^card_[0-9a-f]{8}#c\\d+$",
+      "title": "Evidence Id",
+      "type": "string"
+    },
+    "quote": {
+      "title": "Quote",
+      "type": "string"
+    },
+    "retrieved_at": {
+      "format": "date-time",
+      "title": "Retrieved At",
+      "type": "string"
+    },
+    "source": {
+      "title": "Source",
+      "type": "string"
+    },
+    "url": {
+      "format": "uri",
+      "maxLength": 2083,
+      "minLength": 1,
+      "title": "Url",
+      "type": "string"
+    }
+  },
+  "required": [
+    "evidence_id",
+    "card_id",
+    "quote",
+    "source",
+    "url",
+    "retrieved_at"
+  ],
+  "title": "EvidenceItem",
+  "type": "object"
+}
