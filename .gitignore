@@ -16,3 +16,5 @@ coverage/
 *.gguf
 /eval/results/*.json
 !/eval/results/.gitkeep
+
+/k8s/base/ollama-host.generated.yaml

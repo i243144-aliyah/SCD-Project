@@ -38,4 +38,31 @@ defaults to 8000. The container listens on port 8000. Run
 `scripts/build_images.sh [service...]` from the repository to build the service
 images. Build logs are written to `/tmp/build-<service>.log`.
 
+## Local Kubernetes foundation
+
+Run `make venv` and set `POSTGRES_PASSWORD` and `JWT_SECRET` in the ignored
+`.env` file. The project uses the `idea-validator` minikube profile and
+namespace. Start Ollama on the host with `OLLAMA_HOST=0.0.0.0` and both required
+models installed. The renderer uses the IPv4 address returned by
+`getent hosts host.minikube.internal` inside the node, with the Docker bridge
+gateway as fallback. Set `OLLAMA_HOST_IP` for rendering if the host needs a
+different reachable IPv4 address.
+
+```sh
+scripts/cluster_up.sh
+scripts/make_secrets.sh
+kubectl --context idea-validator apply -k k8s/base
+kubectl --context idea-validator apply -f "$(scripts/render_ollama_host.sh)"
+scripts/ollama_check.sh
+```
+
+Run `scripts/registry_forward.sh` in a separate terminal while pushing.
+`scripts/build_images.sh --push [service...]` builds and delivers images.
+Use `localhost:5000/idea/<service>:<tag>` with `imagePullPolicy: IfNotPresent`
+in pod specs. Include the `-dirty` suffix when the build reports it.
+To deliver an image already built, run `scripts/push_images.sh idea/<service>:<tag>`.
+The script falls back to loading the same registry-qualified image name into
+minikube when the push fails. Use `--load` to select that path explicitly.
+Stop the port forward with Ctrl+C when the upload finishes.
+
 <!-- TODO(P00): Document how to start the application once services are available. -->

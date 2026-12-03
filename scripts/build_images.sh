@@ -9,6 +9,11 @@ if [[ -n $(git --no-optional-locks status --porcelain) ]]; then
     tag="$sha-dirty"
 fi
 
+push=false
+if [[ ${1:-} == --push ]]; then
+    push=true
+    shift
+fi
 services=("$@")
 if (( ${#services[@]} == 0 )); then
     for dockerfile in services/*/Dockerfile; do
@@ -42,4 +47,7 @@ for service in "${services[@]}"; do
         exit "$status"
     fi
     printf 'Built %s (log %s)\n' "$image" "$log"
+    if "$push"; then
+        scripts/push_images.sh "$image"
+    fi
 done
