@@ -1,0 +1,47 @@
+{
+  "properties": {
+    "action": {
+      "title": "Action",
+      "type": "string"
+    },
+    "estimated_cost_usd": {
+      "default": 0,
+      "minimum": 0,
+      "title": "Estimated Cost Usd",
+      "type": "number"
+    },
+    "estimated_pages": {
+      "default": 0,
+      "minimum": 0,
+      "title": "Estimated Pages",
+      "type": "integer"
+    },
+    "estimated_steps": {
+      "default": 0,
+      "minimum": 0,
+      "title": "Estimated Steps",
+      "type": "integer"
+    },
+    "estimated_tokens": {
+      "default": 0,
+      "minimum": 0,
+      "title": "Estimated Tokens",
+      "type": "integer"
+    },
+    "reason": {
+      "title": "Reason",
+      "type": "string"
+    },
+    "run_id": {
+      "title": "Run Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "run_id",
+    "action",
+    "reason"
+  ],
+  "title": "ApprovalRequest",
+  "type": "object"
+}

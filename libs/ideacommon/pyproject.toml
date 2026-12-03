@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools==84.2.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ideacommon"
+version = "0.1.0"
+description = "Shared contracts and clients for Idea Generator with Go / No-Go"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi==0.165.0",
+    "httpx==0.29.0",
+    "jsonschema==4.26.0",
+    "prometheus-client==0.26.0",
+    "pydantic==2.14.4",
+    "pydantic-settings==2.16.4",
+    "PyYAML==6.0.4",
+    "starlette==1.10.0",
+]
+
+[tool.setuptools.packages.find]
+include = ["ideacommon"]
+
+[tool.setuptools.package-data]
+ideacommon = ["py.typed", "pricing.yaml"]

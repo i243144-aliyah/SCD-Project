@@ -1,0 +1,7 @@
+# Notional USD per 1,000 tokens. Ollama runs on the host and does not bill per token.
+qwen2.5:3b-instruct:
+  input_per_1k: 0.0001
+  output_per_1k: 0.0002
+qwen2.5:7b-instruct:
+  input_per_1k: 0.0002
+  output_per_1k: 0.0004

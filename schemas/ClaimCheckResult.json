@@ -1,0 +1,23 @@
+{
+  "properties": {
+    "claim_id": {
+      "title": "Claim Id",
+      "type": "string"
+    },
+    "reason": {
+      "title": "Reason",
+      "type": "string"
+    },
+    "supported": {
+      "title": "Supported",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "claim_id",
+    "supported",
+    "reason"
+  ],
+  "title": "ClaimCheckResult",
+  "type": "object"
+}

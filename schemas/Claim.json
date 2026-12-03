@@ -1,0 +1,28 @@
+{
+  "properties": {
+    "evidence_ids": {
+      "items": {
+        "pattern": "^card_[0-9a-f]{8}#c\\d+$",
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Evidence Ids",
+      "type": "array"
+    },
+    "id": {
+      "title": "Id",
+      "type": "string"
+    },
+    "text": {
+      "title": "Text",
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "text",
+    "evidence_ids"
+  ],
+  "title": "Claim",
+  "type": "object"
+}

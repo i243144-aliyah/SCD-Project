@@ -1,0 +1,46 @@
+{
+  "properties": {
+    "duplicate": {
+      "default": "not_run",
+      "enum": [
+        "pass",
+        "fail",
+        "not_run"
+      ],
+      "title": "Duplicate",
+      "type": "string"
+    },
+    "evidence": {
+      "default": "not_run",
+      "enum": [
+        "pass",
+        "fail",
+        "not_run"
+      ],
+      "title": "Evidence",
+      "type": "string"
+    },
+    "feasibility": {
+      "default": "not_run",
+      "enum": [
+        "pass",
+        "fail",
+        "not_run"
+      ],
+      "title": "Feasibility",
+      "type": "string"
+    },
+    "risk": {
+      "default": "not_run",
+      "enum": [
+        "pass",
+        "fail",
+        "not_run"
+      ],
+      "title": "Risk",
+      "type": "string"
+    }
+  },
+  "title": "Gates",
+  "type": "object"
+}

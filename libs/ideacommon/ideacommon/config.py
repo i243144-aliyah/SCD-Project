@@ -1,0 +1,50 @@
+"""Environment settings for shared clients and services."""
+
+from pathlib import Path
+from typing import Literal
+
+from pydantic import PositiveFloat, SecretStr
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+
+class Settings(BaseSettings):
+    model_config = SettingsConfigDict(env_file=".env", env_ignore_empty=True, extra="ignore")
+
+    database_url: SecretStr | None = None
+    redis_url: SecretStr | None = None
+    jwt_secret: SecretStr | None = None
+    llm_provider: Literal["ollama", "openai_compat", "replay"] = "replay"
+    ollama_base_url: str | None = None
+    llm_model_agent: str = "qwen2.5:3b-instruct"
+    llm_model_large: str = "qwen2.5:7b-instruct"
+    llm_record_dir: Path | None = None
+    api_base_url: str | None = None
+    store_url: str | None = None
+    orchestrator_url: str | None = None
+    tools_url: str | None = None
+    kb_url: str | None = None
+    analyst_url: str | None = None
+    ideation_url: str | None = None
+    validators_url: str | None = None
+    scorer_url: str | None = None
+    verdict_url: str | None = None
+    critic_url: str | None = None
+    agentops_url: str | None = None
+    scouts_url: str | None = None
+    github_token: SecretStr | None = None
+    reddit_client_id: str | None = None
+    reddit_client_secret: SecretStr | None = None
+    producthunt_token: SecretStr | None = None
+    http_user_agent: str | None = None
+    git_sha: str = "unknown"
+
+    llm_timeout_seconds: PositiveFloat = 180
+    llm_replay_mode: Literal["record", "replay"] = "replay"
+    llm_record_provider: Literal["ollama", "openai_compat"] = "ollama"
+    openai_compat_base_url: str | None = None
+    openai_compat_api_key: SecretStr | None = None
+    llm_pricing_path: Path = Path("config/pricing.yaml")
+
+
+def load_settings() -> Settings:
+    return Settings()

@@ -10,8 +10,13 @@ lint:
 	$(VENV_PYTHON) -m ruff check .
 
 type:
-	@if [ -n "$$(find libs services -type f \( -name '*.py' -o -name '*.pyi' \) -print -quit)" ]; then \
-		$(VENV_PYTHON) -m mypy; \
+	@set --; for directory in libs services; do \
+		if [ -n "$$(find "$$directory" -type f \( -name '*.py' -o -name '*.pyi' \) -print -quit)" ]; then \
+			set -- "$$@" "$$directory"; \
+		fi; \
+	done; \
+	if [ "$$#" -gt 0 ]; then \
+		$(VENV_PYTHON) -m mypy "$$@"; \
 	else \
 		printf '%s\n' 'No Python files to type-check.'; \
 	fi

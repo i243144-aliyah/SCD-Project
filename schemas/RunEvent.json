@@ -1,0 +1,47 @@
+{
+  "$defs": {
+    "JsonValue": {}
+  },
+  "properties": {
+    "data": {
+      "additionalProperties": {
+        "$ref": "#/$defs/JsonValue"
+      },
+      "title": "Data",
+      "type": "object"
+    },
+    "run_id": {
+      "title": "Run Id",
+      "type": "string"
+    },
+    "ts": {
+      "format": "date-time",
+      "title": "Ts",
+      "type": "string"
+    },
+    "type": {
+      "enum": [
+        "run_started",
+        "agent_started",
+        "tool_call",
+        "llm_call",
+        "cost_update",
+        "question",
+        "approval_required",
+        "score",
+        "verdict",
+        "objection",
+        "done",
+        "error"
+      ],
+      "title": "Type",
+      "type": "string"
+    }
+  },
+  "required": [
+    "run_id",
+    "type"
+  ],
+  "title": "RunEvent",
+  "type": "object"
+}

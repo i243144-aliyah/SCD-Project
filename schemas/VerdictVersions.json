@@ -1,0 +1,29 @@
+{
+  "properties": {
+    "config_hash": {
+      "title": "Config Hash",
+      "type": "string"
+    },
+    "engine_version": {
+      "title": "Engine Version",
+      "type": "string"
+    },
+    "profile_version": {
+      "minimum": 1,
+      "title": "Profile Version",
+      "type": "integer"
+    },
+    "rubric_set_version": {
+      "title": "Rubric Set Version",
+      "type": "string"
+    }
+  },
+  "required": [
+    "engine_version",
+    "rubric_set_version",
+    "profile_version",
+    "config_hash"
+  ],
+  "title": "VerdictVersions",
+  "type": "object"
+}
