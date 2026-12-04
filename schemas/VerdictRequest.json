@@ -1,12 +1,315 @@
 {
+  "$defs": {
+    "AcceptedObjection": {
+      "properties": {
+        "dimension": {
+          "$ref": "#/$defs/Dimension"
+        },
+        "objection_id": {
+          "minLength": 1,
+          "title": "Objection Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "dimension",
+        "objection_id"
+      ],
+      "title": "AcceptedObjection",
+      "type": "object"
+    },
+    "Dimension": {
+      "enum": [
+        "demand_pain",
+        "competition",
+        "differentiation",
+        "feasibility",
+        "risk",
+        "learning"
+      ],
+      "title": "Dimension",
+      "type": "string"
+    },
+    "DuplicateInput": {
+      "properties": {
+        "flag": {
+          "title": "Flag",
+          "type": "boolean"
+        },
+        "product": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Product"
+        }
+      },
+      "required": [
+        "flag"
+      ],
+      "title": "DuplicateInput",
+      "type": "object"
+    },
+    "GateInputs": {
+      "properties": {
+        "available_hours": {
+          "minimum": 0,
+          "title": "Available Hours",
+          "type": "number"
+        },
+        "blockers": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Blockers",
+          "type": "array"
+        },
+        "duplicate": {
+          "$ref": "#/$defs/DuplicateInput"
+        },
+        "estimated_hours": {
+          "minimum": 0,
+          "title": "Estimated Hours",
+          "type": "number"
+        },
+        "n_platforms": {
+          "minimum": 0,
+          "title": "N Platforms",
+          "type": "integer"
+        },
+        "n_sources": {
+          "minimum": 0,
+          "title": "N Sources",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "n_sources",
+        "n_platforms",
+        "estimated_hours",
+        "available_hours",
+        "blockers",
+        "duplicate"
+      ],
+      "title": "GateInputs",
+      "type": "object"
+    },
+    "Goal": {
+      "enum": [
+        "startup",
+        "portfolio",
+        "course_project"
+      ],
+      "title": "Goal",
+      "type": "string"
+    },
+    "JsonValue": {},
+    "VerdictScore": {
+      "properties": {
+        "abstained": {
+          "default": false,
+          "title": "Abstained",
+          "type": "boolean"
+        },
+        "confidence": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Confidence",
+          "type": "number"
+        },
+        "dimension": {
+          "$ref": "#/$defs/Dimension"
+        },
+        "evidence_ids": {
+          "items": {
+            "pattern": "^card_[0-9a-f]{8}#c\\d+$",
+            "type": "string"
+          },
+          "title": "Evidence Ids",
+          "type": "array"
+        },
+        "extras": {
+          "additionalProperties": {
+            "$ref": "#/$defs/JsonValue"
+          },
+          "title": "Extras",
+          "type": "object"
+        },
+        "features": {
+          "additionalProperties": {
+            "$ref": "#/$defs/JsonValue"
+          },
+          "title": "Features",
+          "type": "object"
+        },
+        "model": {
+          "default": "",
+          "title": "Model",
+          "type": "string"
+        },
+        "reason": {
+          "default": "",
+          "title": "Reason",
+          "type": "string"
+        },
+        "rubric_version": {
+          "default": "",
+          "title": "Rubric Version",
+          "type": "string"
+        },
+        "score": {
+          "anyOf": [
+            {
+              "maximum": 5,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Score"
+        }
+      },
+      "required": [
+        "dimension",
+        "score",
+        "confidence",
+        "evidence_ids"
+      ],
+      "title": "VerdictScore",
+      "type": "object"
+    },
+    "Weights": {
+      "properties": {
+        "competition": {
+          "maximum": 100,
+          "minimum": 0,
+          "title": "Competition",
+          "type": "number"
+        },
+        "demand_pain": {
+          "maximum": 100,
+          "minimum": 0,
+          "title": "Demand Pain",
+          "type": "number"
+        },
+        "differentiation": {
+          "maximum": 100,
+          "minimum": 0,
+          "title": "Differentiation",
+          "type": "number"
+        },
+        "feasibility": {
+          "maximum": 100,
+          "minimum": 0,
+          "title": "Feasibility",
+          "type": "number"
+        },
+        "learning": {
+          "maximum": 100,
+          "minimum": 0,
+          "title": "Learning",
+          "type": "number"
+        },
+        "risk": {
+          "maximum": 100,
+          "minimum": 0,
+          "title": "Risk",
+          "type": "number"
+        }
+      },
+      "required": [
+        "demand_pain",
+        "competition",
+        "differentiation",
+        "feasibility",
+        "risk",
+        "learning"
+      ],
+      "title": "Weights",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
   "properties": {
+    "accepted_objections": {
+      "items": {
+        "$ref": "#/$defs/AcceptedObjection"
+      },
+      "title": "Accepted Objections",
+      "type": "array"
+    },
+    "gate_inputs": {
+      "$ref": "#/$defs/GateInputs"
+    },
+    "goal": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Goal"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "idea_id": {
+      "title": "Idea Id",
+      "type": "string"
+    },
+    "profile_version": {
+      "minimum": 1,
+      "title": "Profile Version",
+      "type": "integer"
+    },
+    "rubric_set_version": {
+      "title": "Rubric Set Version",
+      "type": "string"
+    },
     "run_id": {
-      "format": "uuid",
+      "minLength": 1,
       "title": "Run Id",
       "type": "string"
+    },
+    "scores": {
+      "items": {
+        "$ref": "#/$defs/VerdictScore"
+      },
+      "maxItems": 6,
+      "minItems": 6,
+      "title": "Scores",
+      "type": "array"
+    },
+    "version": {
+      "minimum": 1,
+      "title": "Version",
+      "type": "integer"
+    },
+    "weights": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Weights"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
     }
   },
   "required": [
+    "scores",
+    "gate_inputs",
+    "profile_version",
+    "rubric_set_version",
+    "idea_id",
+    "version",
     "run_id"
   ],
   "title": "VerdictRequest",

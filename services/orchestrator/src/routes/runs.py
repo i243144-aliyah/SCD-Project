@@ -25,7 +25,7 @@ async def start_run(
     runs = controller(request)
     state = await runs.start(payload)
     response.headers["X-Run-ID"] = str(state.run_id)
-    tasks.add_task(runs.evaluate, state.run_id)
+    tasks.add_task(runs.evaluate, state.run_id, payload)
     return state
 
 

@@ -8,6 +8,7 @@ resources:
   - redis.yaml
   - network-policy.yaml
   - ../../db/init
+  - ../../config
   - ingress.yaml
   - apps/gateway.yaml
   - apps/store.yaml
@@ -27,6 +28,7 @@ patches:
   - target:
       kind: Deployment
     path: app-defaults.yaml
+  - path: verdict-config.yaml
 images:
   - name: idea/gateway
     newName: localhost:5000/idea/gateway

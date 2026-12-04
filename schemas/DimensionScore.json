@@ -64,10 +64,17 @@
       "type": "string"
     },
     "score": {
-      "maximum": 5,
-      "minimum": 0,
-      "title": "Score",
-      "type": "number"
+      "anyOf": [
+        {
+          "maximum": 5,
+          "minimum": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Score"
     }
   },
   "required": [

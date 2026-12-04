@@ -12,6 +12,7 @@
 | 2026-12-03 | Codex CLI | P06 add and locally verify the pull-request checks and collaboration templates | Opened and merged PR #7 after partner review. | Require automated checks on future changes. |
 | 2026-12-03 | Codex CLI | Diagnose PR 7 manifest checksum failures and add verified release-download fallback | Supplied the failing hosted check and pushed the retry fix as 8ff45af. | Recover verified validator downloads while retaining the pinned hashes. |
 | 2026-12-04 | Codex CLI | Close out P00–P06 and capture available evidence | Authorized the closeout and repository updates. | Complete the collaboration records and retain verifiable evidence. |
-| 2026-12-04 | Codex CLI | P07 configure Jenkins, main-only cluster deployment, smoke rollback, and the nightly evaluation stub | (human to fill) | (human to fill) |
+| 2026-12-04 | Codex CLI | P07 configure Jenkins, main-only cluster deployment, smoke rollback, and the nightly evaluation stub | Configured the `idea-validator` Jenkins job to track `main`, added the GitHub credential in Jenkins, and ran the successful deployment and forced-failure rollback builds. | Verified that Jenkins could deploy merged code and restore the previous deployment when the smoke stage failed. |
+| 2026-12-04 | Codex CLI | P08 implement the deterministic verdict engine and verify the portfolio example on minikube | (human to fill) | (human to fill) |
 
 Retrospective entries record observable repository actions and the conversation. They leave the attribution of any separate human code edits for the members to confirm.

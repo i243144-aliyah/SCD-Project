@@ -1,0 +1,25 @@
+{
+  "properties": {
+    "flag": {
+      "title": "Flag",
+      "type": "boolean"
+    },
+    "product": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Product"
+    }
+  },
+  "required": [
+    "flag"
+  ],
+  "title": "DuplicateInput",
+  "type": "object"
+}

@@ -8,7 +8,8 @@ from ideacommon.schemas import RunEvent, VerdictRequest
 
 from services.orchestrator.src.main import create_app
 from services.orchestrator.src.services.runs import Runs
-from services.verdict.src.services.worked_example import worked_example
+from services.verdict.src.config import load_config
+from services.verdict.src.engine import evaluate as evaluate_verdict
 
 
 class MemoryEvents:
@@ -32,7 +33,8 @@ class MemoryEvents:
 async def test_run_lifecycle_and_sse_replay(mismatched: bool) -> None:
     def evaluate(request: httpx.Request) -> httpx.Response:
         run_id = "00000000-0000-0000-0000-000000000000" if mismatched else request.headers["X-Run-ID"]
-        verdict = worked_example(VerdictRequest(run_id=UUID(run_id)))
+        payload = VerdictRequest.model_validate_json(request.content)
+        verdict = evaluate_verdict(payload.model_copy(update={"run_id": run_id}), load_config())
         return httpx.Response(200, json=verdict.model_dump(mode="json"))
 
     upstream = respx.post("http://verdict.test/verdict").mock(side_effect=evaluate)
