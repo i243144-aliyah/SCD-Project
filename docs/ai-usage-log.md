@@ -19,5 +19,6 @@
 | 2026-12-04 | Codex CLI | P11 verify source APIs and implement controlled Tool Layer fetch, limits, cache, and sanitisation | (human to fill) | (human to fill) |
 | 2026-12-04 | Codex CLI | P12 restrict Calico network paths and verify denial, allowed egress, and service health in minikube | (human to fill) | (human to fill) |
 | 2026-12-04 | Codex CLI | P13 add scheduled and on-demand scouting, raw JSONL persistence, and Tool Layer-only collection | (human to fill) | (human to fill) |
+| 2026-12-05 | Codex CLI | P14 KB schema, deterministic ingestion, offline embeddings, backfill and snapshot | (human to fill) | (human to fill) |
 
 Retrospective entries record observable repository actions and the conversation. They leave the attribution of any separate human code edits for the members to confirm.
