@@ -13,3 +13,6 @@ P06-actions-green.png — The successful P06 Actions run, including all 14 servi
 P06-conflict-pr.png — PR B shows the merge conflict after PR A changed the same line.
 
 P06-conflict-resolved.png — PR B shows the resolution commit and passing checks.
+
+P07-jenkins-green.png — Jenkins build #4 deployed the merged commit and passed the service readiness and ingress smoke checks.
+P07-jenkins-failing.png — Jenkins build #3 failed on purpose and restored the previous deployment images.
