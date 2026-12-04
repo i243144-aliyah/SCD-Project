@@ -1,0 +1,23 @@
+{
+  "properties": {
+    "external_id": {
+      "maxLength": 256,
+      "minLength": 1,
+      "title": "External Id",
+      "type": "string"
+    },
+    "url": {
+      "format": "uri",
+      "maxLength": 2083,
+      "minLength": 1,
+      "title": "Url",
+      "type": "string"
+    }
+  },
+  "required": [
+    "external_id",
+    "url"
+  ],
+  "title": "CardSourceKey",
+  "type": "object"
+}

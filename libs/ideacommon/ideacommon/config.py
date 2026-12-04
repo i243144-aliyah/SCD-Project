@@ -41,6 +41,10 @@ class Settings(BaseSettings):
     producthunt_token: SecretStr | None = None
     http_user_agent: str | None = None
     tools_max_pages: Annotated[int, Field(ge=1)] = 40
+    scout_data_dir: Path = Path("/data/raw")
+    scout_max_pages: Annotated[int, Field(ge=1, le=40)] = 12
+    scout_failure_threshold: Annotated[int, Field(ge=1, le=20)] = 3
+    scout_circuit_cooldown_s: Annotated[int, Field(ge=1)] = 900
     git_sha: str = "unknown"
     cors_allowed_origins: str = ""
 

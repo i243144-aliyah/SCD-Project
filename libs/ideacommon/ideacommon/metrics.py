@@ -1,9 +1,11 @@
 """Prometheus collectors and request instrumentation."""
 
+from collections.abc import Callable
 from time import perf_counter
 
 from fastapi import FastAPI, Response
 from prometheus_client import CONTENT_TYPE_LATEST, Counter, Histogram, generate_latest
+from starlette.concurrency import run_in_threadpool
 from starlette.types import ASGIApp, Message, Receive, Scope, Send
 
 http_requests_total = Counter(
@@ -48,9 +50,12 @@ class PrometheusMiddleware:
             http_request_seconds.labels(method, route).observe(perf_counter() - start)
 
 
-def install_metrics(app: FastAPI) -> None:
+def install_metrics(app: FastAPI, extra_metrics: Callable[[], bytes] | None = None) -> None:
     app.add_middleware(PrometheusMiddleware)
 
     @app.get("/metrics", include_in_schema=False)
     async def metrics() -> Response:
-        return Response(generate_latest(), headers={"Content-Type": CONTENT_TYPE_LATEST})
+        payload = generate_latest()
+        if extra_metrics is not None:
+            payload += await run_in_threadpool(extra_metrics)
+        return Response(payload, headers={"Content-Type": CONTENT_TYPE_LATEST})

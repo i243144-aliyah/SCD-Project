@@ -14,6 +14,8 @@ resources:
   - apps/store.yaml
   - apps/orchestrator.yaml
   - apps/scouts.yaml
+  - scout-raw-data.yaml
+  - scout-cronjobs.yaml
   - apps/tool-layer.yaml
   - apps/kb.yaml
   - apps/analyst.yaml

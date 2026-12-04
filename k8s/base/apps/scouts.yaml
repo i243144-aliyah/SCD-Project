@@ -10,13 +10,22 @@ spec:
     metadata:
       labels:
         app: scouts
+        scout-workload: api
     spec:
       securityContext:
         runAsUser: 1000
         runAsGroup: 1000
+        fsGroup: 1000
+      volumes:
+        - name: raw-data
+          persistentVolumeClaim:
+            claimName: raw-data
       containers:
         - name: app
           image: idea/scouts:unbuilt
+          volumeMounts:
+            - name: raw-data
+              mountPath: /data/raw
           ports:
             - name: http
               containerPort: 8000
@@ -29,6 +38,7 @@ spec:
   type: ClusterIP
   selector:
     app: scouts
+    scout-workload: api
   ports:
     - name: http
       port: 8000

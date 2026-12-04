@@ -1,0 +1,89 @@
+{
+  "properties": {
+    "added_raw": {
+      "default": 0,
+      "title": "Added Raw",
+      "type": "integer"
+    },
+    "errors": {
+      "default": 0,
+      "title": "Errors",
+      "type": "integer"
+    },
+    "finished_at": {
+      "format": "date-time",
+      "title": "Finished At",
+      "type": "string"
+    },
+    "manifest_path": {
+      "title": "Manifest Path",
+      "type": "string"
+    },
+    "mode": {
+      "enum": [
+        "incremental",
+        "backfill"
+      ],
+      "title": "Mode",
+      "type": "string"
+    },
+    "pages_used": {
+      "default": 0,
+      "title": "Pages Used",
+      "type": "integer"
+    },
+    "run_id": {
+      "title": "Run Id",
+      "type": "string"
+    },
+    "since": {
+      "format": "date-time",
+      "title": "Since",
+      "type": "string"
+    },
+    "skipped": {
+      "default": 0,
+      "title": "Skipped",
+      "type": "integer"
+    },
+    "source": {
+      "enum": [
+        "hn",
+        "github",
+        "devto",
+        "reddit",
+        "producthunt"
+      ],
+      "title": "Source",
+      "type": "string"
+    },
+    "started_at": {
+      "format": "date-time",
+      "title": "Started At",
+      "type": "string"
+    },
+    "status": {
+      "default": "complete",
+      "enum": [
+        "complete",
+        "partial",
+        "failed",
+        "source_disabled",
+        "circuit_open"
+      ],
+      "title": "Status",
+      "type": "string"
+    }
+  },
+  "required": [
+    "manifest_path",
+    "source",
+    "mode",
+    "run_id",
+    "since",
+    "started_at",
+    "finished_at"
+  ],
+  "title": "ScoutManifest",
+  "type": "object"
+}

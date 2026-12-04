@@ -13,8 +13,15 @@ from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 import httpx
 from ideacommon.config import Settings
 from ideacommon.errors import ServiceError
+from ideacommon.internal_http import InternalHTTP
 from ideacommon.metrics import cache_hits_total, cache_misses_total
-from ideacommon.sources import FetchRequest, FetchResult, SourceItem
+from ideacommon.sources import (
+    CardSourceLookup,
+    FetchRequest,
+    FetchResult,
+    KnownCardSources,
+    SourceItem,
+)
 from ideacommon.tracing import TraceClient
 from pydantic import HttpUrl, JsonValue, TypeAdapter, ValidationError
 from redis.exceptions import RedisError
@@ -130,6 +137,24 @@ class FetchService:
             self.reddit_token = value, self.clock() + max(0, lifetime - 30)
             return value
 
+    async def known_cards(self, request: FetchRequest) -> KnownCardSources:
+        from uuid import uuid4
+
+        try:
+            lookup = CardSourceLookup.model_validate({**request.params, "source": request.source})
+        except ValidationError:
+            raise ServiceError(422, "validation_error", "Invalid card lookup parameters") from None
+        service = InternalHTTP("kb", self.settings.kb_url, self.transport.client)
+        async with (
+            TraceClient(settings=self.settings) as traces,
+            traces.trace_step(request.run_id, "tool-layer", "tool_call", tool="known_cards",
+                              step_id=(uuid4().int % 2**31) + 1),
+        ):
+            response = await service.request(
+                "POST", "/card-sources/known", json=lookup.model_dump(mode="json"),
+            )
+            return service.parse(response, TypeAdapter(KnownCardSources))
+
     async def fetch(self, request: FetchRequest) -> FetchResult:
         stats = FetchStats()
         # Unique steps allow multiple parallel fetch calls in the same run.
@@ -171,7 +196,7 @@ class FetchService:
             await self.acquire(url.host, policy)
 
         await acquire()
-        encoded = json.dumps([key, call.params, call.payload], sort_keys=True, separators=(",", ":"))
+        encoded = json.dumps([3, key, call.params, call.payload], sort_keys=True, separators=(",", ":"))
         digest = hashlib.sha256(encoded.encode()).hexdigest()
         cached = await self.state.get(digest)
         if cached is not None:
@@ -196,7 +221,11 @@ class FetchService:
                 continue
             flags.update(name_flags | text_flags)
             card = hashlib.sha1(str(url_out).encode(), usedforsecurity=False).hexdigest()[:8]
-            items.append(SourceItem(id=f"card_{card}", name=name, text=text, url=url_out, source=request.source))
+            items.append(SourceItem(
+                id=f"card_{card}", name=name, text=text, url=url_out, source=request.source,
+                external_id=record.external_id, created_at=record.created_at,
+                score=record.score, comments=record.comments,
+            ))
         result = FetchResult(items=items, source=request.source, fetched_at=datetime.now(UTC),
                              sanitiser_flags=sorted(flags))
         await self.state.put(digest, result.model_dump_json(), policy.cache_ttl_s)

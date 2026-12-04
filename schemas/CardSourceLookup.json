@@ -1,0 +1,55 @@
+{
+  "$defs": {
+    "CardSourceKey": {
+      "properties": {
+        "external_id": {
+          "maxLength": 256,
+          "minLength": 1,
+          "title": "External Id",
+          "type": "string"
+        },
+        "url": {
+          "format": "uri",
+          "maxLength": 2083,
+          "minLength": 1,
+          "title": "Url",
+          "type": "string"
+        }
+      },
+      "required": [
+        "external_id",
+        "url"
+      ],
+      "title": "CardSourceKey",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "items": {
+      "items": {
+        "$ref": "#/$defs/CardSourceKey"
+      },
+      "maxItems": 30,
+      "title": "Items",
+      "type": "array"
+    },
+    "source": {
+      "enum": [
+        "hn",
+        "github",
+        "devto",
+        "reddit",
+        "producthunt"
+      ],
+      "title": "Source",
+      "type": "string"
+    }
+  },
+  "required": [
+    "source",
+    "items"
+  ],
+  "title": "CardSourceLookup",
+  "type": "object"
+}
