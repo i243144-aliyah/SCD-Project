@@ -31,4 +31,4 @@ cffi==2.1.1
 dnspython==2.9.2
 email-validator==2.3.0
 pycparser==3.12
-PyJWT==2.10.1
+PyJWT==2.15.1
