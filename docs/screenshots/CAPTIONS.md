@@ -1,0 +1,13 @@
+# P05 and P06 evidence
+
+P05-ui-verdict.png — The live P05 UI displayed run_started, verdict, done, and the fixed GO verdict of 70.5.
+
+P06-branch-protection.png — The active main ruleset requires an approval and status checks. [Ruleset](https://github.com/i243144-aliyah/SCD-Project/rules/28664078)
+
+P06-pr-required-checks.png — The merged P06 PR records the partner approval. [PR #7](https://github.com/i243144-aliyah/SCD-Project/pull/7)
+
+P06-actions-failing.png — The throwaway PR's deliberately failing unit-tests job. [Actions run](https://github.com/i243144-aliyah/SCD-Project/actions/runs/47283739917) · [PR #16](https://github.com/i243144-aliyah/SCD-Project/pull/16)
+
+P06-actions-green.png — The successful P06 Actions run, including all 14 service image scans. [Actions run](https://github.com/i243144-aliyah/SCD-Project/actions/runs/47170030445)
+
+The conflict and resolution captures are pending in [issue #17](https://github.com/i243144-aliyah/SCD-Project/issues/17).
