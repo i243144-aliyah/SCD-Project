@@ -10,4 +10,6 @@ P06-actions-failing.png — The throwaway PR's deliberately failing unit-tests j
 
 P06-actions-green.png — The successful P06 Actions run, including all 14 service image scans. [Actions run](https://github.com/i243144-aliyah/SCD-Project/actions/runs/47170030445)
 
-The conflict and resolution captures are pending in [issue #17](https://github.com/i243144-aliyah/SCD-Project/issues/17).
+P06-conflict-pr.png — PR B shows the merge conflict after PR A changed the same line.
+
+P06-conflict-resolved.png — PR B shows the resolution commit and passing checks.
