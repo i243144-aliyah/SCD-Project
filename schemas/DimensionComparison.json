@@ -1,0 +1,54 @@
+{
+  "$defs": {
+    "Dimension": {
+      "enum": [
+        "demand_pain",
+        "competition",
+        "differentiation",
+        "feasibility",
+        "risk",
+        "learning"
+      ],
+      "title": "Dimension",
+      "type": "string"
+    }
+  },
+  "properties": {
+    "a": {
+      "anyOf": [
+        {
+          "maximum": 5,
+          "minimum": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "A"
+    },
+    "b": {
+      "anyOf": [
+        {
+          "maximum": 5,
+          "minimum": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "B"
+    },
+    "dimension": {
+      "$ref": "#/$defs/Dimension"
+    }
+  },
+  "required": [
+    "dimension",
+    "a",
+    "b"
+  ],
+  "title": "DimensionComparison",
+  "type": "object"
+}

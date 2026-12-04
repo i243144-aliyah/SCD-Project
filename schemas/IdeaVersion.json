@@ -1,0 +1,47 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "change_note": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Change Note"
+    },
+    "created_at": {
+      "format": "date-time",
+      "title": "Created At",
+      "type": "string"
+    },
+    "idea_id": {
+      "format": "uuid",
+      "title": "Idea Id",
+      "type": "string"
+    },
+    "text": {
+      "maxLength": 5000,
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Text",
+      "type": "string"
+    },
+    "version": {
+      "minimum": 1,
+      "title": "Version",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "text",
+    "idea_id",
+    "version",
+    "created_at"
+  ],
+  "title": "IdeaVersion",
+  "type": "object"
+}

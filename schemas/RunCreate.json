@@ -67,14 +67,14 @@
         }
       },
       "required": [
-        "user_id",
         "skills",
         "hours_per_week",
         "weeks_available",
         "team_size",
         "compute",
         "goal",
-        "interests"
+        "interests",
+        "user_id"
       ],
       "title": "Profile",
       "type": "object"

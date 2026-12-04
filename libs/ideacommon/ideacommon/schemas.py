@@ -85,8 +85,7 @@ class IdeaCard(BaseModel):
     text: str
 
 
-class Profile(BaseModel):
-    user_id: str
+class ProfileUpdate(BaseModel):
     skills: list[str]
     hours_per_week: Nonnegative
     weeks_available: Count
@@ -94,6 +93,10 @@ class Profile(BaseModel):
     compute: Compute
     goal: Goal
     interests: list[str]
+
+
+class Profile(ProfileUpdate):
+    user_id: str
     profile_version: Version = 1
 
 

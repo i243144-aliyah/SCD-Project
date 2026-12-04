@@ -1,0 +1,23 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "email": {
+      "maxLength": 254,
+      "pattern": "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$",
+      "title": "Email",
+      "type": "string"
+    },
+    "hash": {
+      "format": "password",
+      "title": "Hash",
+      "type": "string",
+      "writeOnly": true
+    }
+  },
+  "required": [
+    "email",
+    "hash"
+  ],
+  "title": "UserCreate",
+  "type": "object"
+}
