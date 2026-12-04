@@ -32,6 +32,7 @@ class Settings(BaseSettings):
     verdict_url: str | None = None
     verdict_config_path: Path | None = None
     critic_url: str | None = None
+    input_guard_enabled: bool = False
     agentops_url: str | None = None
     scouts_url: str | None = None
     github_token: SecretStr | None = None

@@ -1,0 +1,13 @@
+{
+  "properties": {
+    "allowed": {
+      "title": "Allowed",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "allowed"
+  ],
+  "title": "GuardDecision",
+  "type": "object"
+}

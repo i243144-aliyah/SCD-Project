@@ -47,3 +47,12 @@ async def get_events(
         runs.stream(run_id, last_event_id), media_type="text/event-stream",
         headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no", "X-Run-ID": str(run_id)},
     )
+
+
+@router.post("/runs/{run_id}/answer")
+@router.post("/runs/{run_id}/approve")
+@router.post("/ideas/{idea_id}/challenge")
+@router.post("/ideas/{idea_id}/whatif")
+async def pending_actions() -> None:
+    # TODO(P21/P23): Implement actions when the real run workflow is available.
+    raise ServiceError(501, "not_implemented", "This action is not implemented yet")

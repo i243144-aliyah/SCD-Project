@@ -1,0 +1,28 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "objection": {
+      "maxLength": 2000,
+      "title": "Objection",
+      "type": "string"
+    },
+    "version": {
+      "anyOf": [
+        {
+          "minimum": 1,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Version"
+    }
+  },
+  "required": [
+    "objection"
+  ],
+  "title": "ChallengeInput",
+  "type": "object"
+}

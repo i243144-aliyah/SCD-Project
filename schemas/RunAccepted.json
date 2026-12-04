@@ -1,0 +1,14 @@
+{
+  "properties": {
+    "run_id": {
+      "format": "uuid",
+      "title": "Run Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "run_id"
+  ],
+  "title": "RunAccepted",
+  "type": "object"
+}

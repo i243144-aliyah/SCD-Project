@@ -1,0 +1,28 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "change": {
+      "maxLength": 2000,
+      "title": "Change",
+      "type": "string"
+    },
+    "version": {
+      "anyOf": [
+        {
+          "minimum": 1,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Version"
+    }
+  },
+  "required": [
+    "change"
+  ],
+  "title": "WhatIfInput",
+  "type": "object"
+}

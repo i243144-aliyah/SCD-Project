@@ -24,10 +24,11 @@ class ErrorEnvelope(BaseModel):
 class ServiceError(Exception):
     def __init__(
         self, status_code: int, code: str, message: str,
-        details: dict[str, JsonValue] | None = None,
+        details: dict[str, JsonValue] | None = None, *, headers: Mapping[str, str] | None = None,
     ) -> None:
         super().__init__(message)
         self.status_code = status_code
+        self.headers = headers
         self.body = ErrorBody(code=code, message=message, details=details or {})
 
 
@@ -39,7 +40,7 @@ def _response(
 
 async def _service_error(request: Request, exception: Exception) -> JSONResponse:
     exc = cast(ServiceError, exception)
-    return _response(exc.status_code, exc.body)
+    return _response(exc.status_code, exc.body, exc.headers)
 
 
 async def _http_error(request: Request, exception: Exception) -> JSONResponse:

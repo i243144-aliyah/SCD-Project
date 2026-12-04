@@ -1,13 +1,15 @@
 from collections.abc import AsyncIterator
-from typing import Protocol
+from typing import Literal, Protocol
 from uuid import UUID, uuid4
 
 import httpx
 from ideacommon.config import Settings
 from ideacommon.errors import ServiceError
+from ideacommon.internal_http import InternalHTTP
 from ideacommon.schemas import EventType, RunCreate, RunEvent, RunState, Verdict
 from ideacommon.tracing import TraceClient
 from pydantic import JsonValue, ValidationError
+from redis.asyncio import Redis
 from redis.exceptions import RedisError
 
 from .demo_scores import demo_verdict_request
@@ -19,15 +21,19 @@ class Events(Protocol):
 
 
 class Runs:
-    def __init__(self, settings: Settings, events: Events, http: httpx.AsyncClient) -> None:
+    def __init__(
+        self, settings: Settings, events: Events, http: httpx.AsyncClient, redis: Redis | None = None,
+    ) -> None:
         self.settings = settings
         self.events = events
         self.http = http
+        self.store = InternalHTTP("store", settings.store_url, http)
+        self.redis = redis
         # TODO(P08/P10/P21): Replace in-memory runs with persistent orchestration state.
         self.states: dict[UUID, RunState] = {}
 
     async def start(self, request: RunCreate) -> RunState:
-        state = RunState(run_id=uuid4(), status="running")
+        state = RunState(run_id=request.run_id or uuid4(), status="running")
         try:
             await self.publish(state.run_id, "run_started", {"kind": request.kind})
         except RedisError:
@@ -42,34 +48,67 @@ class Runs:
 
     async def evaluate(self, run_id: UUID, request: RunCreate) -> None:
         try:
-            async with (
-                TraceClient(settings=self.settings) as traces,
-                traces.trace_step(
-                    str(run_id), "orchestrator", "tool_call", tool="verdict",
-                    step_id=2, parent_step=1,
-                ),
-            ):
-                base = self.settings.verdict_url
-                if not base:
-                    raise ServiceError(503, "verdict_unavailable", "Verdict service unavailable")
-                response = await self.http.post(
-                    f"{base.rstrip('/')}/verdict", json=demo_verdict_request(run_id, request).model_dump(mode="json"),
-                    headers={"X-Run-ID": str(run_id)},
-                )
-                response.raise_for_status()
-                verdict = Verdict.model_validate_json(response.content)
-                if verdict.run_id != str(run_id):
-                    raise ServiceError(502, "run_id_mismatch", "Verdict run ID did not match")
-                await self.publish(run_id, "verdict", verdict.model_dump(mode="json"))
+            if request.kind == "discover":
+                # TODO(P21): Replace this empty result with the Discover workflow.
+                await self.finish(run_id, request, "done", {"ideas": []})
                 await self.publish(run_id, "done")
-                self.states[run_id] = RunState(run_id=run_id, status="done", verdict=verdict)
+                return
+            verdict = await self.stub_verdict(run_id, request)
+            if request.run_id is not None:
+                await self.store.request(
+                    "POST", "/verdicts", json=verdict.model_dump(mode="json"), run_id=run_id,
+                )
+            await self.finish(run_id, request, "done", {"verdict": verdict.model_dump(mode="json")})
+            await self.publish(run_id, "verdict", verdict.model_dump(mode="json"))
+            await self.publish(run_id, "done")
+            self.states[run_id] = RunState(run_id=run_id, status="done", verdict=verdict)
         except (httpx.HTTPError, ValidationError, RedisError, ServiceError):
             self.states[run_id] = RunState(run_id=run_id, status="error")
             try:
-                await self.publish(run_id, "error", {"message": "Validation could not finish"})
+                await self.finish(run_id, request, "error", {"message": "Run could not finish"})
+            except (RedisError, ServiceError):
+                pass
+            try:
+                await self.publish(run_id, "error", {"message": "Run could not finish"})
             except RedisError:
-                # The status endpoint can still report the error while Redis is unavailable.
                 return
+
+    async def stub_verdict(self, run_id: UUID, request: RunCreate) -> Verdict:
+        async with (
+            TraceClient(settings=self.settings) as traces,
+            traces.trace_step(
+                str(run_id), "orchestrator", "tool_call", tool="verdict",
+                step_id=2, parent_step=1,
+            ),
+        ):
+            base = self.settings.verdict_url
+            if not base:
+                raise ServiceError(503, "verdict_unavailable", "Verdict service unavailable")
+            response = await self.http.post(
+                f"{base.rstrip('/')}/verdict", json=demo_verdict_request(run_id, request).model_dump(mode="json"),
+                headers={"X-Run-ID": str(run_id)},
+            )
+            response.raise_for_status()
+            verdict = Verdict.model_validate_json(response.content)
+            if verdict.run_id != str(run_id):
+                raise ServiceError(502, "run_id_mismatch", "Verdict run ID did not match")
+            return verdict
+
+    async def finish(
+        self, run_id: UUID, request: RunCreate, status: Literal["done", "error"],
+        result: dict[str, JsonValue],
+    ) -> None:
+        if request.run_id is not None:
+            await self.store.request(
+                "PATCH", f"/runs/{run_id}", json={"status": status, "result": result}, run_id=run_id,
+            )
+            if self.redis is not None:
+                try:
+                    await self.redis.srem(f"gateway:active:{request.profile.user_id}", str(run_id))
+                except RedisError:
+                    # Gateway reconciles terminal Store runs when retrying a full slot pool.
+                    pass
+        self.states[run_id] = RunState(run_id=run_id, status=status)
 
     async def publish(
         self, run_id: UUID, kind: EventType, data: dict[str, JsonValue] | None = None,

@@ -50,3 +50,10 @@ typing-inspection==0.4.5
 typing_extensions==4.16.0
 uvicorn==0.55.0
 wheel==0.48.0
+argon2-cffi==25.1.0
+argon2-cffi-bindings==26.2.0
+cffi==2.1.1
+dnspython==2.9.2
+email-validator==2.3.0
+pycparser==3.12
+PyJWT==2.15.1
