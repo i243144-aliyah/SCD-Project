@@ -12,3 +12,5 @@
 models
 **/*.gguf
 eval/results/*.json
+
+jenkins/.runtime
