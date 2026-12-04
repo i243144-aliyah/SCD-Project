@@ -5,7 +5,15 @@ from enum import StrEnum
 from typing import Annotated, Literal
 from uuid import UUID
 
-from pydantic import BaseModel, Field, HttpUrl, JsonValue, StringConstraints, model_validator
+from pydantic import (
+    BaseModel,
+    ConfigDict,
+    Field,
+    HttpUrl,
+    JsonValue,
+    StringConstraints,
+    model_validator,
+)
 
 Score = Annotated[float, Field(ge=0, le=5)]
 Confidence = Annotated[float, Field(ge=0, le=1)]
@@ -106,7 +114,7 @@ class EvidenceItem(BaseModel):
 
 class DimensionScore(BaseModel):
     dimension: Dimension
-    score: Score
+    score: Score | None
     confidence: Confidence
     evidence_ids: list[EvidenceId]
     features: dict[str, JsonValue]
@@ -246,8 +254,59 @@ class RunState(BaseModel):
     verdict: Verdict | None = None
 
 
+class VerdictScore(DimensionScore):
+    features: dict[str, JsonValue] = Field(default_factory=dict)
+    reason: str = ""
+    rubric_version: str = ""
+    model: str = ""
+
+
+class DuplicateInput(BaseModel):
+    flag: bool
+    product: str | None = None
+
+
+class GateInputs(BaseModel):
+    n_sources: Count
+    n_platforms: Count
+    estimated_hours: Nonnegative
+    available_hours: Nonnegative
+    blockers: list[str]
+    duplicate: DuplicateInput
+
+
+class AcceptedObjection(BaseModel):
+    dimension: Dimension
+    objection_id: Annotated[str, StringConstraints(min_length=1)]
+
+
 class VerdictRequest(BaseModel):
-    run_id: UUID
+    model_config = ConfigDict(extra="forbid")
+
+    goal: Goal | None = None
+    weights: Weights | None = None
+    scores: Annotated[list[VerdictScore], Field(min_length=6, max_length=6)]
+    gate_inputs: GateInputs
+    accepted_objections: list[AcceptedObjection] = Field(default_factory=list)
+    profile_version: Version
+    rubric_set_version: str
+    idea_id: str
+    version: Version
+    run_id: Annotated[str, StringConstraints(min_length=1)]
+
+    @model_validator(mode="after")
+    def check_inputs(self) -> "VerdictRequest":
+        if (self.goal is None) == (self.weights is None):
+            raise ValueError("provide exactly one of goal or weights")
+        if {score.dimension for score in self.scores} != set(Dimension):
+            raise ValueError("provide one score per dimension")
+        if any(score.score is None and not score.abstained for score in self.scores):
+            raise ValueError("a null score must be marked abstained")
+        if len({item.objection_id for item in self.accepted_objections}) != len(
+            self.accepted_objections,
+        ):
+            raise ValueError("objection IDs must be unique")
+        return self
 
 
 class ApprovalRequest(BaseModel):

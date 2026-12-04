@@ -1,0 +1,32 @@
+{
+  "$defs": {
+    "Dimension": {
+      "enum": [
+        "demand_pain",
+        "competition",
+        "differentiation",
+        "feasibility",
+        "risk",
+        "learning"
+      ],
+      "title": "Dimension",
+      "type": "string"
+    }
+  },
+  "properties": {
+    "dimension": {
+      "$ref": "#/$defs/Dimension"
+    },
+    "objection_id": {
+      "minLength": 1,
+      "title": "Objection Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "dimension",
+    "objection_id"
+  ],
+  "title": "AcceptedObjection",
+  "type": "object"
+}

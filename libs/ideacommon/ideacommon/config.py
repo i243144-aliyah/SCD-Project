@@ -28,6 +28,7 @@ class Settings(BaseSettings):
     validators_url: str | None = None
     scorer_url: str | None = None
     verdict_url: str | None = None
+    verdict_config_path: Path | None = None
     critic_url: str | None = None
     agentops_url: str | None = None
     scouts_url: str | None = None

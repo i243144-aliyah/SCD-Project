@@ -10,6 +10,8 @@ from ideacommon.tracing import TraceClient
 from pydantic import JsonValue, ValidationError
 from redis.exceptions import RedisError
 
+from .demo_scores import demo_verdict_request
+
 
 class Events(Protocol):
     async def append(self, event: RunEvent) -> None: ...
@@ -38,7 +40,7 @@ class Runs:
             raise ServiceError(404, "run_not_found", "Run not found")
         return self.states[run_id]
 
-    async def evaluate(self, run_id: UUID) -> None:
+    async def evaluate(self, run_id: UUID, request: RunCreate) -> None:
         try:
             async with (
                 TraceClient(settings=self.settings) as traces,
@@ -51,7 +53,7 @@ class Runs:
                 if not base:
                     raise ServiceError(503, "verdict_unavailable", "Verdict service unavailable")
                 response = await self.http.post(
-                    f"{base.rstrip('/')}/verdict", json={"run_id": str(run_id)},
+                    f"{base.rstrip('/')}/verdict", json=demo_verdict_request(run_id, request).model_dump(mode="json"),
                     headers={"X-Run-ID": str(run_id)},
                 )
                 response.raise_for_status()

@@ -12,6 +12,7 @@ RUN useradd -m app
 WORKDIR /app
 COPY --from=build /install /usr/local
 COPY services/verdict/src/ ./src/
+COPY config/verdict.yaml ./config/verdict.yaml
 ARG GIT_SHA=unknown
 ENV GIT_SHA=$GIT_SHA
 USER app

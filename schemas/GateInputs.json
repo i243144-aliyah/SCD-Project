@@ -1,0 +1,71 @@
+{
+  "$defs": {
+    "DuplicateInput": {
+      "properties": {
+        "flag": {
+          "title": "Flag",
+          "type": "boolean"
+        },
+        "product": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Product"
+        }
+      },
+      "required": [
+        "flag"
+      ],
+      "title": "DuplicateInput",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "available_hours": {
+      "minimum": 0,
+      "title": "Available Hours",
+      "type": "number"
+    },
+    "blockers": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Blockers",
+      "type": "array"
+    },
+    "duplicate": {
+      "$ref": "#/$defs/DuplicateInput"
+    },
+    "estimated_hours": {
+      "minimum": 0,
+      "title": "Estimated Hours",
+      "type": "number"
+    },
+    "n_platforms": {
+      "minimum": 0,
+      "title": "N Platforms",
+      "type": "integer"
+    },
+    "n_sources": {
+      "minimum": 0,
+      "title": "N Sources",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "n_sources",
+    "n_platforms",
+    "estimated_hours",
+    "available_hours",
+    "blockers",
+    "duplicate"
+  ],
+  "title": "GateInputs",
+  "type": "object"
+}
