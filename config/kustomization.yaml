@@ -4,3 +4,9 @@ configMapGenerator:
   - name: verdict-config
     files:
       - verdict.yaml
+  - name: tool-layer-config
+    files:
+      - sources.yaml
+      - injection_patterns.yaml
+    literals:
+      - HTTP_USER_AGENT=IdeaValidator-CS4032/1.0 (https://github.com/i243144-aliyah/SCD-Project)

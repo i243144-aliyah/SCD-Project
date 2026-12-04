@@ -1,0 +1,61 @@
+hn:
+  enabled: true
+  base_url: https://hacker-news.firebaseio.com/v0
+  allowed_hosts: [hacker-news.firebaseio.com]
+  rate_limit_per_min: 60
+  burst: 4
+  timeout_s: 8
+  cache_ttl_s: 900
+  max_page_bytes: 262144
+  requires_key: false
+hn_algolia:
+  enabled: true
+  base_url: https://hn.algolia.com/api/v1
+  allowed_hosts: [hn.algolia.com]
+  rate_limit_per_min: 60
+  burst: 4
+  timeout_s: 8
+  cache_ttl_s: 900
+  max_page_bytes: 524288
+  requires_key: false
+github:
+  enabled: true
+  base_url: https://api.github.com
+  allowed_hosts: [api.github.com]
+  rate_limit_per_min: 10
+  authenticated_rate_limit_per_min: 30
+  burst: 2
+  timeout_s: 10
+  cache_ttl_s: 1800
+  max_page_bytes: 1048576
+  requires_key: false
+devto:
+  enabled: true
+  base_url: https://dev.to/api
+  allowed_hosts: [dev.to]
+  rate_limit_per_min: 30
+  burst: 3
+  timeout_s: 8
+  cache_ttl_s: 1800
+  max_page_bytes: 524288
+  requires_key: false
+reddit:
+  enabled: true
+  base_url: https://oauth.reddit.com
+  allowed_hosts: [oauth.reddit.com, www.reddit.com]
+  rate_limit_per_min: 20
+  burst: 2
+  timeout_s: 8
+  cache_ttl_s: 900
+  max_page_bytes: 524288
+  requires_key: true
+producthunt:
+  enabled: true
+  base_url: https://api.producthunt.com/v2/api
+  allowed_hosts: [api.producthunt.com]
+  rate_limit_per_min: 15
+  burst: 2
+  timeout_s: 8
+  cache_ttl_s: 1800
+  max_page_bytes: 262144
+  requires_key: true

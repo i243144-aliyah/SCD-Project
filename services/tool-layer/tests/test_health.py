@@ -8,6 +8,7 @@ from httpx import ASGITransport, AsyncClient
 
 @pytest.mark.asyncio
 async def test_health_endpoints(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr("services.tool-layer.src.main.redis_ready", lambda _: True)
     monkeypatch.setenv("GIT_SHA", "test-sha")
     app = import_module("services.tool-layer.src.main").create_app()
     transport = ASGITransport(app)
@@ -20,3 +21,12 @@ async def test_health_endpoints(monkeypatch: pytest.MonkeyPatch) -> None:
         metrics = await client.get("/metrics")
         assert metrics.status_code == 200
         assert "http_requests_total" in metrics.text
+
+
+@pytest.mark.asyncio
+async def test_startup_requires_user_agent(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("HTTP_USER_AGENT", "  ")
+    app = import_module("services.tool-layer.src.main").create_app()
+    with pytest.raises(RuntimeError, match="HTTP_USER_AGENT"):
+        async with app.router.lifespan_context(app):
+            pytest.fail("The application started without a User-Agent")

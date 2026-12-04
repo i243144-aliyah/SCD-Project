@@ -40,6 +40,7 @@ class Settings(BaseSettings):
     reddit_client_secret: SecretStr | None = None
     producthunt_token: SecretStr | None = None
     http_user_agent: str | None = None
+    tools_max_pages: Annotated[int, Field(ge=1)] = 40
     git_sha: str = "unknown"
     cors_allowed_origins: str = ""
 
