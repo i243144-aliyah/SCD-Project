@@ -1,0 +1,20 @@
+{
+  "properties": {
+    "idea_id": {
+      "format": "uuid",
+      "title": "Idea Id",
+      "type": "string"
+    },
+    "version": {
+      "minimum": 1,
+      "title": "Version",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "idea_id",
+    "version"
+  ],
+  "title": "VersionRef",
+  "type": "object"
+}

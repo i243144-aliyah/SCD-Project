@@ -1,4 +1,4 @@
-.PHONY: venv lint type test up down clean
+.PHONY: venv lint type test up down clean store-migrate
 
 VENV_PYTHON := .venv/bin/python
 
@@ -36,3 +36,6 @@ down:
 clean:
 	rm -rf .pytest_cache .mypy_cache .ruff_cache
 	find libs services jobs -type d -name __pycache__ -prune -exec rm -rf {} +
+
+store-migrate:
+	$(VENV_PYTHON) -m alembic -c services/store/alembic.ini upgrade head

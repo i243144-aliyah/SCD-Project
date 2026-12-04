@@ -1,0 +1,98 @@
+{
+  "$defs": {
+    "Dimension": {
+      "enum": [
+        "demand_pain",
+        "competition",
+        "differentiation",
+        "feasibility",
+        "risk",
+        "learning"
+      ],
+      "title": "Dimension",
+      "type": "string"
+    },
+    "DimensionComparison": {
+      "properties": {
+        "a": {
+          "anyOf": [
+            {
+              "maximum": 5,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "A"
+        },
+        "b": {
+          "anyOf": [
+            {
+              "maximum": 5,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "B"
+        },
+        "dimension": {
+          "$ref": "#/$defs/Dimension"
+        }
+      },
+      "required": [
+        "dimension",
+        "a",
+        "b"
+      ],
+      "title": "DimensionComparison",
+      "type": "object"
+    },
+    "VersionRef": {
+      "properties": {
+        "idea_id": {
+          "format": "uuid",
+          "title": "Idea Id",
+          "type": "string"
+        },
+        "version": {
+          "minimum": 1,
+          "title": "Version",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "idea_id",
+        "version"
+      ],
+      "title": "VersionRef",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "a": {
+      "$ref": "#/$defs/VersionRef"
+    },
+    "b": {
+      "$ref": "#/$defs/VersionRef"
+    },
+    "dimensions": {
+      "items": {
+        "$ref": "#/$defs/DimensionComparison"
+      },
+      "title": "Dimensions",
+      "type": "array"
+    }
+  },
+  "required": [
+    "a",
+    "b",
+    "dimensions"
+  ],
+  "title": "VerdictComparison",
+  "type": "object"
+}

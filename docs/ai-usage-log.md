@@ -14,5 +14,6 @@
 | 2026-12-04 | Codex CLI | Close out P00–P06 and capture available evidence | Authorized the closeout and repository updates. | Complete the collaboration records and retain verifiable evidence. |
 | 2026-12-04 | Codex CLI | P07 configure Jenkins, main-only cluster deployment, smoke rollback, and the nightly evaluation stub | Configured the `idea-validator` Jenkins job to track `main`, added the GitHub credential in Jenkins, and ran the successful deployment and forced-failure rollback builds. | Verified that Jenkins could deploy merged code and restore the previous deployment when the smoke stage failed. |
 | 2026-12-04 | Codex CLI | P08 implement the deterministic verdict engine and verify the portfolio example on minikube | (human to fill) | (human to fill) |
+| 2026-12-04 | Codex CLI | P09 implement Store persistence, Alembic migrations, layered HTTP API, and Redis cache | (human to fill) | (human to fill) |
 
 Retrospective entries record observable repository actions and the conversation. They leave the attribution of any separate human code edits for the members to confirm.

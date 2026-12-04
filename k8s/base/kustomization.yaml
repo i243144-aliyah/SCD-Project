@@ -29,6 +29,7 @@ patches:
       kind: Deployment
     path: app-defaults.yaml
   - path: verdict-config.yaml
+  - path: store-migrations.yaml
 images:
   - name: idea/gateway
     newName: localhost:5000/idea/gateway

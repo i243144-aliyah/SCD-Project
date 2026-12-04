@@ -1,0 +1,20 @@
+{
+  "$defs": {
+    "JsonValue": {}
+  },
+  "properties": {
+    "cache_hit": {
+      "title": "Cache Hit",
+      "type": "boolean"
+    },
+    "value": {
+      "$ref": "#/$defs/JsonValue",
+      "default": null
+    }
+  },
+  "required": [
+    "cache_hit"
+  ],
+  "title": "CacheRead",
+  "type": "object"
+}

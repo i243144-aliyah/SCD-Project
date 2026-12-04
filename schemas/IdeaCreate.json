@@ -1,0 +1,42 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "niche": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Niche"
+    },
+    "source": {
+      "enum": [
+        "own",
+        "generated"
+      ],
+      "title": "Source",
+      "type": "string"
+    },
+    "title": {
+      "minLength": 1,
+      "title": "Title",
+      "type": "string"
+    },
+    "user_id": {
+      "format": "uuid",
+      "title": "User Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "user_id",
+    "title",
+    "source"
+  ],
+  "title": "IdeaCreate",
+  "type": "object"
+}

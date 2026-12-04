@@ -1,9 +1,9 @@
 """Environment settings for shared clients and services."""
 
 from pathlib import Path
-from typing import Literal
+from typing import Annotated, Literal
 
-from pydantic import PositiveFloat, SecretStr
+from pydantic import Field, PositiveFloat, SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -12,6 +12,8 @@ class Settings(BaseSettings):
 
     database_url: SecretStr | None = None
     redis_url: SecretStr | None = None
+    store_verdict_ttl: Annotated[int, Field(ge=1, le=2_147_483_647)] = 86400
+    store_retrieval_ttl: Annotated[int, Field(ge=1, le=2_147_483_647)] = 3600
     jwt_secret: SecretStr | None = None
     llm_provider: Literal["ollama", "openai_compat", "replay"] = "replay"
     ollama_base_url: str | None = None
