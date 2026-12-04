@@ -18,3 +18,5 @@ P07-jenkins-green.png — Jenkins build #4 deployed the merged commit and passed
 P07-jenkins-failing.png — Jenkins build #3 failed on purpose and restored the previous deployment images.
 
 P12-networkpolicy.png — Validators timed out to public endpoints while Tool Layer HTTPS and a fresh fetch succeeded.
+
+P13-scouts.png — All three manual Scout Jobs completed and wrote 4 HN, 1 GitHub, and 4 dev.to records to the raw-data PVC.
