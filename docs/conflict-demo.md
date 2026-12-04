@@ -1,2 +1,2 @@
 # Conflict demo
-Status: approved by B
+Status: approved by A and B
