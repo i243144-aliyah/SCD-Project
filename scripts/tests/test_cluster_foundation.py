@@ -40,6 +40,10 @@ def test_ollama_render_keeps_service_and_policy_in_sync(
     base = tmp_path / "k8s/base"
     base.mkdir(parents=True)
     shutil.copy2(ROOT / "k8s/base/ollama-host.yaml", base / "ollama-host.yaml")
+    policies = base / "netpol"
+    policies.mkdir()
+    template = "allow-ollama-egress.yaml.in"
+    shutil.copy2(ROOT / "k8s/base/netpol" / template, policies / template)
     monkeypatch.setenv("OLLAMA_HOST_IP", "192.0.2.8")
     result = subprocess.run([str(target)], capture_output=True, text=True, check=True, timeout=10)
     rendered = Path(result.stdout.strip())
@@ -50,8 +54,8 @@ def test_ollama_render_keeps_service_and_policy_in_sync(
     llm = objects["NetworkPolicy/allow-ollama-egress"]["spec"]
     assert llm["podSelector"]["matchLabels"] == {"llm-client": "true"}
     assert llm["egress"][0]["to"][0]["ipBlock"]["cidr"] == "192.0.2.8/32"
-    tool = objects["NetworkPolicy/allow-tool-layer-internet"]["spec"]
-    assert tool["egress"][0]["to"][0]["ipBlock"]["except"] == ["192.0.2.8/32"]
+    assert "NetworkPolicy/allow-tool-layer-internet" not in objects
+    assert llm["egress"][0]["ports"] == [{"protocol": "TCP", "port": 11434}]
 
 
 def test_secret_whitelists_keys_and_escapes_password(

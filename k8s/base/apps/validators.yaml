@@ -10,6 +10,7 @@ spec:
     metadata:
       labels:
         app: validators
+        llm-client: "true"
     spec:
       securityContext:
         runAsUser: 1000

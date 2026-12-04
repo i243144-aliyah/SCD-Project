@@ -10,6 +10,7 @@ spec:
     metadata:
       labels:
         app: scorer
+        llm-client: "true"
     spec:
       securityContext:
         runAsUser: 1000
