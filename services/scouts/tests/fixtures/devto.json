@@ -1,0 +1,19 @@
+{
+  "items": [
+    {
+      "id": "card_9ed01a23",
+      "name": "The Café Replaced Its Espresso Machine. Then Nobody Could Find Their Coffee",
+      "text": "The espresso machine at the café was called Gerald. It was a bean-to-cup model: you pressed a button,...",
+      "url": "https://dev.to/thethirdcup/the-cafe-replaced-its-espresso-machine-then-nobody-could-find-their-coffee-1j9k",
+      "source": "devto",
+      "external_id": "5184648",
+      "created_at": "2026-12-04T14:51:32Z",
+      "score": 25,
+      "comments": 11
+    }
+  ],
+  "source": "devto",
+  "fetched_at": "2026-12-04T18:33:04.528946Z",
+  "cache_hit": true,
+  "sanitiser_flags": []
+}

@@ -2,17 +2,20 @@
 
 import re
 from dataclasses import dataclass, field
+from datetime import datetime
 from typing import Annotated
 
 from ideacommon.errors import ServiceError
 from ideacommon.sources import FetchRequest, Source
 from pydantic import (
     AliasChoices,
+    AwareDatetime,
     BaseModel,
     ConfigDict,
     Field,
     JsonValue,
     StringConstraints,
+    TypeAdapter,
     ValidationError,
 )
 
@@ -34,6 +37,7 @@ class HNSearch(Params):
     tags: Annotated[str, StringConstraints(pattern=r"^(story|ask_hn|show_hn)$")] = "story"
     hits_per_page: Limit = Field(default=10, validation_alias=AliasChoices("hits_per_page", "hitsPerPage"))
     page: Annotated[int, Field(ge=0, le=100)] = 0
+    since: AwareDatetime | None = None
 
 
 class GitHubSearch(Params):
@@ -43,6 +47,7 @@ class GitHubSearch(Params):
 
 
 class DevArticles(Params):
+    top: Annotated[int, Field(ge=1, le=3650)] | None = None
     tag: Slug | None = None
     per_page: Limit = 10
     page: Annotated[int, Field(ge=1, le=100)] = 1
@@ -66,7 +71,11 @@ class Call:
     html: bool = False
 
 
-PRODUCT_QUERY = "query PublicPosts($first: Int!) { posts(first: $first) { nodes { name tagline description url } } }"
+PRODUCT_QUERY = (
+    "query PublicPosts($first: Int!) { posts(first: $first) { "
+    "nodes { id name tagline description url createdAt votesCount commentsCount } } }"
+)
+DATE = TypeAdapter(AwareDatetime)
 
 
 def operation(request: FetchRequest) -> tuple[str, Call]:
@@ -83,6 +92,8 @@ def operation(request: FetchRequest) -> tuple[str, Call]:
                 return key, Call("hn_algolia", "/search_by_date", {
                     "query": search.query, "tags": search.tags, "hitsPerPage": search.hits_per_page,
                     "page": search.page,
+                    **({"numericFilters": f"created_at_i>={int(search.since.timestamp())}"}
+                       if search.since is not None else {}),
                 })
             case "github.search_repos" | "github.search_issues":
                 github = GitHubSearch.model_validate(data)
@@ -132,6 +143,29 @@ class PublicRecord:
     name: str
     text: str
     url: str
+    external_id: str | None
+    created_at: datetime | None
+    score: int | None
+    comments: int | None
+
+
+def record_date(item: dict[str, JsonValue]) -> datetime | None:
+    for key in ("created_at", "created_at_i", "created_utc", "published_timestamp", "published_at", "createdAt", "time"):
+        value = item.get(key)
+        if isinstance(value, (str, int, float)) and not isinstance(value, bool):
+            try:
+                return DATE.validate_python(value)
+            except ValidationError:
+                continue
+    return None
+
+
+def count(item: dict[str, JsonValue], *fields: str) -> int | None:
+    for key in fields:
+        value = item.get(key)
+        if isinstance(value, int) and not isinstance(value, bool):
+            return value
+    return None
 
 
 def normalise(key: str, source: Source, data: JsonValue) -> list[PublicRecord]:
@@ -159,7 +193,10 @@ def normalise(key: str, source: Source, data: JsonValue) -> list[PublicRecord]:
             continue
         name = field_text(item, "title", "story_title", "name")
         text = field_text(item, "text", "story_text", "comment_text", "description", "body", "selftext", "tagline")
-        url = field_text(item, "url", "story_url", "html_url")
+        url = (
+            field_text(item, "html_url", "url") if source == "github"
+            else field_text(item, "url", "story_url")
+        )
         if source == "hn" and not url:
             identifier = str(item.get("objectID", item.get("id", "")))
             if identifier.isascii() and identifier.isdecimal():
@@ -169,5 +206,12 @@ def normalise(key: str, source: Source, data: JsonValue) -> list[PublicRecord]:
             if permalink.startswith("/r/"):
                 url = f"https://www.reddit.com{permalink}"
         if name and url:
-            records.append(PublicRecord(name, text, url))
+            native_id = item.get("objectID", item.get("id"))
+            records.append(PublicRecord(
+                name=name, text=text, url=url,
+                external_id=str(native_id) if isinstance(native_id, (str, int)) else None,
+                created_at=record_date(item),
+                score=count(item, "points", "score", "stargazers_count", "positive_reactions_count", "votesCount"),
+                comments=count(item, "num_comments", "comments", "comments_count", "descendants", "commentsCount"),
+            ))
     return records

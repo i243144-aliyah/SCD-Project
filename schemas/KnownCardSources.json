@@ -1,0 +1,16 @@
+{
+  "properties": {
+    "external_ids": {
+      "items": {
+        "type": "string"
+      },
+      "title": "External Ids",
+      "type": "array"
+    }
+  },
+  "required": [
+    "external_ids"
+  ],
+  "title": "KnownCardSources",
+  "type": "object"
+}

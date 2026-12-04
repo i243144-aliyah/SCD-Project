@@ -1,0 +1,206 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: scout-hn
+spec:
+  schedule: 0 */6 * * *
+  timeZone: Etc/UTC
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 2
+  failedJobsHistoryLimit: 2
+  jobTemplate:
+    spec:
+      backoffLimit: 1
+      activeDeadlineSeconds: 540
+      template:
+        metadata:
+          labels:
+            app: scouts
+            scout-source: hn
+        spec:
+          restartPolicy: OnFailure
+          automountServiceAccountToken: false
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 1000
+            runAsGroup: 1000
+            fsGroup: 1000
+            seccompProfile:
+              type: RuntimeDefault
+          containers:
+          - name: scout
+            image: idea/scouts:unbuilt
+            imagePullPolicy: IfNotPresent
+            command:
+            - python
+            - -m
+            - src.cli
+            args:
+            - --source
+            - hn
+            - --mode
+            - incremental
+            - --limit
+            - '6'
+            envFrom:
+            - configMapRef:
+                name: common-config
+            - secretRef:
+                name: app-secrets
+            resources:
+              requests:
+                cpu: 50m
+                memory: 96Mi
+              limits:
+                cpu: 500m
+                memory: 256Mi
+            securityContext:
+              allowPrivilegeEscalation: false
+              capabilities:
+                drop:
+                - ALL
+            volumeMounts:
+            - name: raw-data
+              mountPath: /data/raw
+          volumes:
+          - name: raw-data
+            persistentVolumeClaim:
+              claimName: raw-data
+---
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: scout-github
+spec:
+  schedule: 0 */12 * * *
+  timeZone: Etc/UTC
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 2
+  failedJobsHistoryLimit: 2
+  jobTemplate:
+    spec:
+      backoffLimit: 1
+      activeDeadlineSeconds: 540
+      template:
+        metadata:
+          labels:
+            app: scouts
+            scout-source: github
+        spec:
+          restartPolicy: OnFailure
+          automountServiceAccountToken: false
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 1000
+            runAsGroup: 1000
+            fsGroup: 1000
+            seccompProfile:
+              type: RuntimeDefault
+          containers:
+          - name: scout
+            image: idea/scouts:unbuilt
+            imagePullPolicy: IfNotPresent
+            command:
+            - python
+            - -m
+            - src.cli
+            args:
+            - --source
+            - github
+            - --mode
+            - incremental
+            - --limit
+            - '6'
+            envFrom:
+            - configMapRef:
+                name: common-config
+            - secretRef:
+                name: app-secrets
+            resources:
+              requests:
+                cpu: 50m
+                memory: 96Mi
+              limits:
+                cpu: 500m
+                memory: 256Mi
+            securityContext:
+              allowPrivilegeEscalation: false
+              capabilities:
+                drop:
+                - ALL
+            volumeMounts:
+            - name: raw-data
+              mountPath: /data/raw
+          volumes:
+          - name: raw-data
+            persistentVolumeClaim:
+              claimName: raw-data
+---
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: scout-devto
+spec:
+  schedule: 0 */12 * * *
+  timeZone: Etc/UTC
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 2
+  failedJobsHistoryLimit: 2
+  jobTemplate:
+    spec:
+      backoffLimit: 1
+      activeDeadlineSeconds: 540
+      template:
+        metadata:
+          labels:
+            app: scouts
+            scout-source: devto
+        spec:
+          restartPolicy: OnFailure
+          automountServiceAccountToken: false
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 1000
+            runAsGroup: 1000
+            fsGroup: 1000
+            seccompProfile:
+              type: RuntimeDefault
+          containers:
+          - name: scout
+            image: idea/scouts:unbuilt
+            imagePullPolicy: IfNotPresent
+            command:
+            - python
+            - -m
+            - src.cli
+            args:
+            - --source
+            - devto
+            - --mode
+            - incremental
+            - --limit
+            - '6'
+            envFrom:
+            - configMapRef:
+                name: common-config
+            - secretRef:
+                name: app-secrets
+            resources:
+              requests:
+                cpu: 50m
+                memory: 96Mi
+              limits:
+                cpu: 500m
+                memory: 256Mi
+            securityContext:
+              allowPrivilegeEscalation: false
+              capabilities:
+                drop:
+                - ALL
+            volumeMounts:
+            - name: raw-data
+              mountPath: /data/raw
+          volumes:
+          - name: raw-data
+            persistentVolumeClaim:
+              claimName: raw-data

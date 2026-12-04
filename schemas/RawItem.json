@@ -1,0 +1,104 @@
+{
+  "properties": {
+    "author_public": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Author Public"
+    },
+    "comments": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Comments"
+    },
+    "created_at": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Created At"
+    },
+    "external_id": {
+      "maxLength": 256,
+      "minLength": 1,
+      "title": "External Id",
+      "type": "string"
+    },
+    "kind": {
+      "enum": [
+        "launch",
+        "complaint",
+        "discussion"
+      ],
+      "title": "Kind",
+      "type": "string"
+    },
+    "score": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Score"
+    },
+    "source": {
+      "enum": [
+        "hn",
+        "github",
+        "devto",
+        "reddit",
+        "producthunt"
+      ],
+      "title": "Source",
+      "type": "string"
+    },
+    "text": {
+      "title": "Text",
+      "type": "string"
+    },
+    "title": {
+      "title": "Title",
+      "type": "string"
+    },
+    "url": {
+      "format": "uri",
+      "maxLength": 2083,
+      "minLength": 1,
+      "title": "Url",
+      "type": "string"
+    }
+  },
+  "required": [
+    "source",
+    "external_id",
+    "url",
+    "title",
+    "text",
+    "kind"
+  ],
+  "title": "RawItem",
+  "type": "object"
+}

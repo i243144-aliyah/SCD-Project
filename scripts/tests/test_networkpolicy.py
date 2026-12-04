@@ -16,7 +16,7 @@ EXPECTED = {
     ("orchestrator", "store", HTTP), ("orchestrator", "verdict", HTTP),
     ("orchestrator", "agentops", HTTP), ("orchestrator", "redis", REDIS),
     ("scouts", "tool-layer", HTTP),
-    ("tool-layer", "agentops", HTTP), ("tool-layer", "redis", REDIS),
+    ("tool-layer", "agentops", HTTP), ("tool-layer", "kb", HTTP), ("tool-layer", "redis", REDIS),
     ("store", "postgres", PG), ("store", "redis", REDIS),
     ("kb", "postgres", PG), ("verdict", "agentops", HTTP), ("agentops", "postgres", PG),
 }

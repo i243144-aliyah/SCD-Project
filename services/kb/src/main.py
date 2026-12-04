@@ -12,6 +12,8 @@ from ideacommon.logging import configure_logging
 from ideacommon.metrics import install_metrics
 from ideacommon.readiness import postgres_ready
 
+from .routes.card_sources import make_router
+
 SERVICE_NAME = "kb"
 MODULE_ID = "M6"
 
@@ -37,6 +39,7 @@ def create_app() -> FastAPI:
             module_id=MODULE_ID,
         ),
     )
+    app.include_router(make_router(settings))
     return app
 
 

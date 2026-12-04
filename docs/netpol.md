@@ -12,7 +12,7 @@ both an egress rule for the caller and an ingress rule for the callee.
 | gateway | store, orchestrator, critic, agentops on TCP 8000 and redis on TCP 6379 | Public API, optional input guard, traces, rate limits and SSE |
 | orchestrator | store, verdict, agentops on TCP 8000 and redis on TCP 6379 | Persist runs, evaluate verdicts, trace and publish events |
 | scouts | tool-layer on TCP 8000 | Fetch through M5 |
-| tool-layer | agentops on TCP 8000 and redis on TCP 6379 | Trace calls and enforce cache, budgets and rate limits |
+| tool-layer | agentops and kb on TCP 8000 and redis on TCP 6379 | Trace calls, look up existing card sources, and enforce cache, budgets and rate limits |
 | store | postgres on TCP 5432 and redis on TCP 6379 | Store repositories, Alembic init container, readiness and cache |
 | kb | postgres on TCP 5432 | Knowledge base readiness |
 | verdict | agentops on TCP 8000 | Verdict traces |

@@ -1,0 +1,45 @@
+{
+  "properties": {
+    "added_raw": {
+      "default": 0,
+      "title": "Added Raw",
+      "type": "integer"
+    },
+    "errors": {
+      "default": 0,
+      "title": "Errors",
+      "type": "integer"
+    },
+    "manifest_path": {
+      "title": "Manifest Path",
+      "type": "string"
+    },
+    "pages_used": {
+      "default": 0,
+      "title": "Pages Used",
+      "type": "integer"
+    },
+    "skipped": {
+      "default": 0,
+      "title": "Skipped",
+      "type": "integer"
+    },
+    "status": {
+      "default": "complete",
+      "enum": [
+        "complete",
+        "partial",
+        "failed",
+        "source_disabled",
+        "circuit_open"
+      ],
+      "title": "Status",
+      "type": "string"
+    }
+  },
+  "required": [
+    "manifest_path"
+  ],
+  "title": "ScoutResult",
+  "type": "object"
+}

@@ -1,0 +1,19 @@
+{
+  "items": [
+    {
+      "id": "card_1557e40e",
+      "name": "Show HN: TypePart – Text to CAD that measures the part it made",
+      "text": "",
+      "url": "https://typepart.com/",
+      "source": "hn",
+      "external_id": "50764810",
+      "created_at": "2026-12-04T18:27:33Z",
+      "score": 1,
+      "comments": 0
+    }
+  ],
+  "source": "hn",
+  "fetched_at": "2026-12-04T18:33:26.187020Z",
+  "cache_hit": false,
+  "sanitiser_flags": []
+}
