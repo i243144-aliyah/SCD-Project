@@ -9,6 +9,12 @@ if [[ -n $(git --no-optional-locks status --porcelain) ]]; then
     tag="$sha-dirty"
 fi
 
+if [[ -n ${IMAGE_TAG:-} ]]; then
+    [[ $IMAGE_TAG =~ ^[a-zA-Z0-9_][a-zA-Z0-9_.-]{0,127}$ ]] || exit 2
+    tag=$IMAGE_TAG
+    sha=$IMAGE_TAG
+fi
+
 push=false
 if [[ ${1:-} == --push ]]; then
     push=true

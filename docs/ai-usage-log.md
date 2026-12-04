@@ -12,5 +12,6 @@
 | 2026-12-03 | Codex CLI | P06 add and locally verify the pull-request checks and collaboration templates | Opened and merged PR #7 after partner review. | Require automated checks on future changes. |
 | 2026-12-03 | Codex CLI | Diagnose PR 7 manifest checksum failures and add verified release-download fallback | Supplied the failing hosted check and pushed the retry fix as 8ff45af. | Recover verified validator downloads while retaining the pinned hashes. |
 | 2026-12-04 | Codex CLI | Close out P00–P06 and capture available evidence | Authorized the closeout and repository updates. | Complete the collaboration records and retain verifiable evidence. |
+| 2026-12-04 | Codex CLI | P07 configure Jenkins, main-only cluster deployment, smoke rollback, and the nightly evaluation stub | (human to fill) | (human to fill) |
 
 Retrospective entries record observable repository actions and the conversation. They leave the attribution of any separate human code edits for the members to confirm.

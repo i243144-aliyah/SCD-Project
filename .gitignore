@@ -20,3 +20,5 @@ coverage/
 /k8s/base/ollama-host.generated.yaml
 
 /k8s/.deploy.*/
+
+/jenkins/.runtime/
