@@ -1,13 +1,16 @@
 | Date | Tool | What you asked for | What you changed | Why |
 | --- | --- | --- | --- | --- |
-| 2026-12-03 | Codex CLI | Check and install the listed setup dependencies, preserving existing installs | (human to fill) | (human to fill) |
-| 2026-12-03 | Codex CLI | Recheck Docker and kubectl after enabling WSL integration | (human to fill) | (human to fill) |
-| 2026-12-03 | Codex CLI | P00 bootstrap the repository skeleton and verify the toolchain | (human to fill) | (human to fill) |
-| 2026-12-03 | Codex CLI | P01 implement and test the shared ideacommon package and verify Ollama structured output | (human to fill) | (human to fill) |
-| 2026-12-03 | Codex CLI | Diagnose the P01 Ollama smoke HTTP 500 and surface the server response | (human to fill) | (human to fill) |
-| 2026-12-03 | Codex CLI | P02 create the local Docker Compose stack and backend service generator, then verify the stack and a disposable service | (human to fill) | (human to fill) |
-| 2026-12-03 | Codex CLI | P03 provision and verify the Calico cluster, image registry, database, cache, and host Ollama route | (human to fill) | (human to fill) |
-| 2026-12-03 | Codex CLI | P04 build and deploy the walking skeleton, including backend readiness, the React UI and ingress smoke checks | (human to fill) | (human to fill) |
-| 2026-12-03 | Codex CLI | P05 connect gateway, orchestrator, Redis SSE, the worked-example verdict, AgentOps, and UI, then verify on Kubernetes | (human to fill) | (human to fill) |
-| 2026-12-03 | Codex CLI | P06 add and locally verify the pull-request checks and collaboration templates | (human to fill) | (human to fill) |
-| 2026-12-03 | Codex CLI | Diagnose PR 7 manifest checksum failures and add verified release-download fallback | (human to fill) | (human to fill) |
+| 2026-12-03 | Codex CLI | Check and install the listed setup dependencies, preserving existing installs | Requested a toolchain inventory and preservation of existing installs. | Establish the prerequisites without replacing working tools. |
+| 2026-12-03 | Codex CLI | Recheck Docker and kubectl after enabling WSL integration | Enabled WSL integration and supplied successful Docker and Ollama host output. | Verify the host checks that were blocked in the sandbox. |
+| 2026-12-03 | Codex CLI | P00 bootstrap the repository skeleton and verify the toolchain | Committed the bootstrap as eef7d72. | Establish the repository structure and local tooling. |
+| 2026-12-03 | Codex CLI | P01 implement and test the shared ideacommon package and verify Ollama structured output | Opened and merged PR #2 after partner review. | Share typed contracts and clients across services. |
+| 2026-12-03 | Codex CLI | Diagnose the P01 Ollama smoke HTTP 500 and surface the server response | Supplied the Ollama smoke-test HTTP 500 traceback. | Make future failures diagnosable from the test output. |
+| 2026-12-03 | Codex CLI | P02 create the local Docker Compose stack and backend service generator, then verify the stack and a disposable service | Opened and merged PR #3 after partner review. | Provide reproducible Compose infrastructure and service scaffolds. |
+| 2026-12-03 | Codex CLI | P03 provision and verify the Calico cluster, image registry, database, cache, and host Ollama route | Opened and merged PR #4 after partner review. | Establish Kubernetes infrastructure and host Ollama access. |
+| 2026-12-03 | Codex CLI | P04 build and deploy the walking skeleton, including backend readiness, the React UI and ingress smoke checks | Opened and merged PR #5 after partner review. | Verify the walking skeleton before adding business logic. |
+| 2026-12-03 | Codex CLI | P05 connect gateway, orchestrator, Redis SSE, the worked-example verdict, AgentOps, and UI, then verify on Kubernetes | Opened and merged PR #6 after partner review and requested browser access for evidence. | Verify the end-to-end thin slice and capture its output. |
+| 2026-12-03 | Codex CLI | P06 add and locally verify the pull-request checks and collaboration templates | Opened and merged PR #7 after partner review. | Require automated checks on future changes. |
+| 2026-12-03 | Codex CLI | Diagnose PR 7 manifest checksum failures and add verified release-download fallback | Supplied the failing hosted check and pushed the retry fix as 8ff45af. | Recover verified validator downloads while retaining the pinned hashes. |
+| 2026-12-04 | Codex CLI | Close out P00–P06 and capture available evidence | Authorized the closeout and repository updates. | Complete the collaboration records and retain verifiable evidence. |
+
+Retrospective entries record observable repository actions and the conversation. They leave the attribution of any separate human code edits for the members to confirm.
