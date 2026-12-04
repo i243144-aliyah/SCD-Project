@@ -32,7 +32,7 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
         as redis,
         httpx.AsyncClient(timeout=10) as http,
     ):
-        app.state.runs = Runs(settings, StreamEvents(redis), http)
+        app.state.runs = Runs(settings, StreamEvents(redis), http, redis)
         yield
 
 

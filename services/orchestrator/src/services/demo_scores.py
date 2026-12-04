@@ -9,8 +9,8 @@ def demo_verdict_request(run_id: UUID, request: RunCreate) -> VerdictRequest:
     # TODO(P10/P21): Replace these synthetic inputs with evidence-backed scorer output.
     return VerdictRequest.model_validate({
         "run_id": str(run_id),
-        "idea_id": "idea_demo",
-        "version": 1,
+        "idea_id": str(request.idea_id) if request.idea_id else "idea_demo",
+        "version": request.idea_version or 1,
         "profile_version": request.profile.profile_version,
         "rubric_set_version": "fixture",
         "goal": "portfolio",

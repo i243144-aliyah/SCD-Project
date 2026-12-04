@@ -1,4 +1,4 @@
-import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, expect, test, vi } from "vitest";
 import ValidationForm from "./ValidationForm";
 
@@ -8,32 +8,35 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
-test("shows streamed progress and the verdict from the runtime API", async () => {
-  class TestStream extends EventTarget {
-    close = vi.fn();
-  }
-  const stream = new TestStream();
-  const connect = vi.fn(function () { return stream; });
-  vi.stubGlobal("EventSource", connect);
-  vi.stubGlobal("fetch", vi.fn().mockResolvedValue(
-    new Response(JSON.stringify({ run_id: "test-run" }), { status: 202 }),
-  ));
+test("signs in and renders authenticated SSE from the runtime API", async () => {
+  const encoder = new TextEncoder();
+  const stream = new ReadableStream({
+    start(controller) {
+      controller.enqueue(encoder.encode("event: run_started\n\nevent: ver"));
+      controller.enqueue(encoder.encode('dict\ndata: {"data":{"verdict":"GO"}}\n\nevent: done\n\n'));
+      controller.close();
+    },
+  });
+  const fetch = vi.fn()
+    .mockResolvedValueOnce(new Response(JSON.stringify({ access_token: "test-token" })))
+    .mockResolvedValueOnce(new Response(JSON.stringify({ profile_version: 1 })))
+    .mockResolvedValueOnce(new Response(JSON.stringify({ run_id: "test-run" }), { status: 202 }))
+    .mockResolvedValueOnce(new Response(stream));
+  vi.stubGlobal("fetch", fetch);
   window.__CONFIG__ = { API_BASE_URL: "/test-api/" };
 
   render(<ValidationForm />);
+  fireEvent.change(screen.getByLabelText("Email"), { target: { value: "student@example.com" } });
+  fireEvent.change(screen.getByLabelText("Password"), { target: { value: "test-password" } });
+  fireEvent.click(screen.getByRole("button", { name: "Sign in" }));
+  fireEvent.change(await screen.findByLabelText("Title"), { target: { value: "Test" } });
   fireEvent.change(screen.getByLabelText("Your idea"), { target: { value: "A test idea" } });
   fireEvent.click(screen.getByRole("button", { name: "Validate" }));
 
-  await waitFor(() => expect(connect).toHaveBeenCalledWith("/test-api/runs/test-run/events"));
-  act(() => stream.dispatchEvent(new MessageEvent("run_started")));
+  expect(await screen.findByText(/"verdict": "GO"/)).toBeTruthy();
   expect(screen.getByText("run_started")).toBeTruthy();
-  expect(screen.queryByRole("heading", { name: "Verdict" })).toBeNull();
-
-  act(() => {
-    stream.dispatchEvent(new MessageEvent("verdict", { data: '{"data":{"verdict":"GO"}}' }));
-    stream.dispatchEvent(new MessageEvent("done"));
-  });
-  expect(screen.getByText(/"verdict": "GO"/)).toBeTruthy();
   expect(screen.getByText("done")).toBeTruthy();
-  expect(stream.close).toHaveBeenCalledOnce();
+  expect(fetch).toHaveBeenCalledWith("/test-api/runs/test-run/events", expect.objectContaining({
+    headers: { Authorization: "Bearer test-token", Accept: "text/event-stream" },
+  }));
 });

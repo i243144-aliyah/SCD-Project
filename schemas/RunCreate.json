@@ -81,25 +81,100 @@
     }
   },
   "properties": {
+    "idea_id": {
+      "anyOf": [
+        {
+          "format": "uuid",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Idea Id"
+    },
     "idea_text": {
-      "maxLength": 5000,
-      "pattern": "\\S",
-      "title": "Idea Text",
-      "type": "string"
+      "anyOf": [
+        {
+          "maxLength": 5000,
+          "pattern": "\\S",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Idea Text"
+    },
+    "idea_version": {
+      "anyOf": [
+        {
+          "minimum": 1,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Idea Version"
     },
     "kind": {
-      "const": "validate",
+      "enum": [
+        "validate",
+        "discover"
+      ],
       "title": "Kind",
       "type": "string"
     },
+    "niche": {
+      "anyOf": [
+        {
+          "maxLength": 200,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Niche"
+    },
+    "notes": {
+      "anyOf": [
+        {
+          "maxLength": 2000,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Notes"
+    },
     "profile": {
       "$ref": "#/$defs/Profile"
+    },
+    "run_id": {
+      "anyOf": [
+        {
+          "format": "uuid",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Run Id"
     }
   },
   "required": [
-    "idea_text",
-    "profile",
-    "kind"
+    "kind",
+    "profile"
   ],
   "title": "RunCreate",
   "type": "object"

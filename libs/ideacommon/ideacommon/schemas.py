@@ -247,8 +247,25 @@ class ValidateRequest(BaseModel):
     profile: Profile
 
 
-class RunCreate(ValidateRequest):
-    kind: Literal["validate"]
+class RunCreate(BaseModel):
+    kind: Literal["validate", "discover"]
+    profile: Profile
+    run_id: UUID | None = None
+    idea_id: UUID | None = None
+    idea_version: Version | None = None
+    idea_text: Annotated[str, StringConstraints(max_length=5000, pattern=r"\S")] | None = None
+    niche: Annotated[str, StringConstraints(max_length=200)] | None = None
+    notes: Annotated[str, StringConstraints(max_length=2000)] | None = None
+
+    @model_validator(mode="after")
+    def check_kind(self) -> "RunCreate":
+        if self.kind == "validate" and self.idea_text is None:
+            raise ValueError("validation requires idea_text")
+        if self.kind == "validate" and self.run_id is not None and (
+            self.idea_id is None or self.idea_version is None
+        ):
+            raise ValueError("a persisted validation run requires an idea version")
+        return self
 
 
 class RunState(BaseModel):

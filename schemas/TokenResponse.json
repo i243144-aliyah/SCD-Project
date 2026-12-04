@@ -1,0 +1,25 @@
+{
+  "properties": {
+    "access_token": {
+      "title": "Access Token",
+      "type": "string"
+    },
+    "expires_in": {
+      "const": 3600,
+      "default": 3600,
+      "title": "Expires In",
+      "type": "integer"
+    },
+    "token_type": {
+      "const": "bearer",
+      "default": "bearer",
+      "title": "Token Type",
+      "type": "string"
+    }
+  },
+  "required": [
+    "access_token"
+  ],
+  "title": "TokenResponse",
+  "type": "object"
+}

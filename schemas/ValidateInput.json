@@ -1,0 +1,25 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "idea_text": {
+      "maxLength": 5000,
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Idea Text",
+      "type": "string"
+    },
+    "title": {
+      "maxLength": 200,
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Title",
+      "type": "string"
+    }
+  },
+  "required": [
+    "title",
+    "idea_text"
+  ],
+  "title": "ValidateInput",
+  "type": "object"
+}
