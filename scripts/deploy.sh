@@ -75,4 +75,5 @@ for module in "${modules[@]}"; do
 done
 
 "${kubectl[@]}" apply -k "$overlay"
+scripts/apply_networkpolicy.sh
 timeout 330 "${kubectl[@]}" -n "$context" rollout status --timeout=300s "${deployments[@]}"

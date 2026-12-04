@@ -12,7 +12,11 @@ export OLLAMA_HOST_IP
 base="$root/k8s/base"
 temporary=$(mktemp "$base/.ollama-host.XXXXXX")
 trap 'rm -f -- "$temporary"' EXIT
-envsubst '${OLLAMA_HOST_IP}' < "$base/ollama-host.yaml" > "$temporary"
+{
+    cat "$base/ollama-host.yaml"
+    printf '%s\n' '---'
+    cat "$base/netpol/allow-ollama-egress.yaml.in"
+} | envsubst '${OLLAMA_HOST_IP}' > "$temporary"
 target="$base/ollama-host.generated.yaml"
 mv -- "$temporary" "$target"
 printf '%s\n' "$target"

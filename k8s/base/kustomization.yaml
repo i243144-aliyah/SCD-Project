@@ -6,7 +6,7 @@ resources:
   - common-config.yaml
   - postgres.yaml
   - redis.yaml
-  - network-policy.yaml
+  - netpol
   - ../../db/init
   - ../../config
   - ingress.yaml
