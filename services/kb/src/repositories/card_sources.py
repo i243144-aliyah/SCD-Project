@@ -23,7 +23,7 @@ async def known_sources(database: SecretStr | None, request: CardSourceLookup) -
             )
             columns = {str(row[0]) for row in await cursor.fetchall()}
             if not columns:
-                # TODO(P14): The ingestion migration will create kb.card_sources.
+                # Allow lookup during bootstrap before the KB migration runs.
                 return KnownCardSources(external_ids=[])
             source_column = "source" if "source" in columns else "platform"
             if source_column not in columns or "url" not in columns:

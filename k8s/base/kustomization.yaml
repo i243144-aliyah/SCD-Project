@@ -16,6 +16,7 @@ resources:
   - apps/scouts.yaml
   - scout-raw-data.yaml
   - scout-cronjobs.yaml
+  - kb-ingestion.yaml
   - apps/tool-layer.yaml
   - apps/kb.yaml
   - apps/analyst.yaml
@@ -32,6 +33,7 @@ patches:
     path: app-defaults.yaml
   - path: verdict-config.yaml
   - path: store-migrations.yaml
+  - path: kb-migrations.yaml
 images:
   - name: idea/gateway
     newName: localhost:5000/idea/gateway

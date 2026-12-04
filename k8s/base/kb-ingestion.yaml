@@ -1,0 +1,54 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: kb-ingestion
+spec:
+  schedule: "15 3 * * *"
+  timeZone: Etc/UTC
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 2
+  failedJobsHistoryLimit: 2
+  jobTemplate:
+    spec:
+      backoffLimit: 0
+      activeDeadlineSeconds: 1800
+      template:
+        metadata:
+          labels:
+            app: kb
+            kb-workload: ingestion
+        spec:
+          restartPolicy: Never
+          automountServiceAccountToken: false
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 1000
+            runAsGroup: 1000
+            seccompProfile:
+              type: RuntimeDefault
+          containers:
+            - name: ingestion
+              image: idea/kb:unbuilt
+              imagePullPolicy: IfNotPresent
+              command: [python, -m, jobs.ingestion.ingestion, ingest]
+              envFrom:
+                - configMapRef:
+                    name: common-config
+                - secretRef:
+                    name: app-secrets
+              resources:
+                requests: {cpu: 250m, memory: 512Mi}
+                limits: {cpu: "1", memory: 1536Mi}
+              securityContext:
+                allowPrivilegeEscalation: false
+                capabilities:
+                  drop: [ALL]
+              volumeMounts:
+                - name: raw-data
+                  mountPath: /data/raw
+                  readOnly: true
+          volumes:
+            - name: raw-data
+              persistentVolumeClaim:
+                claimName: raw-data
+                readOnly: true
