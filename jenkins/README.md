@@ -68,3 +68,5 @@ registry's Docker-published loopback port. Minikube pulls from its
 image digest. On deployment or smoke failure, the pipeline reapplies the
 previous image references and waits for their rollouts. The nightly **Eval**
 stage calls `scripts/check_eval.sh`, which prints `TODO(P30)`.
+
+Jenkins SCM polling is verified with a docs-only merge to `main`.
