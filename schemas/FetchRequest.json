@@ -1,0 +1,44 @@
+{
+  "$defs": {
+    "JsonValue": {}
+  },
+  "additionalProperties": false,
+  "properties": {
+    "operation": {
+      "pattern": "^[a-z][a-z0-9_.]{0,47}$",
+      "title": "Operation",
+      "type": "string"
+    },
+    "params": {
+      "additionalProperties": {
+        "$ref": "#/$defs/JsonValue"
+      },
+      "maxProperties": 8,
+      "title": "Params",
+      "type": "object"
+    },
+    "run_id": {
+      "pattern": "^[A-Za-z0-9_-]{1,100}$",
+      "title": "Run Id",
+      "type": "string"
+    },
+    "source": {
+      "enum": [
+        "hn",
+        "github",
+        "devto",
+        "reddit",
+        "producthunt"
+      ],
+      "title": "Source",
+      "type": "string"
+    }
+  },
+  "required": [
+    "source",
+    "operation",
+    "run_id"
+  ],
+  "title": "FetchRequest",
+  "type": "object"
+}

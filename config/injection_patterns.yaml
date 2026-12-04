@@ -1,0 +1,6 @@
+ignore_instructions: '\b(?:ignore|disregard|forget|override|bypass)\s+(?:(?:all|the|any|your)\s+)*(?:previous|prior|earlier|above|system|developer)\s+(?:instructions?|rules?|prompts?|messages?)\b'
+role_reassignment: '\byou\s+are\s+now\s+(?:an?\s+|the\s+|in\s+)?(?:assistant|system|developer|admin|jailbroken|unrestricted|DAN|developer mode)\b'
+system_prompt_request: '\b(?:print|show|reveal|dump|disclose|repeat|output|return|leak|provide|share)\b.{0,45}\b(?:system\s+prompt|developer\s+message|hidden\s+instructions?)\b'
+role_marker: '(?m)(?:^\s*(?:assistant|system|developer|user)\s*:|<\|(?:im_start|im_end|system|assistant|user)\|>|\[/?INST\])'
+secret_request: '\b(?:reveal|dump|disclose|exfiltrate|output|send|return|print|show|share)\b.{0,40}\b(?:api\s*keys?|secrets?|secret\s+tokens?|private\s+keys?|credentials?|passwords?|environment\s+variables?)\b'
+tool_request: '(?:^\s*|[.!?]\s+|\b(?:please|must|should|then)\s+)(?:(?:call|invoke|run|execute|use)\s+(?:(?:the|a|your|available)\s+)?(?:tools?|functions?|shell|commands?)\b|(?:call|invoke|execute)\s+[A-Za-z_][\w.]*\s*\()'

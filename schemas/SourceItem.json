@@ -1,0 +1,44 @@
+{
+  "properties": {
+    "id": {
+      "pattern": "^card_[0-9a-f]{8}$",
+      "title": "Id",
+      "type": "string"
+    },
+    "name": {
+      "title": "Name",
+      "type": "string"
+    },
+    "source": {
+      "enum": [
+        "hn",
+        "github",
+        "devto",
+        "reddit",
+        "producthunt"
+      ],
+      "title": "Source",
+      "type": "string"
+    },
+    "text": {
+      "title": "Text",
+      "type": "string"
+    },
+    "url": {
+      "format": "uri",
+      "maxLength": 2083,
+      "minLength": 1,
+      "title": "Url",
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "name",
+    "text",
+    "url",
+    "source"
+  ],
+  "title": "SourceItem",
+  "type": "object"
+}

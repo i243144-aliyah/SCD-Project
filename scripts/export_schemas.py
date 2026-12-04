@@ -4,7 +4,7 @@ import argparse
 import json
 from pathlib import Path
 
-from ideacommon import errors, gateway, schemas, store
+from ideacommon import errors, gateway, schemas, sources, store
 from pydantic import BaseModel
 
 DEFAULT_OUTPUT = Path(__file__).resolve().parents[1] / "schemas"
@@ -12,7 +12,7 @@ DEFAULT_OUTPUT = Path(__file__).resolve().parents[1] / "schemas"
 
 def export_schemas(output_dir: Path) -> None:
     output_dir.mkdir(parents=True, exist_ok=True)
-    for module in (schemas, errors, store, gateway):
+    for module in (schemas, errors, store, gateway, sources):
         for name, model in vars(module).items():
             if (
                 isinstance(model, type) and issubclass(model, BaseModel)

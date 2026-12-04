@@ -1,0 +1,92 @@
+{
+  "$defs": {
+    "SourceItem": {
+      "properties": {
+        "id": {
+          "pattern": "^card_[0-9a-f]{8}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "source": {
+          "enum": [
+            "hn",
+            "github",
+            "devto",
+            "reddit",
+            "producthunt"
+          ],
+          "title": "Source",
+          "type": "string"
+        },
+        "text": {
+          "title": "Text",
+          "type": "string"
+        },
+        "url": {
+          "format": "uri",
+          "maxLength": 2083,
+          "minLength": 1,
+          "title": "Url",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "text",
+        "url",
+        "source"
+      ],
+      "title": "SourceItem",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "cache_hit": {
+      "default": false,
+      "title": "Cache Hit",
+      "type": "boolean"
+    },
+    "fetched_at": {
+      "format": "date-time",
+      "title": "Fetched At",
+      "type": "string"
+    },
+    "items": {
+      "items": {
+        "$ref": "#/$defs/SourceItem"
+      },
+      "title": "Items",
+      "type": "array"
+    },
+    "sanitiser_flags": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Sanitiser Flags",
+      "type": "array"
+    },
+    "source": {
+      "enum": [
+        "hn",
+        "github",
+        "devto",
+        "reddit",
+        "producthunt"
+      ],
+      "title": "Source",
+      "type": "string"
+    }
+  },
+  "required": [
+    "items",
+    "source",
+    "fetched_at"
+  ],
+  "title": "FetchResult",
+  "type": "object"
+}

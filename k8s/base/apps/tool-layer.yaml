@@ -14,9 +14,23 @@ spec:
       securityContext:
         runAsUser: 1000
         runAsGroup: 1000
+      volumes:
+        - name: source-config
+          configMap:
+            name: tool-layer-config
       containers:
         - name: app
           image: idea/tool-layer:unbuilt
+          env:
+            - name: HTTP_USER_AGENT
+              valueFrom:
+                configMapKeyRef:
+                  name: tool-layer-config
+                  key: HTTP_USER_AGENT
+          volumeMounts:
+            - name: source-config
+              mountPath: /etc/tool-layer
+              readOnly: true
           ports:
             - name: http
               containerPort: 8000
