@@ -1,2 +1,2 @@
 # Conflict demo
-Status: draft
+Status: approved by A
