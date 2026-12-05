@@ -1,0 +1,182 @@
+[
+  {
+    "id": "eval_455fa268",
+    "title_hash": "31e27db0b2f705889bdaebd4e9d1f72bf43e6cd2d0e04d0b1d8d41263d576d0b",
+    "title_normalized": "ai-powered code review assistant for small teams"
+  },
+  {
+    "id": "eval_eeb06a98",
+    "title_hash": "86f92e438c827ab632627d434aaa0e919b72bd81ef98b4b3670fd8f4d760746e",
+    "title_normalized": "open-source home energy monitor dashboard"
+  },
+  {
+    "id": "eval_d5ce413a",
+    "title_hash": "6ec2aa3a8bd59092aa9b65da7d7ebe1643a70e6e8772907a55df57ece6cf35cf",
+    "title_normalized": "developer changelog generator from git history"
+  },
+  {
+    "id": "eval_f7d2b527",
+    "title_hash": "a1a4def1f0f0ae263513fae33615820ae6b120a5cc04b99dbea43f778c172c83",
+    "title_normalized": "local-first personal knowledge graph"
+  },
+  {
+    "id": "eval_8585899e",
+    "title_hash": "6f706a7bf50f71318b30d8aee5308d546d92856f05d4e08610f76e7efbc6a84e",
+    "title_normalized": "automated accessibility checker for react apps"
+  },
+  {
+    "id": "eval_89c1c98e",
+    "title_hash": "f6267237ff49991bfbc370c225bec1015d5fc3e64e35fc6ade6350822c43cd16",
+    "title_normalized": "smart study planner using spaced repetition"
+  },
+  {
+    "id": "eval_b24b7c33",
+    "title_hash": "0ba3d0d252ff262384f187a434e3b3a288ce5a31855f6d9e839bc617ded91e8c",
+    "title_normalized": "yet another todo app with ai prioritization"
+  },
+  {
+    "id": "eval_368dbbec",
+    "title_hash": "8d18bf77d744466be938b4db7a07363de025ac956bb7222bea049c674c5283db",
+    "title_normalized": "chatgpt wrapper for customer support"
+  },
+  {
+    "id": "eval_5704d100",
+    "title_hash": "50a1db72b9125bb1841f28c2ec1882546eb7203a915a0833a94bb1c602d8efa8",
+    "title_normalized": "ai image generator for social media posts"
+  },
+  {
+    "id": "eval_c391ce50",
+    "title_hash": "f226babef2911d30106203889ca5fa17c9cb78b9f10224231aab4b25b7742c50",
+    "title_normalized": "generic note-taking app with markdown support"
+  },
+  {
+    "id": "eval_45ba4c09",
+    "title_hash": "cebe88baf3ac7a7fafa8bfd53e7dab99190d0479d0af5fd1d18d3f164d975651",
+    "title_normalized": "url shortener with analytics"
+  },
+  {
+    "id": "eval_2968433a",
+    "title_hash": "46db01cde2193655155a15c9cde58fb5aa965c17b4c0b4d45887824b8fd6014a",
+    "title_normalized": "weather dashboard aggregator"
+  },
+  {
+    "id": "eval_cec23b5f",
+    "title_hash": "1d12014c07224a599160ad21d12b4171c71e76af60f5c19cbd97c4c5a451d7d7",
+    "title_normalized": "full ehr system for rural clinics"
+  },
+  {
+    "id": "eval_46d10d7c",
+    "title_hash": "40241f3cd4e1447243e97dff2c6f7a909fdd4b6c7e3693717662b481cef773c1",
+    "title_normalized": "real-time multiplayer game engine"
+  },
+  {
+    "id": "eval_13c8c893",
+    "title_hash": "69910866948472af9841c88380afce1773b5bab136531d72c54a7016959c1818",
+    "title_normalized": "autonomous drone delivery platform"
+  },
+  {
+    "id": "eval_7c3d2929",
+    "title_hash": "4f53c1f3d561270f469bd5f786c6e65bc49763cecd8249ca674f017d2e092e77",
+    "title_normalized": "enterprise crm with salesforce feature parity"
+  },
+  {
+    "id": "eval_a9351296",
+    "title_hash": "a80e30b088f4059ebfb57412668146107da0249170484a4985c9d6e56959dbff",
+    "title_normalized": "self-driving car simulation platform"
+  },
+  {
+    "id": "eval_5b639510",
+    "title_hash": "edac35f47d6af03240387dfdd28c43086f8092a56051ef0bcb54dbf0ffb398e1",
+    "title_normalized": "complete operating system kernel"
+  },
+  {
+    "id": "eval_5ba41b66",
+    "title_hash": "fa4295d5e81bb186ea666ae514a25290224015e419d4788636818f6ab1eff3ee",
+    "title_normalized": "blockchain-based pet pedigree verification"
+  },
+  {
+    "id": "eval_f3afc303",
+    "title_hash": "8e415da701246277cc33a23723ee77027828f41d24023c0747d69ed06a64d788",
+    "title_normalized": "ar app for identifying rare mushrooms"
+  },
+  {
+    "id": "eval_596c04f8",
+    "title_hash": "668f21d578a85af31b0ff691b2628daae1a8a242a06806aada2b560d69d0c0a2",
+    "title_normalized": "smart compost bin iot monitor"
+  },
+  {
+    "id": "eval_1450428d",
+    "title_hash": "ac79c8b7f9d0007c01fce824083fa06e6028ea2a43145ce6d340af87812cd820",
+    "title_normalized": "ai judge for poetry competitions"
+  },
+  {
+    "id": "eval_4d54e4b4",
+    "title_hash": "c8300176f443f711781d31294a80a8c3fce9ea9811f93f6faaaa03815a8f09e0",
+    "title_normalized": "haptic feedback system for online cooking classes"
+  },
+  {
+    "id": "eval_73705823",
+    "title_hash": "ca1d8f851c5c2044347755cd0356439093c57ca19853d3358a053b9b2ccee08f",
+    "title_normalized": "smell digitization for e-commerce"
+  },
+  {
+    "id": "eval_e74f8b1c",
+    "title_hash": "983442eb25bdf9dee833f6242de5c00241957cfb30f5e9aa9f97c6d5eebd5e3e",
+    "title_normalized": "local business review aggregator"
+  },
+  {
+    "id": "eval_d9209578",
+    "title_hash": "dc9db18244d93737e7bfbfdbf79c34f5b2b5ce3addfaf466d7fd44486bc19b65",
+    "title_normalized": "markdown-based resume builder"
+  },
+  {
+    "id": "eval_18f316db",
+    "title_hash": "eefdfec7a9dbc164eadd901a96838ca2368da0281b15e8d3bf11823e50ae0410",
+    "title_normalized": "podcast transcript search engine"
+  },
+  {
+    "id": "eval_13b40396",
+    "title_hash": "9e7672101061cf2e3fe169b0302d317f1e72dc215e2370c6d8a1c8f1f2b2b818",
+    "title_normalized": "personal carbon footprint tracker"
+  },
+  {
+    "id": "eval_87b30ac1",
+    "title_hash": "82882b7f08b65b277dbf84cd0e7ddb84d83315337916b3f05e6f82da36853e33",
+    "title_normalized": "open-source figma plugin marketplace"
+  },
+  {
+    "id": "eval_a5f32675",
+    "title_hash": "25d3dd65cbce0e403cb239c070751800642206a3ab0e954c8f39c4f3f50c4e72",
+    "title_normalized": "ai meeting notes summarizer"
+  },
+  {
+    "id": "eval_b4f6ceec",
+    "title_hash": "edfda3ff05cc010d6f76cf3406e103d9ed5441eeff2321192bd5317f5472a40a",
+    "title_normalized": "automated social media scraper for lead generation"
+  },
+  {
+    "id": "eval_54eabca1",
+    "title_hash": "124b0fd258b939ade495c97f317ed26ad2b7ae9d821d9726214f8b0f1e5c99a4",
+    "title_normalized": "face recognition attendance system for schools"
+  },
+  {
+    "id": "eval_5d59a517",
+    "title_hash": "790f4cc98e13a34c9bd30a5cd73b0dc44d1e7f479ec563dca3f6bd2f876e6cc6",
+    "title_normalized": "ai-generated fake review detector and generator"
+  },
+  {
+    "id": "eval_69682ae8",
+    "title_hash": "798bb9d4f5002764aa9be4fb91fd4cf3e259151c1958ce180ef2ec9d5e58e030",
+    "title_normalized": "crypto mixer with privacy features"
+  },
+  {
+    "id": "eval_309d36ca",
+    "title_hash": "edf87a602c8b99871515983a2477928bb3971d8c02f918b92456b43afa8e63e9",
+    "title_normalized": "employee keystroke and screen monitoring tool"
+  },
+  {
+    "id": "eval_6b9551da",
+    "title_hash": "0ddce4288960bb86c116a591d517f8a758e5a942f2ac0531a714f55db766eda8",
+    "title_normalized": "medical diagnosis chatbot without regulatory approval"
+  }
+]
