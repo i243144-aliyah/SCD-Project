@@ -1,0 +1,46 @@
+# Risk keywords by category
+personal_data:
+  - personal data
+  - user data
+  - privacy
+  - gdpr
+  - pii
+  - email addresses
+  - phone numbers
+  - location data
+health:
+  - health
+  - medical
+  - patient
+  - hipaa
+  - diagnosis
+  - treatment
+  - clinical
+children:
+  - children
+  - kids
+  - minors
+  - coppa
+  - age verification
+  - parental consent
+payments:
+  - payment
+  - credit card
+  - stripe
+  - paypal
+  - financial
+  - banking
+  - pci
+  - money transfer
+tos_scraping:
+  - scraping
+  - crawling
+  - web scraping
+  - data extraction
+  - terms of service
+platform_dependency:
+  - platform api
+  - api dependency
+  - rate limit
+  - vendor lock-in
+  - third-party

@@ -1,0 +1,15 @@
+# Feature type -> estimated hours
+auth: 12
+crud: 10
+payments: 25
+ml_model: 40
+scraping: 20
+realtime: 30
+mobile_app: 60
+admin_dashboard: 15
+api_integration: 15
+search: 12
+notifications: 8
+analytics: 20
+file_upload: 10
+chat: 25
