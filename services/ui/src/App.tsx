@@ -1,55 +1,49 @@
-import { useEffect, useState } from "react";
-import ValidationForm from "./ValidationForm";
-
-declare global {
-  interface Window {
-    __CONFIG__?: { API_BASE_URL?: string };
-  }
-}
-
-type GatewayStatus = "checking" | "ready" | "unavailable";
-
-const statusText: Record<GatewayStatus, string> = {
-  checking: "Checking gateway…",
-  ready: "Gateway ready",
-  unavailable: "Gateway unavailable",
-};
+import { isAuthenticated, setToken } from "./api";
+import { matchRoute, useNavigate, useRoute } from "./router";
+import ComparePage from "./pages/ComparePage";
+import DiscoverPage from "./pages/DiscoverPage";
+import HistoryPage from "./pages/HistoryPage";
+import IdeaPage from "./pages/IdeaPage";
+import LoginPage from "./pages/LoginPage";
+import ProfilePage from "./pages/ProfilePage";
+import RunPage from "./pages/RunPage";
+import ValidatePage from "./pages/ValidatePage";
 
 export default function App() {
-  const [status, setStatus] = useState<GatewayStatus>("checking");
+  const route = useRoute();
+  const nav = useNavigate();
 
-  useEffect(() => {
-    const baseUrl = window.__CONFIG__?.API_BASE_URL;
-    if (!baseUrl) {
-      setStatus("unavailable");
-      return;
-    }
+  if (!isAuthenticated() && route !== "/") {
+    nav("/");
+    return null;
+  }
 
-    const request = new AbortController();
-    async function checkReady(url: string) {
-      try {
-        const response = await fetch(url, { signal: request.signal });
-        const result: { status?: string } = response.ok ? await response.json() : {};
-        if (!request.signal.aborted) {
-          setStatus(result.status === "ready" ? "ready" : "unavailable");
-        }
-      } catch {
-        if (!request.signal.aborted) setStatus("unavailable");
-      }
-    }
+  if (route === "/") return <LoginPage />;
+  if (route === "/profile") return <ProfilePage />;
+  if (route === "/discover") return <DiscoverPage />;
+  if (route === "/validate") return <ValidatePage />;
+  if (route === "/history") return <HistoryPage />;
+  if (route === "/compare") return <ComparePage />;
 
-    void checkReady(`${baseUrl.replace(/\/+$/, "")}/ready`);
-    return () => request.abort();
-  }, []);
+  const ideaMatch = matchRoute(route, "/idea/:id");
+  if (ideaMatch) return <IdeaPage ideaId={ideaMatch.id} />;
+
+  const runMatch = matchRoute(route, "/run/:id");
+  if (runMatch) return <RunPage runId={runMatch.id} />;
 
   return (
-    <main className="status-panel">
+    <main className="page">
       <h1>Idea Validator</h1>
-      <p role="status" className="gateway-status" data-state={status}>
-        <span aria-hidden="true" className="status-indicator" />
-        {statusText[status]}
-      </p>
-      <ValidationForm />
+      <nav className="main-nav">
+        <button type="button" onClick={() => nav("/validate")}>Validate</button>
+        <button type="button" onClick={() => nav("/discover")}>Discover</button>
+        <button type="button" onClick={() => nav("/profile")}>Profile</button>
+        <button type="button" onClick={() => nav("/history")}>History</button>
+        <button type="button" onClick={() => nav("/compare")}>Compare</button>
+        <button type="button" className="btn-secondary" onClick={() => { setToken(""); nav("/"); }}>
+          Sign out
+        </button>
+      </nav>
     </main>
   );
 }
