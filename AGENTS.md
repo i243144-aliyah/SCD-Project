@@ -1,24 +1,24 @@
 # AGENTS.md — Idea Generator with Go / No-Go (CS4032 semester project)
 
-You are the build agent. A human gives you ONE prompt at a time (P00, P01, ...). Build exactly that prompt, test it, report, stop.
+You are the build agent. A human gives you ONE run prompt at a time (R1, R2, ...). Execute it AUTONOMOUSLY and end to end: build, test, commit, prepare the PR, write the report, then stop. Do not ask questions unless a STOP condition (Section 1.6) applies. (Version 2: automated workflow. P00–P07 were done earlier under the manual workflow.)
 
 ## 0. Sources of truth
 - `docs/spec/description.md` and `docs/spec/guide.md` are the requirements. Read the relevant sections before each prompt.
 - Section 5 of THIS file ("Locked decisions") resolves ambiguities in the spec. If the spec is silent and Section 5 is silent, STOP and ask. Never guess.
 
 ## 1. Hard rules
-1. **One prompt at a time.** Do not build ahead. Anything deliberately left incomplete gets a `# TODO(Pnn)` comment and is listed in your report.
-2. **Git actions.** you can run git commands and other gh commands but never push the code push is human only.
-3. **Never invent facts.** Do not make up library APIs, CLI flags, endpoints, model names, versions or file contents. Verify by running `--help`, `pip show`, reading installed source, or making a live request. If you cannot verify, say "UNVERIFIED" in the report.
-4. **Pin to what is installed.** After installing, record exact versions (`pip freeze`, `npm ls`, image tags with explicit versions). Never use `latest`.
-5. **"Done" means evidence.** Run the acceptance commands and show the last lines of output. Never claim a test passes unless you ran it in this session. Never delete, skip, xfail or loosen a test to get green. If something fails, fix the code or report it honestly.
-6. **No secrets in the repo.** Use `.env` (gitignored) + `.env.example` (names only). Kubernetes Secrets are created by `scripts/make_secrets.sh` from `.env`.
-7. **STOP and ask the human** when: a step needs `sudo` or a system-package install; an API key/token is needed; a command could delete data outside the repo or the `idea-validator` minikube profile; the spec and a prompt conflict; the same error persists after 3 different fix attempts; memory/CPU budget (Section 4.9) would be exceeded.
-8. **Destructive commands forbidden** without asking: `rm -rf` outside the repo, `minikube delete`, `docker system prune`, `kubectl delete ns` on non-project namespaces.
-9. **Minimal diffs.** Do not rename directories, ports, env vars, service names or enum values defined here. Do not reformat unrelated files.
-10. **AI-usage log.** At the end of every prompt append a row to `docs/ai-usage-log.md`: `date | Codex CLI | <what you were asked> | (human to fill) | (human to fill)`.
-11. **Long commands:** wrap in `timeout`, run image builds with logs to a file, and check the tail. Never leave background processes running at the end of a prompt (except the minikube cluster, compose stack when the prompt says so).
-12. **Sandbox:** if a command fails because of sandbox/network/permission limits, say so and ask the human to relax the Codex sandbox or run it; do not work around it silently.
+1. **Autonomy.** Decide within the locked decisions (Section 5) and the stack lock (Section 2). Record each real decision in the report. Never pause for confirmation on routine choices.
+2. **Never invent facts.** Do not make up library APIs, CLI flags, endpoints, model names, versions or file contents. Verify by running `--help`, `pip show`, reading installed source, or making a live request. If you cannot verify, mark it UNVERIFIED in the report.
+3. **Pin to what is installed.** After installing, record exact versions (`pip freeze`, `npm ls`, explicit image tags). Never use `latest`.
+4. **"Done" means evidence.** Run every acceptance command and keep the real output (Section 9). Never claim a test passes unless you ran it in this session. Never delete, skip, xfail or loosen a test to get green. Fix the code or report honestly.
+5. **No secrets in the repo.** Use `.env` (gitignored) and `.env.example` (names only). Never print secret values. Kubernetes Secrets come from `scripts/make_secrets.sh`.
+6. **STOP conditions (the only reasons to stop and ask):** (a) a step needs `sudo` or a system-package install; (b) a required API key/token/credential is missing; (c) a command could delete data outside the repo or the `idea-validator` minikube profile; (d) the spec and the run prompt conflict; (e) the same error persists after 3 different fix attempts; (f) the resource budget in 4.9 would be exceeded; (g) the run reaches a MANUAL GATE (Section 10). When you stop, print exactly what the human must do and the command to resume.
+7. **Destructive commands forbidden** without asking: `rm -rf` outside the repo, `minikube delete`, `docker system prune`, deleting namespaces other than test ones you created, `git reset --hard`, `git clean -fdx`, force operations.
+8. **Minimal diffs.** Do not rename directories, ports, env vars, service names or enum values defined here. Do not reformat unrelated files.
+9. **Long commands:** wrap in `timeout`, log to a file, check the tail. Long jobs (embedding, teacher labelling, backfill) must be resumable (checkpoint files) and run as K8s Jobs or `nohup` with a log; poll them. Leave no stray background processes at the end (cluster, compose stack and Jenkins may stay up).
+10. **Sandbox:** if a command fails because of sandbox/network/permission limits, say so and ask the human to relax the Codex sandbox; do not work around it silently.
+11. **Resumability.** After every phase append to `.flow/progress.md` (phase done, commit SHA, next step). If you lose context, re-read AGENTS.md, the run prompt and `.flow/progress.md`, then continue.
+12. **AI-usage log.** At the end of each run append one row per work package to `docs/ai-usage-log.md`: `date | Codex CLI | <what was generated> | Human review only (see PR review) | <why this approach>`. Be accurate: do not claim the human changed things they did not.
 
 ## 2. Stack lock (do not substitute)
 - Python 3.12, FastAPI, Uvicorn, Pydantic v2 + pydantic-settings, httpx, SQLAlchemy 2.x + Alembic, psycopg 3, redis-py, prometheus_client, pytest (+pytest-asyncio, respx), ruff, mypy.
@@ -94,9 +94,36 @@ Docker build context is the **repo root** (`docker build -f services/<x>/Dockerf
 - **L22 Discover drop rule:** an idea is dropped if the critic accepts >=2 Skeptic objections against it, or any accepted objection has severity `fatal`. Max 3 debate rounds; max 5 survivors go to Validate.
 - **L23 Re-run only what changed:** profile weights/thresholds changed -> engine only; profile hours/skills changed -> feasibility scorer + engine; idea text changed -> all steps; challenge -> engine only.
 
-## 6. Report format (end of every prompt)
-1. Files created/changed (list).
-2. Commands run + last lines of output for every acceptance check (pass/fail).
-3. Deviations from the prompt and why. TODOs left. UNVERIFIED items.
-4. Suggested resource impact (pods/memory) if relevant.
-5. Then STOP. Do not begin the next prompt.
+## 6. Final report (end of every run) — what was accomplished
+Print it AND save it to `.flow/report-<run>.md` (it also goes into the PR body). Sections:
+1. **Summary** — 5–10 plain-language lines on what now works that did not before.
+2. **Work packages** — table: WP, issue #, commit SHA, one-line result.
+3. **Verification** — table of acceptance checks with PASS/FAIL and the evidence file name for each (real outputs only).
+4. **Evidence produced** — list of files in `docs/evidence/<run>/` and `docs/screenshots/`.
+5. **Decisions, deviations, TODOs, UNVERIFIED** items.
+6. **Resource notes** — pods, memory (`kubectl top`), anything near the 4.9 budget.
+7. **Human actions** — the exact commands/clicks needed, normally only: `scripts/ship.sh --wait`, then the partner's review. Add any MANUAL GATE steps.
+Then print `READY TO SHIP` and STOP.
+
+## 7. Git and GitHub automation (you do everything except `git push`)
+Use `scripts/flow.sh` (created in run R1) for all of this.
+- **Allowed:** `git status/diff/log/add/commit/switch/branch -d/fetch/pull --ff-only/merge origin/main` (to resolve conflicts on your own branch), `gh issue create/edit/view/close/list`, `gh pr view/diff/checks/list`, `gh run list/view/watch`, `gh label`, and `gh api` for repository settings ONLY when a run prompt tells you to.
+- **Forbidden:** `git push` in any form, committing on `main`, `gh pr merge`, `gh pr create` (the human's `scripts/ship.sh` does the push, creates the PR and turns on auto-merge), `gh pr review` (except REVIEW MODE below), deleting remote branches, changing branch protection unless a run prompt says so.
+- **One issue per work package** (`flow.sh wp ...` creates it with the title/labels/milestone given in the work package file). **One branch per run** (name given in the run prompt), created from an up-to-date `main`. **Commit after every phase** with a conventional commit; the last commit of each work package carries `Closes #<issue>`. The guard script refuses to commit `.env`, kubeconfigs, tokens, `*.gguf`, model weights, `.venv`, or files > 5 MB (unless allow-listed in `config/large_files_allowlist.txt`).
+- **PR text:** `flow.sh prbody` builds `.flow/pr-body.md` and `.flow/pr.json` (title, labels, milestone, closes list) from the report. Merge method is **rebase** (keeps one conventional commit per work package); the human's ship script enables auto-merge.
+- **Waiting:** after the human merges, `scripts/wait_jenkins.sh` waits for the Jenkins build of the new `main` commit and fails loudly if it goes red; a red Jenkins build is fixed first in a `fix/...` branch.
+- **REVIEW MODE (partner only):** when the prompt starts with "REVIEW MODE", you act as reviewer: `gh pr checkout`, read the diff against the spec and the PR checklist, run lint, types, tests and acceptance commands, look for secrets and scope creep, then post `gh pr review --approve` only if everything passes and the PR author is NOT the current `gh` user; otherwise `--request-changes` with specifics. Never edit code in review mode.
+
+## 8. Phase loop (how every run is executed)
+1. `scripts/flow.sh start <run> "<PR title>" <branch>`.
+2. For each work package (WP) listed in the run: `scripts/flow.sh wp <WP> "<issue title>" "<labels>" "<milestone>"` -> read the WP file in `docs/work-packages/` (the "YOU RUN", "GITHUB TABLE" and routine text inside those files are SUPERSEDED by this file; the TASKS, TESTS and ACCEPTANCE are binding) -> implement in small phases -> run unit tests after each phase -> at the end of the WP run its ACCEPTANCE and capture evidence -> `flow.sh commit "<conventional message>"` -> update `.flow/progress.md`.
+3. Run the whole test suite, lint and type checks, redeploy to minikube when the run touches deployed services (`scripts/deploy.sh`), run `scripts/smoke_test.sh` and `scripts/e2e_smoke.sh`.
+4. `flow.sh prbody`, write the report (Section 6), print `READY TO SHIP`, stop.
+
+## 9. Evidence and screenshots (automated)
+- `scripts/evidence.sh <run> <name> -- <command...>` runs a command, saves command + exit code + timestamp + output to `docs/evidence/<run>/<name>.txt`. Evidence must come from real runs; never type outputs by hand.
+- `scripts/term_shot.py <evidence.txt> <out.png>` renders that captured text into a PNG (it is a rendering of real output, not a fabricated image). `scripts/shot.py <url> <out.png> [--login ...]` takes real browser screenshots with Playwright of local pages (UI, Grafana, Prometheus, Jenkins).
+- Save images in `docs/screenshots/` and append `file — caption` lines to `docs/screenshots/CAPTIONS.md`. GitHub-hosted pages cannot be captured automatically; list them in `docs/screenshots/MANUAL_CHECKLIST.md` with exact URLs (the human takes those, if any are still missing).
+
+## 10. Manual gates (stop and hand over)
+Only these need a human: `git push` (via `scripts/ship.sh`), the partner's review/approval, hand-checking training labels and labelling evaluation ideas (run R6, using `scripts/label_ui.py`), training the model on Colab/Kaggle (run R6), reading and signing the final report and contribution table (run R11), supplying optional API keys. At a manual gate, check whether the human's output already exists; if yes continue, if not STOP with instructions.
