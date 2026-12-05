@@ -17,7 +17,7 @@ def _cosine(a: Any, b: Any) -> float:
 
 
 def _parse_embedding(text: str) -> Any:
-    import numpy as np  # type: ignore[import-not-found]
+    import numpy as np
 
     text = text.strip()
     if text.startswith("["):
@@ -31,7 +31,7 @@ def detect_gaps(
     min_cards: int = 2,
 ) -> list[dict[str, Any]]:
     """Return gap records for niche pairs whose centroid similarity < gap_threshold."""
-    import numpy as np  # type: ignore[import-not-found]
+    import numpy as np
 
     niche_embeddings: dict[str, list[Any]] = defaultdict(list)
     for row in card_rows:

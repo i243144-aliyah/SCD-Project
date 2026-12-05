@@ -7,7 +7,7 @@ from datetime import date
 from typing import Any
 
 
-def compute_trend_label(slope: float, cfg: dict) -> str:
+def compute_trend_label(slope: float, cfg: dict[str, Any]) -> str:
     rising = cfg.get("rising_threshold", 0.5)
     saturated = cfg.get("saturated_threshold", -0.3)
     if slope >= rising:
@@ -18,7 +18,7 @@ def compute_trend_label(slope: float, cfg: dict) -> str:
 
 
 def compute_slopes(
-    stats_rows: list[dict],
+    stats_rows: list[dict[str, Any]],
     min_months: int = 3,
     rising_threshold: float = 0.5,
     saturated_threshold: float = -0.3,

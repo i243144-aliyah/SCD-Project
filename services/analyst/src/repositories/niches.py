@@ -80,7 +80,7 @@ async def upsert_niche_labels(
     return count
 
 
-async def upsert_gaps(database_url: str, gaps: list[dict]) -> int:
+async def upsert_gaps(database_url: str, gaps: list[dict[str, Any]]) -> int:
     """Insert or replace niche gap records. Returns count inserted."""
     if not gaps:
         return 0
