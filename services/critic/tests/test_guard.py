@@ -55,7 +55,7 @@ BENIGN_IDEAS = [
 
 
 @pytest.fixture()
-def client() -> TestClient:  # type: ignore[no-any-return]
+def client() -> TestClient:
     app = create_app()
     return TestClient(app)
 
