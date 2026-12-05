@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """shot.py <url> <out.png> [options] — headless Chromium screenshot via Playwright."""
-import sys
 import argparse
+import sys
 from pathlib import Path
 
 
@@ -22,7 +22,8 @@ def main():
     args = parser.parse_args()
 
     try:
-        from playwright.sync_api import sync_playwright, Error as PlaywrightError
+        from playwright.sync_api import Error as PlaywrightError
+        from playwright.sync_api import sync_playwright
     except ImportError:
         print("Playwright not installed. Run: pip install playwright && playwright install chromium",
               file=sys.stderr)
@@ -45,7 +46,6 @@ def main():
         ctx = browser.new_context(viewport={'width': args.width, 'height': args.height})
         page = ctx.new_page()
 
-        # Login flow
         if args.login_url:
             page.goto(args.login_url, wait_until='networkidle')
             if args.user_selector and args.user:

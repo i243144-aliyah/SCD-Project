@@ -25,13 +25,12 @@ def make_router(database_url: str | None) -> APIRouter:
     @router.post("/trace", status_code=204)
     async def collect_trace(records: list[TraceRecord]) -> Response:
         log_records(records)
-        # Persist to DB and JSONL
         rows = [r.model_dump() for r in records]
-        try:
-            await insert_trace_records(_db(), rows)
-        except (OSError, RuntimeError):
-            pass  # Non-fatal: logging already captured it
-        # Append to JSONL
+        if database_url:
+            try:
+                await insert_trace_records(database_url, rows)
+            except (OSError, RuntimeError):
+                pass
         from ideacommon.replay import append_trace
         for row in rows:
             if row.get("run_id"):

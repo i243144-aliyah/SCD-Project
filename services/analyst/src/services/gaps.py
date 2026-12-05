@@ -5,17 +5,19 @@ from __future__ import annotations
 import hashlib
 from collections import defaultdict
 
-import numpy as np
 
+def _cosine(a, b) -> float:
+    import numpy as np
 
-def _cosine(a: np.ndarray, b: np.ndarray) -> float:
     na, nb = np.linalg.norm(a), np.linalg.norm(b)
     if na == 0 or nb == 0:
         return 0.0
     return float(np.dot(a, b) / (na * nb))
 
 
-def _parse_embedding(text: str) -> np.ndarray:
+def _parse_embedding(text: str):
+    import numpy as np
+
     text = text.strip()
     if text.startswith("["):
         return np.array([float(x) for x in text[1:-1].split(",")], dtype=np.float32)
@@ -28,7 +30,9 @@ def detect_gaps(
     min_cards: int = 2,
 ) -> list[dict]:
     """Return gap records for niche pairs whose centroid similarity < gap_threshold."""
-    niche_embeddings: dict[str, list[np.ndarray]] = defaultdict(list)
+    import numpy as np
+
+    niche_embeddings: dict[str, list] = defaultdict(list)
     for row in card_rows:
         nid = row.get("niche")
         emb_text = row.get("embedding_text", "")
@@ -38,15 +42,13 @@ def detect_gaps(
             except ValueError:
                 continue
 
-    # Require at least min_cards per niche
     eligible = {
         nid: vecs
         for nid, vecs in niche_embeddings.items()
         if len(vecs) >= min_cards
     }
 
-    # Compute centroids
-    centroids: dict[str, np.ndarray] = {
+    centroids = {
         nid: np.mean(vecs, axis=0) for nid, vecs in eligible.items()
     }
 

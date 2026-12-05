@@ -4,6 +4,7 @@ import sys
 import textwrap
 from pathlib import Path
 
+
 def main():
     if len(sys.argv) != 3:
         print("Usage: term_shot.py <evidence.txt> <out.png>", file=sys.stderr)
@@ -42,10 +43,10 @@ def main():
         fc_out = subprocess.check_output(['fc-list', ':spacing=mono', '--format=%{file}\n'],
                                           stderr=subprocess.DEVNULL, text=True)
         for f in fc_out.strip().splitlines():
-            if f.endswith('.ttf') or f.endswith('.otf'):
+            if f.endswith(('.ttf', '.otf')):
                 font_path = f.strip()
                 break
-    except Exception:
+    except (FileNotFoundError, OSError):
         pass
 
     font_size = 13
@@ -53,7 +54,7 @@ def main():
     if font_path:
         try:
             font = ImageFont.truetype(font_path, font_size)
-        except Exception:
+        except (OSError, ValueError):
             font = None
 
     if font is None:
@@ -82,7 +83,7 @@ def main():
         bbox = dummy_draw.textbbox((0, 0), 'A', font=font)
         char_w = bbox[2] - bbox[0]
         char_h = bbox[3] - bbox[1] + 2
-    except Exception:
+    except (AttributeError, TypeError):
         char_w, char_h = 8, 16
 
     pad = 16
@@ -105,7 +106,7 @@ def main():
             color = omit_color
         try:
             draw.text((pad, y), line[:MAX_COLS], font=font, fill=color)
-        except Exception:
+        except (TypeError, OSError):
             pass
         y += char_h
 

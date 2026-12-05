@@ -5,8 +5,6 @@ from __future__ import annotations
 import re
 from collections import Counter, defaultdict
 
-import numpy as np
-
 
 def _parse_embedding(text: str) -> list[float]:
     """Parse a Postgres vector literal like '[0.1,0.2,...]' into a float list."""
@@ -39,6 +37,8 @@ def cluster_niches(
     min_cluster_size: int = 3,
 ) -> dict[str, int]:
     """Run k-means over card embeddings; return mapping card_id -> cluster_id."""
+    import numpy as np
+
     if not card_rows:
         return {}
 
