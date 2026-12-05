@@ -1,9 +1,10 @@
 """Tests for analyst gaps service."""
 
-import numpy as np
 import pytest
 
-from src.services.gaps import detect_gaps
+numpy = pytest.importorskip("numpy")  # skip test file if numpy not installed
+
+from services.analyst.src.services.gaps import detect_gaps
 
 
 def _make_embedding(values: list[float]) -> str:
@@ -15,7 +16,6 @@ def _make_card(card_id: str, niche: str, vec: list[float]) -> dict:
 
 
 def test_similar_niches_not_a_gap():
-    # Same direction = high similarity, should NOT be a gap
     rows = [
         _make_card("c1", "n1", [1.0, 0.0, 0.0, 0.0]),
         _make_card("c2", "n1", [0.9, 0.1, 0.0, 0.0]),
@@ -40,7 +40,6 @@ def test_orthogonal_niches_are_gaps():
 
 
 def test_min_cards_filter():
-    # n2 has only 1 card — should be filtered out
     rows = [
         _make_card("c1", "n1", [1.0, 0.0, 0.0, 0.0]),
         _make_card("c2", "n1", [1.0, 0.0, 0.0, 0.0]),

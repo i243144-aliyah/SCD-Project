@@ -2,9 +2,7 @@
 
 from __future__ import annotations
 
-import json
-from datetime import datetime
-from typing import Any
+from datetime import UTC, datetime
 
 
 async def _connect(database_url: str):
@@ -40,7 +38,7 @@ async def insert_trace_records(database_url: str, records: list[dict]) -> int:
                     r.get("model"),
                     bool(r.get("cache_hit")),
                     r.get("error"),
-                    r.get("ts") or datetime.utcnow(),
+                    r.get("ts") or datetime.now(tz=UTC),
                 ),
             )
             count += cur.rowcount

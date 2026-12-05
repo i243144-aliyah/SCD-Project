@@ -1,12 +1,7 @@
 """Tests for ideacommon registry (uses a temp lock file)."""
 
-import json
-import pathlib
-import tempfile
-
-import pytest
-
 import ideacommon.registry as reg_module
+import pytest
 from ideacommon.registry import check, list_entries, register, remove, sha256_of
 
 
@@ -22,7 +17,7 @@ def test_register_and_check_ok():
     content = "my prompt text"
     digest = register("test_prompt", content)
     assert len(digest) == 64
-    ok, msg = check("test_prompt", content)
+    ok, _msg = check("test_prompt", content)
     assert ok is True
 
 

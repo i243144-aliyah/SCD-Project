@@ -2,10 +2,8 @@
 
 from __future__ import annotations
 
-import ast
 import re
 from collections import Counter, defaultdict
-from typing import Any
 
 import numpy as np
 

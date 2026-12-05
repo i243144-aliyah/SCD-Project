@@ -2,7 +2,8 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+import logging
+from dataclasses import dataclass
 from typing import Any
 
 import yaml
@@ -68,8 +69,8 @@ class BudgetTracker:
             try:
                 import redis.asyncio as aioredis  # type: ignore[import]
                 self._redis = await aioredis.from_url(self._redis_url, decode_responses=True)
-            except Exception:
-                pass
+            except (ImportError, OSError):
+                logging.getLogger(__name__).debug("Redis unavailable", exc_info=True)
         return self._redis
 
     def _key(self) -> str:

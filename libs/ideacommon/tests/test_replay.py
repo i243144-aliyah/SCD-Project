@@ -1,10 +1,6 @@
 """Tests for ideacommon replay system."""
 
-import json
-import pathlib
-
 import pytest
-
 from ideacommon.replay import append_trace, load_trace, replay_check, replay_summary
 
 

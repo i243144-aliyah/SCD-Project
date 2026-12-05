@@ -2,17 +2,12 @@
 
 from datetime import date
 
-import pytest
-
-from src.services.trends import compute_slopes
+from services.analyst.src.services.trends import compute_slopes
 
 
 def _make_stats(niche_id: str, launches_by_month: list[int]) -> list[dict]:
-    base = date(2024, 1, 1)
     rows = []
     for i, v in enumerate(launches_by_month):
-        month = date(2024, 1 + i // 12 if i < 12 else 2025, (i % 12) + 1, )
-        # Simpler: just use sequential months
         rows.append({"niche_id": niche_id, "month": date(2024 + i // 12, (i % 12) + 1, 1), "launches": v})
     return rows
 

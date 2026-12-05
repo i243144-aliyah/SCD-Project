@@ -2,8 +2,6 @@
 
 import asyncio
 
-import pytest
-
 from ideacommon.budget import BudgetLimits, BudgetState, BudgetTracker, _load_limits
 
 
@@ -34,7 +32,7 @@ def test_budget_check_state_returns_zeros_without_redis():
 def test_budget_needs_approval_false_when_empty():
     async def _inner():
         tracker = BudgetTracker(run_id="run-test-approval", redis_url=None)
-        needs, reason = await tracker.needs_approval()
+        needs, _reason = await tracker.needs_approval()
         assert needs is False
     asyncio.run(_inner())
 

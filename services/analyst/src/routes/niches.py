@@ -18,7 +18,6 @@ from ..repositories.niches import (
     upsert_niche_labels,
 )
 from ..schemas import ClassifyRequest, ClassifyResponse, GapOut, NicheOut, RefreshResponse
-from ..services.clustering import cluster_niches, extract_top_terms
 from ..services.gaps import detect_gaps
 from ..services.trends import compute_slopes
 
@@ -62,8 +61,8 @@ def make_router(settings: Settings) -> APIRouter:
     async def classify_text(req: ClassifyRequest):
         """Classify a text snippet into the closest niche using embedding cosine sim."""
         try:
-            from sentence_transformers import SentenceTransformer
             import numpy as np
+            from sentence_transformers import SentenceTransformer
         except ImportError:
             raise HTTPException(503, detail="embedding model not available")
 

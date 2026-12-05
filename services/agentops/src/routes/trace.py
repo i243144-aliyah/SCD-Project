@@ -29,7 +29,7 @@ def make_router(database_url: str | None) -> APIRouter:
         rows = [r.model_dump() for r in records]
         try:
             await insert_trace_records(_db(), rows)
-        except Exception:
+        except (OSError, RuntimeError):
             pass  # Non-fatal: logging already captured it
         # Append to JSONL
         from ideacommon.replay import append_trace
@@ -37,7 +37,7 @@ def make_router(database_url: str | None) -> APIRouter:
             if row.get("run_id"):
                 try:
                     append_trace(row["run_id"], row)
-                except Exception:
+                except OSError:
                     pass
         return Response(status_code=204)
 

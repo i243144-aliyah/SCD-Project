@@ -5,7 +5,6 @@ from __future__ import annotations
 import hashlib
 import json
 import pathlib
-from typing import Any
 
 _LOCK_FILE = pathlib.Path(__file__).parents[3] / "config" / "registry.lock"
 

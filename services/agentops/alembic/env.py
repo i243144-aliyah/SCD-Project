@@ -2,9 +2,8 @@
 
 import psycopg
 from alembic import context
-from sqlalchemy import create_engine, text
-
 from ideacommon.config import load_settings
+from sqlalchemy import create_engine, text
 
 
 def migrate() -> None:
