@@ -1,0 +1,38 @@
+# Fine-tuning settings for scorer model (P28)
+# Read by train_colab.py to generate the notebook
+
+model:
+  base: "Qwen/Qwen2.5-1.5B-Instruct"
+  output_name: "scorer-lora-v1"
+  gguf_quant: "Q4_K_M"
+
+lora:
+  rank: 16
+  alpha: 32
+  dropout: 0.05
+  target_modules:
+    - q_proj
+    - k_proj
+    - v_proj
+    - o_proj
+    - gate_proj
+    - up_proj
+    - down_proj
+
+training:
+  learning_rate: 2.0e-4
+  epochs: 3
+  per_device_batch_size: 4
+  gradient_accumulation_steps: 4
+  max_seq_length: 2048
+  lr_scheduler_type: "cosine"
+  warmup_ratio: 0.03
+  weight_decay: 0.01
+  bf16: true
+  eval_steps_per_epoch: 1
+  save_strategy: "epoch"
+  train_on_assistant_only: true
+
+output:
+  gguf_filename: "scorer-lora-v1.gguf"
+  training_log: "training_log.json"
