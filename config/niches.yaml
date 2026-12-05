@@ -1,0 +1,26 @@
+# Niche analyst configuration
+clustering:
+  k_min: 12
+  k_max: 24
+  random_seed: 42
+  min_cluster_size: 3
+
+trends:
+  # min months of niche_stats data required before labelling
+  min_months: 3
+  # slope thresholds (launches per month change)
+  rising_threshold: 0.5
+  saturated_threshold: -0.3
+  # else: flat
+
+gaps:
+  # cosine similarity threshold below which a niche is considered a gap
+  gap_threshold: 0.55
+  # minimum cards in a niche to be excluded from gap candidates
+  min_cards: 2
+
+scoring:
+  # weights used when ranking niches for recommendations
+  trend_weight: 0.4
+  gap_weight: 0.4
+  size_weight: 0.2

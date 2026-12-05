@@ -1,0 +1,15 @@
+# AgenticOps budget configuration
+defaults:
+  max_tokens: 60000
+  max_pages: 40
+  max_steps: 60
+  max_cost_usd: 0.50
+
+# Per-run-type overrides (optional)
+overrides:
+  niche_analyst:
+    max_tokens: 20000
+    max_steps: 20
+  go_no_go:
+    max_tokens: 40000
+    max_steps: 40

@@ -1,4 +1,4 @@
-"""FastAPI entry point for agentops."""
+"""FastAPI entry point for agentops (M13)."""
 
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
@@ -12,7 +12,7 @@ from ideacommon.logging import configure_logging
 from ideacommon.metrics import install_metrics
 from ideacommon.readiness import postgres_ready
 
-from .routes.trace import router
+from .routes.trace import make_router
 
 SERVICE_NAME = "agentops"
 MODULE_ID = "M13"
@@ -26,6 +26,7 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
 
 def create_app() -> FastAPI:
     settings = load_settings()
+    db_url = settings.database_url.get_secret_value() if settings.database_url else None
     app = FastAPI(
         title=SERVICE_NAME, lifespan=lifespan, docs_url=None, redoc_url=None, openapi_url=None,
     )
@@ -39,7 +40,7 @@ def create_app() -> FastAPI:
             module_id=MODULE_ID,
         ),
     )
-    app.include_router(router)
+    app.include_router(make_router(db_url))
     return app
 
 
