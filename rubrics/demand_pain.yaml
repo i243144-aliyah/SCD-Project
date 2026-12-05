@@ -1,0 +1,53 @@
+dimension: demand_pain
+version: 1
+scale: "0-5"
+anchors:
+  0: "No evidence of user pain or demand; purely hypothetical problem."
+  1: "Vague indication of a problem; no concrete users identified."
+  2: "Some anecdotal evidence of pain; small potential user base."
+  3: "Clear evidence of pain from multiple sources; moderate user base identified."
+  4: "Strong, documented pain point with large addressable market and willingness to pay."
+  5: "Urgent, widespread pain with quantified demand; users actively seeking solutions and paying for inferior alternatives."
+features:
+  - pain_severity
+  - market_size_signals
+  - willingness_to_pay
+output_schema:
+  type: object
+  properties:
+    score: {type: number, minimum: 0, maximum: 5}
+    confidence: {type: number, minimum: 0, maximum: 1}
+    evidence_ids: {type: array, items: {type: string}}
+    reason: {type: string}
+  required: [score, confidence, evidence_ids, reason]
+examples:
+  - score: 0
+    synthetic: true
+    idea: "A device that translates whale songs into emoji"
+    evidence: "No market data available for whale-emoji translation."
+    reason: "No evidence of real demand or user pain."
+  - score: 1
+    synthetic: true
+    idea: "An app that reminds you to blink"
+    evidence: "One blog post mentions dry eyes from screen time."
+    reason: "Vague problem; no concrete user base."
+  - score: 2
+    synthetic: true
+    idea: "A service that delivers fresh flowers to offices weekly"
+    evidence: "[card_aa110022#c0] Office managers report wanting to improve workspace aesthetics."
+    reason: "Anecdotal interest but small niche."
+  - score: 3
+    synthetic: true
+    idea: "An AI tool that summarizes legal documents for small businesses"
+    evidence: "[card_bb220033#c0] 65% of small business owners say legal costs are a major burden. [card_cc330044#c1] LegalZoom has 4M+ customers."
+    reason: "Clear pain point with identifiable market."
+  - score: 4
+    synthetic: true
+    idea: "A platform connecting freelance nurses with home-care patients"
+    evidence: "[card_dd440055#c0] Home healthcare market growing 8.3% CAGR. [card_ee550066#c1] 73% of patients prefer home care. [card_ff660077#c2] Nurse staffing agencies charge 40% premiums."
+    reason: "Strong documented demand with large addressable market."
+  - score: 5
+    synthetic: true
+    idea: "An affordable insulin delivery subscription service"
+    evidence: "[card_11220033#c0] 37.3M Americans have diabetes; 1 in 4 rations insulin due to cost. [card_22330044#c1] GoodRx reports 300% insulin price increase. [card_33440055#c2] Mark Cuban Cost Plus Drugs saw 10M prescriptions in year one."
+    reason: "Urgent widespread pain with quantified demand; users actively paying for alternatives."

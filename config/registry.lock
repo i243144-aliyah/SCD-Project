@@ -1,4 +1,12 @@
 {
   "version": 1,
-  "entries": {}
+  "entries": {
+    "rubric_demand_pain": "a772c7a8a857c839f9f433aab83822514a28fc34cb7bf0a3a1bf39697ee32d3a",
+    "rubric_competition": "c0a40f81537f0e42b6d194184a5ff65258b870d1e19aa3e6fc99789986bfe4b7",
+    "rubric_differentiation": "6dde9a0810d8821bf1e9d88df1f4f5e676fbf289797fd8034b2c2a5222f4a1ea",
+    "rubric_feasibility": "a6cabf7a89ab8977f5a6c2eeddb2dfef21ab0dc30d0644d28d3fb9c2514a5ac0",
+    "rubric_risk": "611da517057f1a1c20b2609daf65341371e37da2ba1e5b86afcf1a98141af2c7",
+    "rubric_learning": "7d4e6cd690728daf119356272b6dc83033d7e3fb295e2bdf3575d753d8ed5a94",
+    "scorer_system": "a9b43c32bf859724fb8bd8ebee18a562b11e02e5f2c470beb41df877024040e7"
+  }
 }

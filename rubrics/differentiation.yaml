@@ -1,0 +1,53 @@
+dimension: differentiation
+version: 1
+scale: "0-5"
+anchors:
+  0: "No differentiators identified; exact copy of existing solution."
+  1: "Minor cosmetic differences only; no meaningful value-add."
+  2: "Some unique features but easily replicable by competitors."
+  3: "Clear differentiation through technology, approach, or target segment."
+  4: "Strong differentiation with defensible advantages (IP, network effects, data moat)."
+  5: "Transformative approach that redefines the category; multiple defensible moats."
+features:
+  - unique_features
+  - defensibility
+  - switching_costs
+output_schema:
+  type: object
+  properties:
+    score: {type: number, minimum: 0, maximum: 5}
+    confidence: {type: number, minimum: 0, maximum: 1}
+    evidence_ids: {type: array, items: {type: string}}
+    reason: {type: string}
+  required: [score, confidence, evidence_ids, reason]
+examples:
+  - score: 0
+    synthetic: true
+    idea: "Another Uber clone for ridesharing"
+    evidence: "[card_aa111100#c0] Identical feature set to Uber, Lyft, and Bolt."
+    reason: "No differentiation from existing solutions."
+  - score: 1
+    synthetic: true
+    idea: "Todo app with a blue theme"
+    evidence: "[card_bb222211#c0] Thousands of todo apps exist; color theme is not differentiation."
+    reason: "Only cosmetic differences."
+  - score: 2
+    synthetic: true
+    idea: "Recipe app focused on college students"
+    evidence: "[card_cc333322#c0] Budget-friendly recipes exist on many platforms."
+    reason: "Niche targeting but features easily copied."
+  - score: 3
+    synthetic: true
+    idea: "AI-powered personal stylist using body-scan data"
+    evidence: "[card_dd444433#c0] Stitch Fix uses stylists + algorithms. [card_ee555544#c1] Body-scan integration is novel approach."
+    reason: "Clear tech differentiation from existing solutions."
+  - score: 4
+    synthetic: true
+    idea: "Developer-first observability platform with eBPF tracing"
+    evidence: "[card_ff666655#c0] eBPF provides kernel-level data no competitor has. [card_11112222#c1] Network effects from shared dashboards."
+    reason: "Strong technical moat with defensible advantages."
+  - score: 5
+    synthetic: true
+    idea: "Decentralized social network with user-owned data and portable identity"
+    evidence: "[card_22223333#c0] W3C Verifiable Credentials support. [card_33334444#c1] Data portability creates lock-in to the protocol. [card_44445555#c2] Network effects compound with each app built on the protocol."
+    reason: "Redefines the category with multiple moats."

@@ -10,6 +10,8 @@ from ideacommon.health import make_health_router
 from ideacommon.logging import configure_logging
 from ideacommon.metrics import install_metrics
 
+from .services.rubrics import load_rubrics
+
 SERVICE_NAME = "scorer"
 MODULE_ID = "M10"
 
@@ -17,19 +19,29 @@ MODULE_ID = "M10"
 @asynccontextmanager
 async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     configure_logging(SERVICE_NAME)
+    load_rubrics()
     yield
 
 
 def create_app() -> FastAPI:
     settings = load_settings()
     app = FastAPI(
-        title=SERVICE_NAME, lifespan=lifespan, docs_url=None, redoc_url=None, openapi_url=None,
+        title=SERVICE_NAME,
+        lifespan=lifespan,
+        docs_url=None,
+        redoc_url=None,
+        openapi_url=None,
     )
     install_error_handlers(app)
     install_metrics(app)
     app.include_router(
         make_health_router(SERVICE_NAME, settings=settings, module_id=MODULE_ID),
     )
+
+    from .routes.score import router as score_router
+
+    app.include_router(score_router)
+
     return app
 
 

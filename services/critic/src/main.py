@@ -23,13 +23,28 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
 def create_app() -> FastAPI:
     settings = load_settings()
     app = FastAPI(
-        title=SERVICE_NAME, lifespan=lifespan, docs_url=None, redoc_url=None, openapi_url=None,
+        title=SERVICE_NAME,
+        lifespan=lifespan,
+        docs_url=None,
+        redoc_url=None,
+        openapi_url=None,
     )
     install_error_handlers(app)
     install_metrics(app)
     app.include_router(
         make_health_router(SERVICE_NAME, settings=settings, module_id=MODULE_ID),
     )
+
+    from .routes.budget import router as budget_router
+    from .routes.check import router as check_router
+    from .routes.guard import router as guard_router
+    from .routes.objections import router as objections_router
+
+    app.include_router(check_router)
+    app.include_router(guard_router)
+    app.include_router(objections_router)
+    app.include_router(budget_router)
+
     return app
 
 

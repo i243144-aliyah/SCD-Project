@@ -1,0 +1,62 @@
+dimension: risk
+version: 1
+scale: "0-5"
+anchors:
+  0: "No identifiable risks; completely safe bet."
+  1: "Minor risks that are easily mitigated."
+  2: "Some risks present but manageable with standard practices."
+  3: "Moderate risks requiring active mitigation strategies."
+  4: "Significant risks including regulatory, market, or technical challenges."
+  5: "Critical risks: legal liability, safety concerns, or existential market threats."
+features:
+  - regulatory_risk
+  - market_risk
+  - technical_risk
+output_schema:
+  type: object
+  properties:
+    score: {type: number, minimum: 0, maximum: 5}
+    confidence: {type: number, minimum: 0, maximum: 1}
+    evidence_ids: {type: array, items: {type: string}}
+    reason: {type: string}
+    blockers:
+      type: array
+      items:
+        type: object
+        properties:
+          name: {type: string}
+          reason: {type: string}
+          evidence_ids: {type: array, items: {type: string}}
+        required: [name, reason, evidence_ids]
+  required: [score, confidence, evidence_ids, reason, blockers]
+examples:
+  - score: 0
+    synthetic: true
+    idea: "Open-source static site generator"
+    evidence: "[card_aa990011#c0] No regulatory or liability concerns."
+    reason: "Zero identifiable risks."
+  - score: 1
+    synthetic: true
+    idea: "Recipe sharing platform"
+    evidence: "[card_bb990022#c0] Standard content moderation needed."
+    reason: "Minor content moderation risk, easily mitigated."
+  - score: 2
+    synthetic: true
+    idea: "Freelance marketplace"
+    evidence: "[card_cc990033#c0] Payment processing risks; some labor law considerations."
+    reason: "Manageable risks with standard compliance."
+  - score: 3
+    synthetic: true
+    idea: "Telemedicine platform"
+    evidence: "[card_dd990044#c0] HIPAA compliance required. [card_ee990055#c1] State-by-state licensing."
+    reason: "Moderate regulatory risks requiring active mitigation."
+  - score: 4
+    synthetic: true
+    idea: "Autonomous drone delivery service"
+    evidence: "[card_ff990066#c0] FAA regulations evolving. [card_11990077#c1] Liability for accidents unclear."
+    reason: "Significant regulatory and safety risks."
+  - score: 5
+    synthetic: true
+    idea: "Unregulated cryptocurrency exchange"
+    evidence: "[card_22990088#c0] SEC enforcement actions increasing. [card_33990099#c1] Money laundering risks."
+    reason: "Critical legal and regulatory risks; potential criminal liability."

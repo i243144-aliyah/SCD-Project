@@ -1,0 +1,60 @@
+dimension: competition
+version: 1
+scale: "0-5"
+anchors:
+  0: "No competitors identified; completely novel space or non-existent market."
+  1: "Only indirect competitors; market is nascent."
+  2: "A few competitors exist but none dominant; fragmented market."
+  3: "Several competitors with moderate market share; clear market exists."
+  4: "Strong established competitors but identifiable gaps in their offerings."
+  5: "Highly competitive market with well-funded incumbents and high barriers to entry."
+features:
+  - competitor_count
+  - market_concentration
+  - funding_levels
+output_schema:
+  type: object
+  properties:
+    score: {type: number, minimum: 0, maximum: 5}
+    confidence: {type: number, minimum: 0, maximum: 1}
+    evidence_ids: {type: array, items: {type: string}}
+    reason: {type: string}
+    duplicate:
+      type: object
+      properties:
+        flag: {type: boolean}
+        product: {type: string}
+        similar_card_id: {type: string}
+      required: [flag]
+  required: [score, confidence, evidence_ids, reason, duplicate]
+examples:
+  - score: 0
+    synthetic: true
+    idea: "Quantum-entangled pet telepathy device"
+    evidence: "No competitors found in any source."
+    reason: "Market does not exist."
+  - score: 1
+    synthetic: true
+    idea: "Biodegradable drone for seed planting"
+    evidence: "[card_aa001122#c0] Only one research prototype found at MIT."
+    reason: "Nascent space, only indirect competitors."
+  - score: 2
+    synthetic: true
+    idea: "AI-powered meal planning for people with food allergies"
+    evidence: "[card_bb112233#c0] Three small startups found. [card_cc223344#c1] No dominant player."
+    reason: "Fragmented market with few competitors."
+  - score: 3
+    synthetic: true
+    idea: "Online tutoring marketplace"
+    evidence: "[card_dd334455#c0] Wyzant, Varsity Tutors, Chegg Tutors each have 10-15% share."
+    reason: "Several competitors with moderate market share."
+  - score: 4
+    synthetic: true
+    idea: "AI code review tool"
+    evidence: "[card_ee445566#c0] GitHub Copilot dominates but lacks security focus. [card_ff556677#c1] Snyk and SonarQube cover security but not AI suggestions."
+    reason: "Strong competitors but clear gap in security-focused AI review."
+  - score: 5
+    synthetic: true
+    idea: "General-purpose search engine"
+    evidence: "[card_11223344#c0] Google has 92% market share. [card_22334455#c1] Bing has $10B+ annual investment. [card_33445566#c2] DuckDuckGo growing but still under 3%."
+    reason: "Extremely competitive with well-funded incumbents."

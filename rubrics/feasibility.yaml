@@ -1,0 +1,55 @@
+dimension: feasibility
+version: 1
+scale: "0-5"
+anchors:
+  0: "Impossible with current technology or vastly exceeds stated resources."
+  1: "Theoretically possible but would require 10x the stated resources."
+  2: "Feasible but significant technical risks; likely exceeds timeline."
+  3: "Feasible within resources with known technology; moderate complexity."
+  4: "Clearly feasible; well-understood technology stack; team has relevant skills."
+  5: "Trivially feasible; can be built with standard tools in a fraction of stated time."
+features:
+  - tech_stack_maturity
+  - team_skill_match
+  - estimated_hours
+output_schema:
+  type: object
+  properties:
+    score: {type: number, minimum: 0, maximum: 5}
+    confidence: {type: number, minimum: 0, maximum: 1}
+    evidence_ids: {type: array, items: {type: string}}
+    reason: {type: string}
+    complexity_multiplier: {type: number, minimum: 0.5, maximum: 2.0}
+    estimated_hours: {type: number, minimum: 0}
+  required: [score, confidence, evidence_ids, reason, complexity_multiplier, estimated_hours]
+examples:
+  - score: 0
+    synthetic: true
+    idea: "Build a general-purpose quantum computer as a weekend project"
+    evidence: "[card_aa000011#c0] Quantum computers require cryogenic facilities and millions in funding."
+    reason: "Impossible with stated resources."
+  - score: 1
+    synthetic: true
+    idea: "Build a self-driving car from scratch in 3 months with 2 developers"
+    evidence: "[card_bb000022#c0] Waymo spent $5B+ over 10 years."
+    reason: "Would require 100x resources."
+  - score: 2
+    synthetic: true
+    idea: "Build a real-time multiplayer VR game with custom engine"
+    evidence: "[card_cc000033#c0] Custom game engines take 2-5 years to develop."
+    reason: "Significant technical risks and likely timeline overrun."
+  - score: 3
+    synthetic: true
+    idea: "Build a SaaS dashboard with authentication and payments"
+    evidence: "[card_dd000044#c0] Standard tech stack (React, Node, Stripe). [card_ee000055#c1] Team has web development experience."
+    reason: "Feasible with known tech; moderate complexity."
+  - score: 4
+    synthetic: true
+    idea: "Build a REST API for a simple CRUD application"
+    evidence: "[card_ff000066#c0] FastAPI or Express in a week. [card_11000077#c1] Team has backend experience."
+    reason: "Clearly feasible with well-understood stack."
+  - score: 5
+    synthetic: true
+    idea: "Create a landing page with email signup"
+    evidence: "[card_22000088#c0] Can be done with a static site generator in hours."
+    reason: "Trivially feasible with standard tools."
