@@ -17,6 +17,7 @@ from redis.asyncio import Redis
 from redis.exceptions import RedisError
 
 from .demo_scores import demo_verdict_request
+from .discover_workflow import DiscoverWorkflow
 from .validate_workflow import ValidateWorkflow
 
 
@@ -59,8 +60,18 @@ class Runs:
     async def evaluate(self, run_id: UUID, request: RunCreate) -> None:
         try:
             if request.kind == "discover":
-                await self.finish(run_id, request, "done", {"ideas": []})
+                workflow = DiscoverWorkflow(
+                    run_id=run_id,
+                    profile=request.profile.model_dump(),
+                    settings=self.settings,
+                    http=self.http,
+                )
+                result = await workflow.run()
+                await self.finish(run_id, request, "done", result)
                 await self.publish(run_id, "done")
+                self.states[run_id] = RunState(
+                    run_id=run_id, status="done",
+                )
                 return
 
             if self.settings.validators_url:
