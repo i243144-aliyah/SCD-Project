@@ -1,0 +1,53 @@
+dimension: learning
+version: 1
+scale: "0-5"
+anchors:
+  0: "No learning value; purely repetitive work using only known skills."
+  1: "Minimal learning; reinforces existing skills without new concepts."
+  2: "Some new tools or libraries to learn; incremental skill building."
+  3: "Meaningful learning in one or two areas; expands technical breadth."
+  4: "Significant learning across multiple domains; builds portfolio-worthy skills."
+  5: "Transformative learning experience; mastery of new paradigm or cutting-edge technology."
+features:
+  - new_technologies
+  - skill_breadth
+  - portfolio_value
+output_schema:
+  type: object
+  properties:
+    score: {type: number, minimum: 0, maximum: 5}
+    confidence: {type: number, minimum: 0, maximum: 1}
+    evidence_ids: {type: array, items: {type: string}}
+    reason: {type: string}
+  required: [score, confidence, evidence_ids, reason]
+examples:
+  - score: 0
+    synthetic: true
+    idea: "Copy-paste a template website and change the colors"
+    evidence: "No new skills involved."
+    reason: "Purely repetitive work."
+  - score: 1
+    synthetic: true
+    idea: "Build another CRUD app with the same stack you always use"
+    evidence: "[card_aa880011#c0] Uses familiar React + Express stack."
+    reason: "Reinforces existing skills only."
+  - score: 2
+    synthetic: true
+    idea: "Build a REST API with a new framework (FastAPI instead of Flask)"
+    evidence: "[card_bb880022#c0] FastAPI has similar concepts to Flask but adds async and type hints."
+    reason: "New tool but same paradigm."
+  - score: 3
+    synthetic: true
+    idea: "Build a real-time chat application with WebSockets and Redis pub/sub"
+    evidence: "[card_cc880033#c0] WebSockets and pub/sub are new patterns. [card_dd880044#c1] Redis adds infrastructure skills."
+    reason: "Meaningful learning in real-time systems."
+  - score: 4
+    synthetic: true
+    idea: "Build an ML-powered recommendation system with deployment pipeline"
+    evidence: "[card_ee880055#c0] ML model training, feature engineering, MLOps pipeline. [card_ff880066#c1] Kubernetes deployment."
+    reason: "Significant cross-domain learning."
+  - score: 5
+    synthetic: true
+    idea: "Build a distributed database from scratch using Raft consensus"
+    evidence: "[card_11880077#c0] Distributed systems, consensus algorithms, storage engines. [card_22880088#c1] Cutting-edge systems programming."
+    reason: "Transformative learning in distributed systems."
