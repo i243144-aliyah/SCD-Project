@@ -9,6 +9,7 @@ from httpx import ASGITransport, AsyncClient
 @pytest.mark.asyncio
 async def test_health_endpoints(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setenv("GIT_SHA", "test-sha")
+    monkeypatch.setattr("ideacommon.readiness.postgres_ready", lambda _url: True)
     app = import_module("services.analyst.src.main").create_app()
     transport = ASGITransport(app)
     async with AsyncClient(transport=transport, base_url="http://service.test") as client:

@@ -22,3 +22,5 @@ coverage/
 /k8s/.deploy.*/
 
 /jenkins/.runtime/
+.flow/
+tests/scripts/
