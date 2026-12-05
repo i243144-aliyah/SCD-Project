@@ -1,0 +1,54 @@
+# Skill categories and keywords for overlap detection
+backend:
+  - python
+  - fastapi
+  - django
+  - flask
+  - node
+  - express
+  - api
+  - rest
+  - graphql
+  - database
+  - sql
+  - postgres
+  - redis
+frontend:
+  - react
+  - vue
+  - angular
+  - typescript
+  - javascript
+  - html
+  - css
+  - tailwind
+  - ui
+  - ux
+devops:
+  - docker
+  - kubernetes
+  - ci
+  - cd
+  - aws
+  - gcp
+  - azure
+  - terraform
+  - ansible
+ml:
+  - machine learning
+  - deep learning
+  - pytorch
+  - tensorflow
+  - nlp
+  - computer vision
+  - data science
+  - pandas
+  - numpy
+  - scikit-learn
+mobile:
+  - ios
+  - android
+  - react native
+  - flutter
+  - swift
+  - kotlin
