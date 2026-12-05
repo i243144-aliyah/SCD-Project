@@ -4,6 +4,13 @@ from __future__ import annotations
 
 import json
 import pathlib
+from datetime import date, datetime
+
+
+def _json_default(obj: object) -> str:
+    if isinstance(obj, (datetime, date)):
+        return obj.isoformat()
+    raise TypeError(f"Object of type {type(obj).__name__} is not JSON serializable")
 
 
 def _trace_path(run_id: str, base_dir: str | None = None) -> pathlib.Path:
