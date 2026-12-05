@@ -4,10 +4,11 @@ from __future__ import annotations
 
 import hashlib
 from collections import defaultdict
+from typing import Any
 
 
-def _cosine(a, b) -> float:
-    import numpy as np
+def _cosine(a: Any, b: Any) -> float:
+    import numpy as np  # type: ignore[import-not-found]
 
     na, nb = np.linalg.norm(a), np.linalg.norm(b)
     if na == 0 or nb == 0:
@@ -15,8 +16,8 @@ def _cosine(a, b) -> float:
     return float(np.dot(a, b) / (na * nb))
 
 
-def _parse_embedding(text: str):
-    import numpy as np
+def _parse_embedding(text: str) -> Any:
+    import numpy as np  # type: ignore[import-not-found]
 
     text = text.strip()
     if text.startswith("["):
@@ -25,14 +26,14 @@ def _parse_embedding(text: str):
 
 
 def detect_gaps(
-    card_rows: list[dict],
+    card_rows: list[dict[str, Any]],
     gap_threshold: float = 0.55,
     min_cards: int = 2,
-) -> list[dict]:
+) -> list[dict[str, Any]]:
     """Return gap records for niche pairs whose centroid similarity < gap_threshold."""
-    import numpy as np
+    import numpy as np  # type: ignore[import-not-found]
 
-    niche_embeddings: dict[str, list] = defaultdict(list)
+    niche_embeddings: dict[str, list[Any]] = defaultdict(list)
     for row in card_rows:
         nid = row.get("niche")
         emb_text = row.get("embedding_text", "")
@@ -48,12 +49,12 @@ def detect_gaps(
         if len(vecs) >= min_cards
     }
 
-    centroids = {
+    centroids: dict[str, Any] = {
         nid: np.mean(vecs, axis=0) for nid, vecs in eligible.items()
     }
 
     niche_ids = sorted(centroids.keys())
-    gaps = []
+    gaps: list[dict[str, Any]] = []
     for i, a in enumerate(niche_ids):
         for b in niche_ids[i + 1 :]:
             sim = _cosine(centroids[a], centroids[b])

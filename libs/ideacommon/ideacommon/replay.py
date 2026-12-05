@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import pathlib
 from datetime import date, datetime
+from typing import Any
 
 
 def _json_default(obj: object) -> str:
@@ -18,12 +19,12 @@ def _trace_path(run_id: str, base_dir: str | None = None) -> pathlib.Path:
     return root / f"{run_id}.jsonl"
 
 
-def load_trace(run_id: str, base_dir: str | None = None) -> list[dict]:
+def load_trace(run_id: str, base_dir: str | None = None) -> list[dict[str, Any]]:
     """Load trace records for a run from JSONL file."""
     path = _trace_path(run_id, base_dir)
     if not path.exists():
         return []
-    records = []
+    records: list[dict[str, Any]] = []
     with open(path) as f:
         for line in f:
             line = line.strip()
@@ -35,19 +36,16 @@ def load_trace(run_id: str, base_dir: str | None = None) -> list[dict]:
     return records
 
 
-def append_trace(run_id: str, record: dict, base_dir: str | None = None) -> None:
+def append_trace(run_id: str, record: dict[str, Any], base_dir: str | None = None) -> None:
     """Append a trace record to the run's JSONL file."""
     path = _trace_path(run_id, base_dir)
     path.parent.mkdir(parents=True, exist_ok=True)
     with open(path, "a") as f:
-        f.write(json.dumps(record) + "\n")
+        f.write(json.dumps(record, default=_json_default) + "\n")
 
 
-def replay_check(run_id: str, base_dir: str | None = None) -> dict:
-    """Validate a stored trace: check step ordering, budget, errors.
-
-    Returns a summary dict with keys: steps, errors, budget_tokens, ok.
-    """
+def replay_check(run_id: str, base_dir: str | None = None) -> dict[str, Any]:
+    """Validate a stored trace: check step ordering, budget, errors."""
     records = load_trace(run_id, base_dir)
     if not records:
         return {"steps": 0, "errors": 0, "budget_tokens": 0, "ok": False, "message": "no trace found"}
@@ -56,7 +54,6 @@ def replay_check(run_id: str, base_dir: str | None = None) -> dict:
     total_tokens = sum(
         (r.get("tokens_in") or 0) + (r.get("tokens_out") or 0) for r in records
     )
-    # Validate step ordering (each step_id should be unique)
     step_ids = [r.get("step_id") for r in records if r.get("step_id")]
     duplicate_steps = len(step_ids) - len(set(step_ids))
 
@@ -71,7 +68,7 @@ def replay_check(run_id: str, base_dir: str | None = None) -> dict:
     }
 
 
-def replay_summary(run_id: str, base_dir: str | None = None) -> dict:
+def replay_summary(run_id: str, base_dir: str | None = None) -> dict[str, Any]:
     """Return a human-readable summary of a trace."""
     records = load_trace(run_id, base_dir)
     agents = sorted({r.get("agent", "") for r in records if r.get("agent")})

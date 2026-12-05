@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import time
+from typing import Any
 
 import yaml
 from fastapi import APIRouter, HTTPException, Path
@@ -22,7 +23,7 @@ from ..services.gaps import detect_gaps
 from ..services.trends import compute_slopes
 
 
-def _load_config() -> dict:
+def _load_config() -> dict[str, Any]:
     import pathlib
     cfg_path = pathlib.Path(__file__).parents[4] / "config" / "niches.yaml"
     if cfg_path.exists():
@@ -41,28 +42,28 @@ def make_router(settings: Settings) -> APIRouter:
         return db_url
 
     @router.get("", response_model=list[NicheOut])
-    async def get_niches():
+    async def get_niches() -> list[NicheOut]:
         rows = await list_niches(_db())
         return [NicheOut(**r) for r in rows]
 
     @router.get("/gaps", response_model=list[GapOut])
-    async def get_gaps():
+    async def get_gaps() -> list[GapOut]:
         rows = await list_gaps(_db())
         return [GapOut(**r) for r in rows]
 
     @router.get("/{niche_id}", response_model=NicheOut)
-    async def get_niche_by_id(niche_id: str = Path(...)):
+    async def get_niche_by_id(niche_id: str = Path(...)) -> NicheOut:
         row = await get_niche(_db(), niche_id)
         if row is None:
             raise HTTPException(404, detail="niche not found")
         return NicheOut(**row)
 
     @router.post("/classify", response_model=ClassifyResponse)
-    async def classify_text(req: ClassifyRequest):
+    async def classify_text(req: ClassifyRequest) -> ClassifyResponse:
         """Classify a text snippet into the closest niche using embedding cosine sim."""
         try:
-            import numpy as np
-            from sentence_transformers import SentenceTransformer
+            import numpy as np  # type: ignore[import-not-found]
+            from sentence_transformers import SentenceTransformer  # type: ignore[import-not-found]
         except ImportError:
             raise HTTPException(503, detail="embedding model not available")
 
@@ -92,7 +93,7 @@ def make_router(settings: Settings) -> APIRouter:
         )
 
     @router.post("/refresh", response_model=RefreshResponse)
-    async def refresh_niches():
+    async def refresh_niches() -> RefreshResponse:
         """Recompute trend labels, top terms, and gaps from current KB data."""
         t0 = time.perf_counter()
         cfg = _load_config()

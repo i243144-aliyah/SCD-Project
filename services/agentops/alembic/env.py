@@ -8,6 +8,7 @@ from sqlalchemy import create_engine, text
 
 def migrate() -> None:
     settings = load_settings()
+    assert settings.database_url is not None, "DATABASE_URL required for migrations"
     dsn = settings.database_url.get_secret_value().replace("postgresql+psycopg://", "postgresql://", 1)
     engine = create_engine("postgresql+psycopg://", creator=lambda: psycopg.connect(dsn))
     try:

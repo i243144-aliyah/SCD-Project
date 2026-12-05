@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from collections import defaultdict
 from datetime import date
+from typing import Any
 
 
 def compute_trend_label(slope: float, cfg: dict) -> str:
@@ -21,7 +22,7 @@ def compute_slopes(
     min_months: int = 3,
     rising_threshold: float = 0.5,
     saturated_threshold: float = -0.3,
-) -> dict[str, dict]:
+) -> dict[str, dict[str, Any]]:
     """Compute trend slope and label per niche.
 
     Returns mapping niche_id -> {slope, label}.
@@ -31,7 +32,7 @@ def compute_slopes(
     for row in stats_rows:
         by_niche[row["niche_id"]].append((row["month"], row["launches"]))
 
-    result: dict[str, dict] = {}
+    result: dict[str, dict[str, Any]] = {}
     for niche_id, points in by_niche.items():
         points.sort(key=lambda x: x[0])
         if len(points) < min_months:

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+from typing import Any
 
 from psycopg import AsyncConnection
 
@@ -12,7 +13,7 @@ async def _connect(database_url: str) -> AsyncConnection:
     return await AsyncConnection.connect(dsn, options="-c statement_timeout=10000")
 
 
-async def list_niches(database_url: str) -> list[dict]:
+async def list_niches(database_url: str) -> list[dict[str, Any]]:
     async with await _connect(database_url) as conn, conn.cursor() as cur:
         await cur.execute(
             "SELECT id, name, size, trend_slope, trend_label, top_terms "
@@ -29,7 +30,7 @@ async def list_niches(database_url: str) -> list[dict]:
     ]
 
 
-async def get_niche(database_url: str, niche_id: str) -> dict | None:
+async def get_niche(database_url: str, niche_id: str) -> dict[str, Any] | None:
     async with await _connect(database_url) as conn, conn.cursor() as cur:
         await cur.execute(
             "SELECT id, name, size, trend_slope, trend_label, top_terms "
@@ -46,7 +47,7 @@ async def get_niche(database_url: str, niche_id: str) -> dict | None:
     }
 
 
-async def list_gaps(database_url: str) -> list[dict]:
+async def list_gaps(database_url: str) -> list[dict[str, Any]]:
     async with await _connect(database_url) as conn, conn.cursor() as cur:
         await cur.execute(
             "SELECT id, niche_a, niche_b, similarity, detected_at "
@@ -62,7 +63,7 @@ async def list_gaps(database_url: str) -> list[dict]:
 
 async def upsert_niche_labels(
     database_url: str,
-    updates: list[dict],
+    updates: list[dict[str, Any]],
 ) -> int:
     """Update trend_label and top_terms on niches. Returns count updated."""
     if not updates:
@@ -99,7 +100,7 @@ async def upsert_gaps(database_url: str, gaps: list[dict]) -> int:
     return count
 
 
-async def get_niche_stats(database_url: str) -> list[dict]:
+async def get_niche_stats(database_url: str) -> list[dict[str, Any]]:
     """Return (niche_id, month, launches) rows for trend computation."""
     async with await _connect(database_url) as conn, conn.cursor() as cur:
         await cur.execute(
@@ -109,7 +110,7 @@ async def get_niche_stats(database_url: str) -> list[dict]:
     return [{"niche_id": r[0], "month": r[1], "launches": r[2]} for r in rows]
 
 
-async def get_card_embeddings(database_url: str) -> list[dict]:
+async def get_card_embeddings(database_url: str) -> list[dict[str, Any]]:
     """Return (card_id, niche, embedding) for clustering."""
     async with await _connect(database_url) as conn, conn.cursor() as cur:
         await cur.execute(

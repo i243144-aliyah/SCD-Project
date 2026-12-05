@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import re
 from collections import Counter, defaultdict
+from typing import Any
 
 
 def _parse_embedding(text: str) -> list[float]:
@@ -22,7 +23,7 @@ def extract_top_terms(card_texts: list[str], n: int = 5) -> list[str]:
         "be", "as", "we", "i", "you", "our", "your", "their", "not", "can",
         "how", "what", "when", "who", "has", "have", "had",
     }
-    counts: Counter = Counter()
+    counts: Counter[str] = Counter()
     for text in card_texts:
         for word in re.findall(r"[a-z]{3,}", text.lower()):
             if word not in stop:
@@ -31,19 +32,19 @@ def extract_top_terms(card_texts: list[str], n: int = 5) -> list[str]:
 
 
 def cluster_niches(
-    card_rows: list[dict],
+    card_rows: list[dict[str, Any]],
     k: int,
     random_seed: int = 42,
     min_cluster_size: int = 3,
 ) -> dict[str, int]:
     """Run k-means over card embeddings; return mapping card_id -> cluster_id."""
-    import numpy as np
+    import numpy as np  # type: ignore[import-not-found]
 
     if not card_rows:
         return {}
 
     try:
-        from sklearn.cluster import KMeans
+        from sklearn.cluster import KMeans  # type: ignore[import-not-found]
     except ImportError as exc:
         raise RuntimeError("scikit-learn is required for clustering") from exc
 
@@ -61,11 +62,11 @@ def cluster_niches(
 
 
 def assign_cluster_to_niches(
-    card_rows: list[dict],
+    card_rows: list[dict[str, Any]],
     card_cluster: dict[str, int],
 ) -> dict[str, int]:
     """Map niche_id -> majority cluster label among its cards."""
-    niche_votes: dict[str, Counter] = defaultdict(Counter)
+    niche_votes: dict[str, Counter[int]] = defaultdict(Counter)
     for row in card_rows:
         cid = row["card_id"]
         nid = row["niche"]

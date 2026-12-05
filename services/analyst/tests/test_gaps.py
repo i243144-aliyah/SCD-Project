@@ -1,8 +1,10 @@
 """Tests for analyst gaps service."""
 
+from typing import Any
+
 import pytest
 
-numpy = pytest.importorskip("numpy")  # skip test file if numpy not installed
+numpy = pytest.importorskip("numpy")
 
 from services.analyst.src.services.gaps import detect_gaps
 
@@ -11,11 +13,11 @@ def _make_embedding(values: list[float]) -> str:
     return "[" + ",".join(str(v) for v in values) + "]"
 
 
-def _make_card(card_id: str, niche: str, vec: list[float]) -> dict:
+def _make_card(card_id: str, niche: str, vec: list[float]) -> dict[str, Any]:
     return {"card_id": card_id, "niche": niche, "embedding_text": _make_embedding(vec)}
 
 
-def test_similar_niches_not_a_gap():
+def test_similar_niches_not_a_gap() -> None:
     rows = [
         _make_card("c1", "n1", [1.0, 0.0, 0.0, 0.0]),
         _make_card("c2", "n1", [0.9, 0.1, 0.0, 0.0]),
@@ -26,7 +28,7 @@ def test_similar_niches_not_a_gap():
     assert gaps == []
 
 
-def test_orthogonal_niches_are_gaps():
+def test_orthogonal_niches_are_gaps() -> None:
     rows = [
         _make_card("c1", "n1", [1.0, 0.0, 0.0, 0.0]),
         _make_card("c2", "n1", [1.0, 0.0, 0.0, 0.0]),
@@ -39,7 +41,7 @@ def test_orthogonal_niches_are_gaps():
     assert gaps[0]["similarity"] < 0.1
 
 
-def test_min_cards_filter():
+def test_min_cards_filter() -> None:
     rows = [
         _make_card("c1", "n1", [1.0, 0.0, 0.0, 0.0]),
         _make_card("c2", "n1", [1.0, 0.0, 0.0, 0.0]),
@@ -49,7 +51,7 @@ def test_min_cards_filter():
     assert gaps == []
 
 
-def test_gap_id_format():
+def test_gap_id_format() -> None:
     rows = [
         _make_card("c1", "aaa", [1.0, 0.0, 0.0, 0.0]),
         _make_card("c2", "aaa", [1.0, 0.0, 0.0, 0.0]),

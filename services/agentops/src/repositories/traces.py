@@ -3,15 +3,16 @@
 from __future__ import annotations
 
 from datetime import UTC, datetime
+from typing import Any
 
 
-async def _connect(database_url: str):
+async def _connect(database_url: str) -> Any:
     from psycopg import AsyncConnection
     dsn = database_url.replace("postgresql+psycopg://", "postgresql://", 1)
     return await AsyncConnection.connect(dsn, options="-c statement_timeout=10000")
 
 
-async def insert_trace_records(database_url: str, records: list[dict]) -> int:
+async def insert_trace_records(database_url: str, records: list[dict[str, Any]]) -> int:
     """Upsert trace records into ops.traces_index. Returns inserted count."""
     if not records:
         return 0
@@ -64,7 +65,7 @@ async def insert_trace_records(database_url: str, records: list[dict]) -> int:
     return count
 
 
-async def get_run_trace(database_url: str, run_id: str) -> list[dict]:
+async def get_run_trace(database_url: str, run_id: str) -> list[dict[str, Any]]:
     async with await _connect(database_url) as conn, conn.cursor() as cur:
         await cur.execute(
             "SELECT run_id, step_id, agent, kind, tool, tokens_in, tokens_out, "
@@ -84,7 +85,7 @@ async def get_run_trace(database_url: str, run_id: str) -> list[dict]:
     ]
 
 
-async def list_runs(database_url: str, limit: int = 50, status: str | None = None) -> list[dict]:
+async def list_runs(database_url: str, limit: int = 50, status: str | None = None) -> list[dict[str, Any]]:
     async with await _connect(database_url) as conn, conn.cursor() as cur:
         if status:
             await cur.execute(
@@ -113,7 +114,7 @@ async def list_runs(database_url: str, limit: int = 50, status: str | None = Non
     ]
 
 
-async def get_run_summary(database_url: str, run_id: str) -> dict | None:
+async def get_run_summary(database_url: str, run_id: str) -> dict[str, Any] | None:
     async with await _connect(database_url) as conn, conn.cursor() as cur:
         await cur.execute(
             "SELECT run_id, status, steps, total_tokens, total_cost_usd, "

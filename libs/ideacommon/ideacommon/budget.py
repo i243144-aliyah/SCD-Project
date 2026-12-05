@@ -67,7 +67,7 @@ class BudgetTracker:
     async def _get_redis(self) -> Any:
         if self._redis is None and self._redis_url:
             try:
-                import redis.asyncio as aioredis  # type: ignore[import]
+                import redis.asyncio as aioredis  # type: ignore[import-untyped]
                 self._redis = await aioredis.from_url(self._redis_url, decode_responses=True)
             except (ImportError, OSError):
                 logging.getLogger(__name__).debug("Redis unavailable", exc_info=True)
