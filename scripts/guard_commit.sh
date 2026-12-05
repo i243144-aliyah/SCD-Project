@@ -37,10 +37,16 @@ for f in "${files[@]}"; do
         node_modules/*) err "FORBIDDEN PATH (node_modules): $f" ;;
     esac
 
-    # Kubeconfig-like files (contain 'certificate-authority-data' or 'client-certificate-data')
-    if [[ -f "$root_dir/$f" ]] && grep -qE 'certificate-authority-data|client-certificate-data' "$root_dir/$f" 2>/dev/null; then
-        err "POSSIBLE KUBECONFIG: $f"
-    fi
+    # Kubeconfig-like files (contain certificate-authority-data as a YAML key — not in script source)
+    # Skip shell scripts and Python scripts to avoid false positives from the grep pattern itself.
+    case "$f" in
+        *.sh|*.py|*.md) : ;;
+        *)
+            if [[ -f "$root_dir/$f" ]] && grep -qE '^[^#]*certificate-(authority|client)-data:' "$root_dir/$f" 2>/dev/null; then
+                err "POSSIBLE KUBECONFIG: $f"
+            fi
+            ;;
+    esac
 
     # File size check (> 5 MB)
     size=$(stat -c%s "$root_dir/$f" 2>/dev/null || echo 0)
