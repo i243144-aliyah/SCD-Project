@@ -51,7 +51,11 @@ for service in "${services[@]}"; do
     log="/tmp/build-$service.log"
     temporary=$(mktemp "/tmp/build-$service.XXXXXX")
     status=0
-    timeout 600 docker build --build-arg "GIT_SHA=$sha" "${pip_args[@]}" \
+    build_timeout=600
+    if [[ $service == kb || $service == analyst ]]; then
+        build_timeout=1800
+    fi
+    timeout "$build_timeout" docker build --build-arg "GIT_SHA=$sha" "${pip_args[@]}" \
         -t "$image" -f "services/$service/Dockerfile" . > "$temporary" 2>&1 || status=$?
     mv -fT -- "$temporary" "$log"
     tail -n 10 -- "$log"

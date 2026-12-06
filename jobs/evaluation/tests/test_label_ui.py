@@ -63,3 +63,45 @@ def test_label_duplicate_rejected(candidates_dir: Path):
     client.post("/api/label", json={"item_id": "eval_001", "label": "GO"})
     resp = client.post("/api/label", json={"item_id": "eval_001", "label": "PIVOT"})
     assert resp.status_code == 409
+
+
+def test_review_examples_loads_real_drafts_and_shows_evidence(
+    candidates_dir: Path,
+) -> None:
+    import jobs.evaluation.label_ui as mod
+
+    drafts_path = candidates_dir / "data" / "finetune" / "drafts_real.jsonl"
+    drafts_path.parent.mkdir(parents=True)
+    draft = {
+        "id": "ft2_abc",
+        "idea_title": "A verified opportunity",
+        "idea_text": "Context for the opportunity",
+        "evidence": [{
+            "id": "card_aabbccdd#c0",
+            "source": "hackernews",
+            "url": "https://news.ycombinator.com/item?id=1",
+            "text": "Retrieved evidence text.",
+        }],
+        "rubric": {"anchors": {"0": "No support", "5": "Strong support"}},
+        "score": 3.0,
+        "confidence": 0.7,
+        "reason": "Supported by evidence.",
+    }
+    drafts_path.write_text(json.dumps(draft) + "\n")
+    checked_path = candidates_dir / "data" / "finetune" / "checked_reviewer.jsonl"
+    checked_path.write_text(json.dumps({"id": "old-draft-id", "checked": True}) + "\n")
+
+    app = mod.create_app("reviewer", review_mode=True, drafts_path=drafts_path)
+    client = TestClient(app)
+    items = client.get("/api/items").json()
+
+    assert items == {"total": 1, "done": 0, "pending": 1, "next": draft}
+    assert "Retrieved evidence" in client.get("/").text
+
+    response = client.post(
+        "/api/label", json={"item_id": "ft2_abc", "label": "accept"},
+    )
+    assert response.status_code == 200
+    saved = json.loads(checked_path.read_text().splitlines()[-1])
+    assert saved["checked"] is True
+    assert saved["action"] == "accept"

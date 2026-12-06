@@ -1,0 +1,8 @@
+# command: make lint
+# timestamp: 2026-12-06T12:53:15Z
+# pwd: /home/pc/projects/SCD-Project
+
+.venv/bin/python -m ruff check .
+All checks passed!
+
+# exit_code: 0

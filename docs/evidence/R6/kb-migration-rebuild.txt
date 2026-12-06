@@ -1,0 +1,17 @@
+# command: env IMAGE_TAG=01a3cae-dirty scripts/build_images.sh kb
+# timestamp: 2026-12-06T15:03:38Z
+# pwd: /home/pc/projects/SCD-Project
+
+#22 exporting layers
+#22 exporting layers 0.2s done
+#22 exporting manifest sha256:194fcdf9d5df26dc743e752ce1f666833110d4331095fee043757f41bb10766b 0.0s done
+#22 exporting config sha256:d9e4bfd39d243af527d0220f815b448b87296c4236576c441b86f2b643d7403c 0.0s done
+#22 exporting attestation manifest sha256:6b8e56372ee2d101c986c2f74373e207fd02710fa2b44832af369d5e1bef4515 0.0s done
+#22 exporting manifest list sha256:24462e902aeda5ef39181bfd0553497d405ff25539bce5e59d23a454b611c097
+#22 exporting manifest list sha256:24462e902aeda5ef39181bfd0553497d405ff25539bce5e59d23a454b611c097 0.0s done
+#22 naming to docker.io/idea/kb:01a3cae-dirty done
+#22 unpacking to docker.io/idea/kb:01a3cae-dirty 0.1s done
+#22 DONE 0.5s
+Built idea/kb:01a3cae-dirty (log /tmp/build-kb.log)
+
+# exit_code: 0

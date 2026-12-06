@@ -51,7 +51,7 @@ def test_category_balance():
 
 
 def test_profile_coverage():
-    from jobs.evaluation.make_candidates import generate_candidates, PROFILES
+    from jobs.evaluation.make_candidates import PROFILES, generate_candidates
     candidates = generate_candidates()
     profile_goals = {c["profile"]["goal"] for c in candidates}
     expected_goals = {p["goal"] for p in PROFILES}

@@ -2,10 +2,13 @@
 
 from __future__ import annotations
 
+import httpx
 import pytest
 from fastapi.testclient import TestClient
 
 from services.validators.src.main import create_app
+from services.validators.src.schemas import FeaturesRequest
+from services.validators.src.services.features import compute_features
 
 
 @pytest.fixture()
@@ -84,3 +87,31 @@ def test_risk_keyword_hits(client: TestClient) -> None:
     resp = client.post("/features", json=payload)
     assert resp.status_code == 200
     assert resp.json()["risk_keyword_hits"] > 0
+
+
+@pytest.mark.asyncio
+async def test_analyst_classification_maps_niche_and_trend() -> None:
+    requests: list[httpx.Request] = []
+
+    async def handler(request: httpx.Request) -> httpx.Response:
+        requests.append(request)
+        return httpx.Response(
+            200,
+            json={
+                "niche_id": "n1",
+                "niche_name": "Developer Tools",
+                "confidence": 0.9,
+                "trend_growth": 0.31,
+            },
+        )
+
+    request = FeaturesRequest(
+        idea={"title": "Project", "text": "An app for developers"},
+        profile={"skills": [], "hours_per_week": 10, "weeks_available": 10},
+    )
+    async with httpx.AsyncClient(transport=httpx.MockTransport(handler)) as http:
+        result = await compute_features(request, None, "http://analyst", http)
+
+    assert requests[0].url.path == "/niches/classify"
+    assert result.niche_label == "Developer Tools"
+    assert result.trend_growth == 0.31

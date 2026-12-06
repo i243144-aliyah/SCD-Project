@@ -9,6 +9,7 @@ from __future__ import annotations
 import hashlib
 import json
 import sys
+from difflib import SequenceMatcher
 from pathlib import Path
 from typing import Any
 
@@ -24,6 +25,15 @@ def normalize_title(title: str) -> str:
 
 def title_hash(title: str) -> str:
     return hashlib.sha256(normalize_title(title).encode()).hexdigest()
+
+
+def title_similarity(title: str, candidates: set[str] | list[str]) -> float:
+    normalized = normalize_title(title)
+    return max(
+        (SequenceMatcher(None, normalized, candidate, autojunk=False).ratio()
+         for candidate in candidates),
+        default=0.0,
+    )
 
 
 def load_jsonl(path: Path) -> list[dict[str, Any]]:
@@ -65,7 +75,7 @@ def check_leakage(
     leaks = []
 
     for item in training_items:
-        title = item.get("title", item.get("idea", ""))
+        title = item.get("source_title", item.get("title", item.get("idea_title", item.get("idea", ""))))
         if not title:
             continue
         h = title_hash(title)
@@ -73,8 +83,12 @@ def check_leakage(
 
         if h in eval_hashes:
             leaks.append({"id": item.get("id", "?"), "title": title, "reason": "exact_hash_match"})
-        elif normalized in eval_titles:
-            leaks.append({"id": item.get("id", "?"), "title": title, "reason": "exact_title_match"})
+        elif title_similarity(normalized, eval_titles) >= similarity_threshold:
+            leaks.append({
+                "id": item.get("id", "?"),
+                "title": title,
+                "reason": f"title_similarity>={similarity_threshold:.2f}",
+            })
 
     return leaks
 

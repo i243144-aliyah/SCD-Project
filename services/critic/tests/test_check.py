@@ -4,8 +4,10 @@ from __future__ import annotations
 
 import pytest
 from fastapi.testclient import TestClient
+from ideacommon.config import Settings
 
 from services.critic.src.main import create_app
+from services.critic.src.routes import budget as budget_routes
 
 
 @pytest.fixture()
@@ -57,7 +59,11 @@ def test_objections_review_no_kb(client: TestClient) -> None:
     assert results[0]["objection_id"] == "obj1"
 
 
-def test_budget_estimate(client: TestClient) -> None:
+def test_budget_estimate(client: TestClient, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(
+        budget_routes, "load_settings",
+        lambda: Settings(_env_file=None),  # type: ignore[call-arg]
+    )
     resp = client.post("/budget/estimate", json={
         "run_id": "run-test-budget",
         "action": "score",

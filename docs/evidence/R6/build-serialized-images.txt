@@ -1,0 +1,39 @@
+# command: scripts/build_images.sh orchestrator validators scorer
+# timestamp: 2026-12-06T18:02:17Z
+# pwd: /home/pc/projects/SCD-Project
+
+#15 exporting to image
+#15 exporting layers done
+#15 exporting manifest sha256:01dea5bed8eb243b974c93da92d470321a70b3c771fc2328cef247715fe158c0 done
+#15 exporting config sha256:f9def1ee22908203b891fdf96be478df23a20393274f5351c75ae9d965e7c6d2 done
+#15 exporting attestation manifest sha256:1adbf8c69953c6881880c49cdb1f2e27ae48aa9e278c30e4136067f9139a8a6e 0.1s done
+#15 exporting manifest list sha256:5e5ea0fad239c539a3ba107ffe938f157689506c30097661efc9c0bf69f359fe
+#15 exporting manifest list sha256:5e5ea0fad239c539a3ba107ffe938f157689506c30097661efc9c0bf69f359fe 0.0s done
+#15 naming to docker.io/idea/orchestrator:01a3cae-dirty done
+#15 unpacking to docker.io/idea/orchestrator:01a3cae-dirty 0.0s done
+#15 DONE 0.2s
+Built idea/orchestrator:01a3cae-dirty (log /tmp/build-orchestrator.log)
+#15 exporting layers 0.2s done
+#15 exporting manifest sha256:48cfa2f8fda9b59f8b19849b751bf15ed7396b5aa59377880e27af7bb2f45ce8 0.0s done
+#15 exporting config sha256:dbe94154b7fb743cdce3a01190bc7d404db62fe7278233fe0398eff56757cf7b 0.1s done
+#15 exporting attestation manifest sha256:70f36ce6029ba23236364ad7506902bbf7105755088dd636d0fbd976e7e85f3f
+#15 exporting attestation manifest sha256:70f36ce6029ba23236364ad7506902bbf7105755088dd636d0fbd976e7e85f3f 0.1s done
+#15 exporting manifest list sha256:78e3842dd51e20a1f29e2428635322c98e6115b7ec33930051dfcf7deb3c85e0 0.0s done
+#15 naming to docker.io/idea/validators:01a3cae-dirty
+#15 naming to docker.io/idea/validators:01a3cae-dirty 0.0s done
+#15 unpacking to docker.io/idea/validators:01a3cae-dirty 0.1s done
+#15 DONE 0.6s
+Built idea/validators:01a3cae-dirty (log /tmp/build-validators.log)
+#16 exporting layers
+#16 exporting layers 0.3s done
+#16 exporting manifest sha256:63465fb8e3774c7b57bd47ea8cb43ab1b40ed98edd2d6d0745906d755708f54a 0.0s done
+#16 exporting config sha256:385fd09dc9598a79fcc9f62e8ea4d02ee871b91eccb9c38c5008f09ace45153b 0.0s done
+#16 exporting attestation manifest sha256:cfb712fc47b56370ce52112ae163d102881cb02aa4d73a3baec5388b46a2c287 0.0s done
+#16 exporting manifest list sha256:2a6eb9c2d1afb494d62b203ce052d234155f326ca4711ebf266dd0965ab0f9db
+#16 exporting manifest list sha256:2a6eb9c2d1afb494d62b203ce052d234155f326ca4711ebf266dd0965ab0f9db 0.0s done
+#16 naming to docker.io/idea/scorer:01a3cae-dirty done
+#16 unpacking to docker.io/idea/scorer:01a3cae-dirty 0.1s done
+#16 DONE 0.6s
+Built idea/scorer:01a3cae-dirty (log /tmp/build-scorer.log)
+
+# exit_code: 0

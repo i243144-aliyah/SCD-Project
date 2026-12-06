@@ -1,0 +1,65 @@
+# command: python -m pytest scripts/tests/test_networkpolicy.py
+# timestamp: 2026-12-06T15:01:46Z
+# pwd: /home/pc/projects/SCD-Project
+
+============================= test session starts ==============================
+platform linux -- Python 3.12.7, pytest-8.3.5, pluggy-1.7.0
+rootdir: /home/pc/projects/SCD-Project
+configfile: pyproject.toml
+plugins: anyio-4.15.1, platformdirs-4.12.2
+collected 2 items
+
+scripts/tests/test_networkpolicy.py F.                                   [100%]
+
+=================================== FAILURES ===================================
+______________ test_policy_matrix_has_both_sides_and_no_wildcards ______________
+
+    def test_policy_matrix_has_both_sides_and_no_wildcards() -> None:
+        outgoing, incoming = set(), set()
+        policies = [obj for obj in render() if obj["kind"] == "NetworkPolicy"]
+        for policy in policies:
+            if not policy["metadata"]["name"].endswith("-service-traffic"):
+                continue
+            spec = policy["spec"]
+            app = spec["podSelector"]["matchLabels"]["app"]
+            for direction, peer_field in (("ingress", "from"), ("egress", "to")):
+                for rule in spec.get(direction, []):
+                    assert len(rule["ports"]) == 1 and rule["ports"][0]["protocol"] == "TCP"
+                    port = rule["ports"][0]["port"]
+                    assert len(rule[peer_field]) == 1
+                    selector = rule[peer_field][0]["podSelector"]
+                    if "matchLabels" in selector:
+                        peers = [selector["matchLabels"]["app"]]
+                    else:
+                        expression, = selector["matchExpressions"]
+                        assert (expression["key"], expression["operator"]) == ("app", "In")
+                        peers = expression["values"]
+                    if direction == "ingress":
+                        incoming.update((peer, app, port) for peer in peers)
+                    else:
+                        outgoing.update((app, peer, port) for peer in peers)
+>       assert outgoing == incoming == EXPECTED
+E       AssertionError: assert {('agentops',...', 6379), ...} == {('agentops -...', 8000), ...}
+E         
+E         Extra items in the left set:
+E         ('orchestrator', 'agentops - analyst', 8000)
+E         ('agentops', 'postgres', 5432)
+E         ('analyst', 'postgres', 5432)
+E         Extra items in the right set:
+E         ('orchestrator', 'analyst', 8000)...
+E         
+E         ...Full output truncated (3 lines hidden), use '-vv' to show
+
+scripts/tests/test_networkpolicy.py:60: AssertionError
+=============================== warnings summary ===============================
+../../.pyenv/versions/3.12.7/lib/python3.12/site-packages/_pytest/config/__init__.py:1441
+  /home/pc/.pyenv/versions/3.12.7/lib/python3.12/site-packages/_pytest/config/__init__.py:1441: PytestConfigWarning: Unknown config option: asyncio_default_fixture_loop_scope
+  
+    self._warn_or_fail_if_strict(f"Unknown config option: {key}\n")
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED scripts/tests/test_networkpolicy.py::test_policy_matrix_has_both_sides_and_no_wildcards
+==================== 1 failed, 1 passed, 1 warning in 1.78s ====================
+
+# exit_code: 1

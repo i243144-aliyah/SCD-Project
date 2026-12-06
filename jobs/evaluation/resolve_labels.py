@@ -85,7 +85,7 @@ def interactive_resolve(disagreements: list[dict[str, str]], names: list[str]) -
         print(f"  {names[0]}: {d[names[0]]}")
         print(f"  {names[1]}: {d[names[1]]}")
         while True:
-            choice = input(f"  Resolve as (GO/PIVOT/NO-GO/INSUFFICIENT_EVIDENCE) or skip: ").strip()
+            choice = input("  Resolve as (GO/PIVOT/NO-GO/INSUFFICIENT_EVIDENCE) or skip: ").strip()
             if choice in VERDICTS:
                 resolved.append({
                     "id": d["id"],

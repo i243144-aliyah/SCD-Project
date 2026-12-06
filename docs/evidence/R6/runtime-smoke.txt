@@ -1,0 +1,22 @@
+# command: scripts/smoke_test.sh
+# timestamp: 2026-12-06T16:24:31Z
+# pwd: /home/pc/projects/SCD-Project
+
+PASS store /ready HTTP 200
+PASS orchestrator /ready HTTP 200
+PASS scouts /ready HTTP 200
+PASS tool-layer /ready HTTP 200
+PASS kb /ready HTTP 200
+PASS analyst /ready HTTP 200
+PASS ideation /ready HTTP 200
+PASS validators /ready HTTP 200
+PASS scorer /ready HTTP 200
+PASS verdict /ready HTTP 200
+PASS critic /ready HTTP 200
+PASS agentops /ready HTTP 200
+PASS ui /ready HTTP 200
+PASS gateway /ready HTTP 200
+PASS ingress UI and runtime config
+PASS ingress /api prefix rewrite
+
+# exit_code: 0

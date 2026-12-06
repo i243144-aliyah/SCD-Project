@@ -35,7 +35,7 @@ def test_generate_fingerprints():
 
 
 def test_check_leakage_no_overlap():
-    from jobs.evaluation.check_leakage import generate_fingerprints, check_leakage
+    from jobs.evaluation.check_leakage import check_leakage, generate_fingerprints
     candidates = [{"id": "eval_a", "title": "Alpha"}]
     training = [{"id": "t1", "title": "Beta"}]
     fps = generate_fingerprints(candidates)
@@ -44,7 +44,7 @@ def test_check_leakage_no_overlap():
 
 
 def test_check_leakage_exact_match():
-    from jobs.evaluation.check_leakage import generate_fingerprints, check_leakage
+    from jobs.evaluation.check_leakage import check_leakage, generate_fingerprints
     candidates = [{"id": "eval_a", "title": "Alpha"}]
     training = [{"id": "t1", "title": "Alpha"}]
     fps = generate_fingerprints(candidates)
@@ -54,12 +54,25 @@ def test_check_leakage_exact_match():
 
 
 def test_check_leakage_case_match():
-    from jobs.evaluation.check_leakage import generate_fingerprints, check_leakage
+    from jobs.evaluation.check_leakage import check_leakage, generate_fingerprints
     candidates = [{"id": "eval_a", "title": "Alpha"}]
     training = [{"id": "t1", "title": "ALPHA"}]
     fps = generate_fingerprints(candidates)
     leaks = check_leakage(fps, training)
     assert len(leaks) == 1
+
+
+def test_check_leakage_rejects_near_duplicate_titles():
+    from jobs.evaluation.check_leakage import check_leakage, generate_fingerprints
+
+    candidates = [{"id": "eval_a", "title": "Open source project management tool"}]
+    training = [{"id": "t1", "title": "Open-source project management tool"}]
+    fingerprints = generate_fingerprints(candidates)
+
+    leaks = check_leakage(fingerprints, training, similarity_threshold=0.9)
+
+    assert len(leaks) == 1
+    assert leaks[0]["reason"] == "title_similarity>=0.90"
 
 
 def test_save_fingerprints(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):

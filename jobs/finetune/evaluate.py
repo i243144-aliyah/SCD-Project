@@ -10,11 +10,14 @@ import argparse
 import json
 import os
 import statistics
-import subprocess
 import sys
 import time
 from pathlib import Path
 from typing import Any
+
+import httpx
+
+from services.scorer.src.services.scoring import PROMPT_VERSION
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 TEST_PATH = REPO_ROOT / "data" / "finetune" / "test.jsonl"
@@ -30,11 +33,22 @@ MODEL_LARGE = "qwen2.5:7b-instruct"
 
 def load_test_set(path: Path) -> list[dict[str, Any]]:
     items = []
-    with path.open() as f:
+    with path.open(encoding="utf-8") as f:
         for line in f:
             line = line.strip()
             if line:
                 items.append(json.loads(line))
+    for index, item in enumerate(items, start=1):
+        messages = item.get("messages")
+        if (
+            not isinstance(messages, list)
+            or not messages
+            or not isinstance(messages[0], dict)
+            or PROMPT_VERSION not in str(messages[0].get("content", ""))
+        ):
+            raise ValueError(
+                f"Test example {index} does not use the current prompt {PROMPT_VERSION}",
+            )
     return items
 
 
@@ -48,7 +62,6 @@ def extract_prompt(item: dict[str, Any]) -> list[dict[str, str]]:
 
 
 def call_ollama(model: str, messages: list[dict[str, str]]) -> tuple[str, float]:
-    import httpx
     start = time.time()
     try:
         resp = httpx.post(
@@ -61,7 +74,7 @@ def call_ollama(model: str, messages: list[dict[str, str]]) -> tuple[str, float]
         content = resp.json()["message"]["content"]
         latency = time.time() - start
         return content, latency
-    except Exception as e:
+    except (httpx.HTTPError, KeyError, TypeError, ValueError) as e:
         return f'{{"error": "{e}"}}', time.time() - start
 
 
@@ -80,7 +93,7 @@ def call_llama_cpp(gguf_path: str, messages: list[dict[str, str]]) -> tuple[str,
         content = result["choices"][0]["text"]
         latency = time.time() - start
         return content, latency
-    except Exception as e:
+    except (OSError, RuntimeError, KeyError, TypeError, ValueError) as e:
         return f'{{"error": "{e}"}}', time.time() - start
 
 
@@ -246,7 +259,6 @@ def print_comparison_table(results: dict[str, dict[str, Any]]) -> None:
 
 def ensure_ollama_model(model: str) -> bool:
     try:
-        import httpx
         resp = httpx.get(f"{OLLAMA_BASE_URL}/api/tags", timeout=10)
         if resp.status_code == 200:
             models = [m["name"] for m in resp.json().get("models", [])]
@@ -259,7 +271,7 @@ def ensure_ollama_model(model: str) -> bool:
                 timeout=600,
             )
             return pull.status_code == 200
-    except Exception as e:
+    except (httpx.HTTPError, KeyError, TypeError, ValueError) as e:
         print(f"Cannot reach Ollama: {e}")
     return False
 
@@ -280,6 +292,7 @@ def main() -> None:
     if args.max_items > 0:
         test_items = test_items[:args.max_items]
     print(f"Loaded {len(test_items)} test items")
+    print(f"Prompt version: {PROMPT_VERSION}")
 
     results: dict[str, dict[str, Any]] = {}
     all_preds: dict[str, list[dict[str, Any] | None]] = {}
@@ -319,6 +332,8 @@ def main() -> None:
         print_comparison_table(results)
 
     # Save results
+    for metrics in results.values():
+        metrics["prompt_version"] = PROMPT_VERSION
     RESULTS_DIR.mkdir(parents=True, exist_ok=True)
     with COMPARE_PATH.open("w") as f:
         json.dump(results, f, indent=2)

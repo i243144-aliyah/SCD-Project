@@ -1,0 +1,7 @@
+# command: kubectl get pods -n idea-validator
+# timestamp: 2026-12-06T12:54:18Z
+# pwd: /home/pc/projects/SCD-Project
+
+No resources found in idea-validator namespace.
+
+# exit_code: 0

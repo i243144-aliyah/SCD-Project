@@ -1,0 +1,14 @@
+# command: bash -c kubectl --context idea-validator -n idea-validator set image deployment/orchestrator app=localhost:5000/idea/orchestrator:r7-p29-fix1 && kubectl --context idea-validator -n idea-validator set image deployment/validators app=localhost:5000/idea/validators:r7-p29-fix1 && kubectl --context idea-validator -n idea-validator rollout status deployment/orchestrator --timeout=300s && kubectl --context idea-validator -n idea-validator rollout status deployment/validators --timeout=300s
+# timestamp: 2026-12-06T17:49:18Z
+# pwd: /home/pc/projects/SCD-Project
+
+deployment.apps/orchestrator image updated
+deployment.apps/validators image updated
+Waiting for deployment "orchestrator" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "orchestrator" rollout to finish: 1 old replicas are pending termination...
+deployment "orchestrator" successfully rolled out
+Waiting for deployment "validators" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "validators" rollout to finish: 1 old replicas are pending termination...
+deployment "validators" successfully rolled out
+
+# exit_code: 0

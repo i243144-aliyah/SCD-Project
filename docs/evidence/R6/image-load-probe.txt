@@ -1,0 +1,6 @@
+# command: timeout 900 minikube -p idea-validator image load localhost:5000/idea/gateway:01a3cae-dirty --overwrite=true
+# timestamp: 2026-12-06T14:07:16Z
+# pwd: /home/pc/projects/SCD-Project
+
+
+# exit_code: 0

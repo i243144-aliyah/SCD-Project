@@ -1,0 +1,55 @@
+# command: timeout 900 scripts/cluster_up.sh
+# timestamp: 2026-12-06T13:03:38Z
+# pwd: /home/pc/projects/SCD-Project
+
+* [idea-validator] minikube v1.39.0 on Ubuntu 26.04 (kvm/amd64)
+* Using the docker driver based on existing profile
+* Starting "idea-validator" primary control-plane node in "idea-validator" cluster
+* Pulling base image v0.0.51 ...
+* Preparing Kubernetes v1.37.0 on containerd 2.3.4 ...
+* Verifying Kubernetes components...
+  - Using image registry.k8s.io/metrics-server/metrics-server:v0.9.0
+  - Using image gcr.io/k8s-minikube/storage-provisioner:v5
+* Enabled addons: storage-provisioner, metrics-server, default-storageclass
+* Done! kubectl is now configured to use "idea-validator" cluster and "default" namespace by default
+* metrics-server is an addon maintained by Kubernetes. For any concerns contact minikube on GitHub.
+You can view the list of minikube maintainers at: https://github.com/kubernetes/minikube/blob/master/OWNERS
+  - Using image registry.k8s.io/metrics-server/metrics-server:v0.9.0
+* The 'metrics-server' addon is enabled
+* ingress is an addon maintained by Kubernetes. For any concerns contact minikube on GitHub.
+You can view the list of minikube maintainers at: https://github.com/kubernetes/minikube/blob/master/OWNERS
+  - Using image registry.k8s.io/ingress-nginx/kube-webhook-certgen:v1.6.9
+  - Using image registry.k8s.io/ingress-nginx/kube-webhook-certgen:v1.6.9
+  - Using image registry.k8s.io/ingress-nginx/controller:v1.15.1
+* Verifying ingress addon...
+* The 'ingress' addon is enabled
+* registry is an addon maintained by minikube. For any concerns contact minikube on GitHub.
+You can view the list of minikube maintainers at: https://github.com/kubernetes/minikube/blob/master/OWNERS
+╭──────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│                                                                                                      │
+│    Registry addon with docker driver uses port 63687 please use that instead of default port 5000    │
+│                                                                                                      │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────╯
+* For more information see: https://minikube.sigs.k8s.io/docs/drivers/docker
+  - Using image registry.k8s.io/minikube/kube-registry-proxy:v0.0.11
+  - Using image docker.io/registry:3
+* Verifying registry addon...
+* The 'registry' addon is enabled
+node/idea-validator condition met
+pod/calico-kube-controllers-db57f7644-tj8pc condition met
+pod/calico-node-55lnt condition met
+pod/coredns-559f6c778d-vpcf9 condition met
+pod/coredns-559f6c778d-x9slg condition met
+pod/etcd-idea-validator condition met
+pod/kube-apiserver-idea-validator condition met
+pod/kube-controller-manager-idea-validator condition met
+pod/kube-proxy-xmf9c condition met
+pod/kube-scheduler-idea-validator condition met
+pod/metrics-server-768f9f6999-p4l6b condition met
+pod/registry-66d8b959dd-l5r5c condition met
+pod/registry-proxy-nr5zc condition met
+pod/storage-provisioner condition met
+pod/calico-node-55lnt condition met
+namespace/idea-validator created
+
+# exit_code: 0

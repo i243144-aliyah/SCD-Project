@@ -1,0 +1,6 @@
+# command: kubectl --context idea-validator -n idea-validator logs deployment/agentops -c migrate
+# timestamp: 2026-12-06T15:35:36Z
+# pwd: /home/pc/projects/SCD-Project
+
+
+# exit_code: 0

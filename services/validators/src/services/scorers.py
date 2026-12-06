@@ -38,9 +38,9 @@ async def _call_scorer(
         try:
             resp = await asyncio.wait_for(
                 http.post(
-                    f"{scorer_url.rstrip('/')}/score", json=payload, timeout=150.0,
+                    f"{scorer_url.rstrip('/')}/score", json=payload, timeout=180.0,
                 ),
-                timeout=155.0,
+                timeout=185.0,
             )
             if resp.status_code == 200:
                 data: dict[str, Any] = resp.json()
@@ -95,25 +95,13 @@ async def run_scorers(
             seen.add(e.id)
             deduped.append(e)
 
-    tasks: list[asyncio.Task[DimensionScoreOut]] = []
+    scores: list[DimensionScoreOut] = []
     for dimensions in SCORER_MAP.values():
         for dim in dimensions:
             dim_evidence = evidence.get(dim, deduped)
-            task: asyncio.Task[DimensionScoreOut] = asyncio.create_task(
-                _call_scorer(scorer_url, dim, idea, features, dim_evidence, http),
+            scores.append(
+                await _call_scorer(
+                    scorer_url, dim, idea, features, dim_evidence, http,
+                ),
             )
-            tasks.append(task)
-
-    results = await asyncio.gather(*tasks, return_exceptions=True)
-    scores: list[DimensionScoreOut] = []
-    for r in results:
-        if isinstance(r, DimensionScoreOut):
-            scores.append(r)
-        elif isinstance(r, BaseException):
-            logger.error("Scorer task failed: %s", r)
-            scores.append(DimensionScoreOut(
-                dimension="unknown",
-                abstained=True,
-                reason=f"scorer error: {r}",
-            ))
     return scores

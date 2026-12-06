@@ -24,12 +24,16 @@ class ValidateWorkflow:
         profile: dict[str, Any],
         settings: Settings,
         http: httpx.AsyncClient,
+        idea_id: UUID | None = None,
+        idea_version: int | None = None,
     ) -> None:
         self.run_id = run_id
         self.idea_text = idea_text
         self.profile = profile
         self.settings = settings
         self.http = http
+        self.idea_id = idea_id
+        self.idea_version = idea_version
         self.state = State.INTAKE
         self.features: dict[str, Any] = {}
         self.scores: list[dict[str, Any]] = []
@@ -123,58 +127,60 @@ class ValidateWorkflow:
         self._advance(Event.FEATURES_READY)
 
     async def _scoring(self) -> None:
-        if self.settings.validators_url:
-            evidence_list: list[Any] = []
-            raw = self.evidence.get("results")
-            if isinstance(raw, list):
-                evidence_list = raw
-            try:
-                resp = await self.http.post(
-                    f"{self.settings.validators_url.rstrip('/')}/scorers/all/run",
-                    json={
-                        "idea": {"title": "", "text": self.idea_text},
-                        "profile": self.profile,
-                        "features": self.features,
-                        "evidence": evidence_list,
-                    },
-                    timeout=180.0,
-                )
-                if resp.status_code == 200:
-                    self.scores = resp.json()
-            except (httpx.HTTPError, ValueError):
-                pass
+        if not self.settings.validators_url:
+            raise ValueError("Validators service is not configured")
+
+        evidence_list: list[Any] = []
+        raw = self.evidence.get("results")
+        if isinstance(raw, list):
+            evidence_list = raw
+        resp = await self.http.post(
+            f"{self.settings.validators_url.rstrip('/')}/scorers/all/run",
+            json={
+                "idea": {"title": "", "text": self.idea_text},
+                "profile": self.profile,
+                "features": self.features,
+                "evidence": evidence_list,
+            },
+            timeout=600.0,
+        )
+        resp.raise_for_status()
+        scores = resp.json()
+        if not isinstance(scores, list) or len(scores) != 6:
+            raise ValueError("Scorer service must return exactly six dimension scores")
+        self.scores = scores
         self._advance(Event.SCORES_READY)
 
     async def _verdict(self) -> None:
-        if self.settings.verdict_url and self.settings.validators_url:
-            try:
-                gate_resp = await self.http.post(
-                    f"{self.settings.validators_url.rstrip('/')}/gate_inputs",
-                    json={"features": self.features, "scores": self.scores},
-                    timeout=10.0,
-                )
-                gate_inputs: dict[str, Any] = (
-                    gate_resp.json() if gate_resp.status_code == 200 else {}
-                )
+        if not self.settings.verdict_url or not self.settings.validators_url:
+            raise ValueError("Validators and verdict services must be configured")
 
-                verdict_resp = await self.http.post(
-                    f"{self.settings.verdict_url.rstrip('/')}/verdict",
-                    json={
-                        "run_id": str(self.run_id),
-                        "idea_id": "idea_wf",
-                        "version": 1,
-                        "profile_version": 1,
-                        "rubric_set_version": "v1",
-                        "goal": self.profile.get("goal", "portfolio"),
-                        "scores": self.scores,
-                        "gate_inputs": gate_inputs,
-                    },
-                    timeout=10.0,
-                )
-                if verdict_resp.status_code == 200:
-                    self.verdict = verdict_resp.json()
-            except (httpx.HTTPError, ValueError):
-                pass
+        gate_resp = await self.http.post(
+            f"{self.settings.validators_url.rstrip('/')}/gate_inputs",
+            json={"features": self.features, "scores": self.scores},
+            timeout=10.0,
+        )
+        gate_resp.raise_for_status()
+        gate_inputs: dict[str, Any] = gate_resp.json()
+
+        verdict_resp = await self.http.post(
+            f"{self.settings.verdict_url.rstrip('/')}/verdict",
+            json={
+                "run_id": str(self.run_id),
+                "idea_id": str(self.idea_id or self.run_id),
+                "version": self.idea_version if self.idea_version is not None else 1,
+                "profile_version": 1,
+                "rubric_set_version": "v1",
+                "goal": self.profile.get("goal", "portfolio"),
+                "scores": self.scores,
+                "gate_inputs": gate_inputs,
+            },
+            timeout=10.0,
+        )
+        verdict_resp.raise_for_status()
+        self.verdict = verdict_resp.json()
+        if not isinstance(self.verdict, dict) or not self.verdict:
+            raise ValueError("Verdict service returned an empty verdict")
         self._advance(Event.VERDICT_READY)
 
     async def _challenge(self) -> None:

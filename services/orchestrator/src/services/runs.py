@@ -102,26 +102,32 @@ class Runs:
             profile=request.profile.model_dump(),
             settings=self.settings,
             http=self.http,
+            idea_id=request.idea_id,
+            idea_version=request.idea_version,
         )
         result = await workflow.run()
+        if result.get("state") != "DONE":
+            raise ServiceError(
+                502, "validation_workflow_failed", "Validation workflow failed",
+            )
         verdict_data = result.get("verdict", {})
-        if verdict_data:
-            try:
-                verdict = Verdict.model_validate(verdict_data)
-                if request.run_id is not None:
-                    await self.store.request(
-                        "POST", "/verdicts",
-                        json=verdict.model_dump(mode="json"),
-                        run_id=run_id,
-                    )
-                await self.publish(
-                    run_id, "verdict", verdict.model_dump(mode="json"),
-                )
-                self.states[run_id] = RunState(
-                    run_id=run_id, status="done", verdict=verdict,
-                )
-            except ValidationError:
-                pass
+        if not isinstance(verdict_data, dict) or not verdict_data:
+            raise ServiceError(
+                502, "validation_workflow_failed", "Validation workflow returned no verdict",
+            )
+        verdict = Verdict.model_validate(verdict_data)
+        if request.run_id is not None:
+            await self.store.request(
+                "POST", "/verdicts",
+                json=verdict.model_dump(mode="json"),
+                run_id=run_id,
+            )
+        await self.publish(
+            run_id, "verdict", verdict.model_dump(mode="json"),
+        )
+        self.states[run_id] = RunState(
+            run_id=run_id, status="done", verdict=verdict,
+        )
         await self.finish(run_id, request, "done", result)
         await self.publish(run_id, "done")
         self.states.setdefault(

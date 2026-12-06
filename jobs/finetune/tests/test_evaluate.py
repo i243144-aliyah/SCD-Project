@@ -30,6 +30,16 @@ def test_extract_gold():
     assert gold["score"] == 3.5
 
 
+def test_load_test_set_rejects_stale_prompt(tmp_path: Path):
+    from jobs.finetune.evaluate import load_test_set
+
+    test_file = tmp_path / "test.jsonl"
+    test_file.write_text(json.dumps(_make_test_item()) + "\n", encoding="utf-8")
+
+    with pytest.raises(ValueError, match="current prompt"):
+        load_test_set(test_file)
+
+
 def test_parse_response_valid():
     from jobs.finetune.evaluate import parse_response
     text = '{"score": 2.5, "confidence": 0.6, "reasoning": "ok", "evidence_ids": []}'

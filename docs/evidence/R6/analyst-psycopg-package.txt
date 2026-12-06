@@ -1,0 +1,16 @@
+# command: docker run --rm --entrypoint python idea/analyst:01a3cae-dirty -m pip show psycopg
+# timestamp: 2026-12-06T14:39:12Z
+# pwd: /home/pc/projects/SCD-Project
+
+Name: psycopg
+Version: 3.3.9
+Summary: PostgreSQL database adapter for Python
+Home-page: https://psycopg.org/
+Author: 
+Author-email: Daniele Varrazzo <daniele.varrazzo@gmail.com>
+License-Expression: LGPL-3.0-only
+Location: /usr/local/lib/python3.12/site-packages
+Requires: typing-extensions
+Required-by: 
+
+# exit_code: 0

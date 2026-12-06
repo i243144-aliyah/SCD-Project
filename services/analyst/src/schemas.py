@@ -32,6 +32,7 @@ class ClassifyResponse(BaseModel):
     niche_id: str | None
     niche_name: str | None
     confidence: float
+    trend_growth: float = 0.0
 
 
 class RefreshResponse(BaseModel):

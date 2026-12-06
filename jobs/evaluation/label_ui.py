@@ -12,13 +12,14 @@ import json
 from pathlib import Path
 from typing import Any
 
+import uvicorn
 from fastapi import FastAPI, HTTPException
 from fastapi.responses import HTMLResponse
 from pydantic import BaseModel
-import uvicorn
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 CANDIDATES_PATH = REPO_ROOT / "eval" / "labelled" / "candidates.jsonl"
+DRAFTS_PATH = REPO_ROOT / "data" / "finetune" / "drafts_real.jsonl"
 
 
 def labels_path(labeller: str) -> Path:
@@ -45,9 +46,8 @@ def load_candidates() -> list[dict[str, Any]]:
     return load_jsonl(CANDIDATES_PATH)
 
 
-def load_examples() -> list[dict[str, Any]]:
-    draft_path = REPO_ROOT / "data" / "finetune" / "drafts.jsonl"
-    return load_jsonl(draft_path)
+def load_examples(path: Path = DRAFTS_PATH) -> list[dict[str, Any]]:
+    return load_jsonl(path)
 
 
 class LabelInput(BaseModel):
@@ -58,19 +58,27 @@ class LabelInput(BaseModel):
     confidence: float | None = None
 
 
-def create_app(labeller: str, review_mode: bool = False) -> FastAPI:
+def create_app(
+    labeller: str,
+    review_mode: bool = False,
+    drafts_path: Path = DRAFTS_PATH,
+) -> FastAPI:
     app = FastAPI(title="Idea Validator Labelling UI")
 
     if review_mode:
-        items = load_examples()
+        items = load_examples(drafts_path)
         output_path = examples_path(labeller)
         mode_name = "review-examples"
     else:
         items = load_candidates()
-        output_path = output_path = labels_path(labeller)
+        output_path = labels_path(labeller)
         mode_name = "labelling"
 
-    done_ids = {r["id"] for r in load_jsonl(output_path)}
+    item_ids = {str(item["id"]) for item in items}
+    done_ids = {
+        str(record["id"]) for record in load_jsonl(output_path)
+        if str(record["id"]) in item_ids
+    }
 
     @app.get("/health")
     def health() -> dict[str, str]:
@@ -125,7 +133,6 @@ def create_app(labeller: str, review_mode: bool = False) -> FastAPI:
 
     @app.get("/", response_class=HTMLResponse)
     def index() -> str:
-        verdicts = "GO, PIVOT, NO-GO, INSUFFICIENT_EVIDENCE" if not review_mode else "Accept, Edit, Reject"
         return f"""<!DOCTYPE html>
 <html lang="en">
 <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -181,6 +188,29 @@ def create_app(labeller: str, review_mode: bool = False) -> FastAPI:
       const profile = currentItem.profile;
       document.getElementById('item-profile').innerHTML = profile
         ? `<small>Profile: ${{profile.goal || ''}} | ${{profile.hours_per_week || '?'}}h/wk | team ${{profile.team_size || 1}}</small>` : '';
+      const evidenceContainer = document.getElementById('item-evidence');
+      evidenceContainer.replaceChildren();
+      const evidenceHeading = document.createElement('h3');
+      evidenceHeading.textContent = 'Retrieved evidence';
+      evidenceContainer.appendChild(evidenceHeading);
+      for (const evidence of currentItem.evidence || []) {{
+        const row = document.createElement('div');
+        const citation = document.createElement('strong');
+        citation.textContent = `${{evidence.source || 'source'}} · ${{evidence.id || ''}}`;
+        const text = document.createElement('p');
+        text.textContent = evidence.text || '';
+        const url = document.createElement('small');
+        url.textContent = evidence.url || '';
+        row.append(citation, text, url);
+        evidenceContainer.appendChild(row);
+      }}
+      const rubric = currentItem.rubric || {{}};
+      const rubricBlock = document.createElement('pre');
+      rubricBlock.textContent = JSON.stringify(rubric.anchors || {{}}, null, 2);
+      evidenceContainer.appendChild(rubricBlock);
+      const draft = document.createElement('p');
+      draft.textContent = `Draft score: ${{currentItem.score}} / 5; confidence: ${{currentItem.confidence}}. ${{currentItem.reason || ''}}`;
+      evidenceContainer.appendChild(draft);
       document.getElementById('note').value = '';
 
       const btns = document.getElementById('buttons');
@@ -224,10 +254,20 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Labelling UI")
     parser.add_argument("--labeller", required=True, help="Your name (used for label file)")
     parser.add_argument("--review-examples", action="store_true", help="Review fine-tuning examples mode")
+    parser.add_argument(
+        "--drafts",
+        type=Path,
+        default=DRAFTS_PATH,
+        help="Draft JSONL file to review (default: real P27 drafts)",
+    )
     parser.add_argument("--port", type=int, default=8765)
     args = parser.parse_args()
 
-    app = create_app(args.labeller, review_mode=args.review_examples)
+    app = create_app(
+        args.labeller,
+        review_mode=args.review_examples,
+        drafts_path=args.drafts.resolve(),
+    )
     uvicorn.run(app, host="127.0.0.1", port=args.port)
 
 

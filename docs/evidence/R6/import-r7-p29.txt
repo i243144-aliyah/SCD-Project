@@ -1,0 +1,14 @@
+# command: scripts/import_model.sh models/scorer-lora-v1.gguf
+# timestamp: 2026-12-06T17:35:18Z
+# pwd: /home/pc/projects/SCD-Project
+
+pod/scorer-model-copy created
+pod/scorer-model-copy condition met
+pod "scorer-model-copy" deleted from idea-validator namespace
+job.batch/scorer-model-import-20261206173520 created
+job.batch/scorer-model-import-20261206173520 condition met
+{"model_name": "scorer-lora-v1.gguf", "model_path": "/models/scorer.gguf", "sha256": "3cf2ef280a9b57f1559785b9869741e5f13e1b060d2e2838f458057d85b12645", "verified": true}
+configmap/scorer-model-info created
+Imported and verified scorer-lora-v1.gguf (3cf2ef280a9b57f1559785b9869741e5f13e1b060d2e2838f458057d85b12645)
+
+# exit_code: 0

@@ -4,7 +4,7 @@ import httpx
 import pytest
 import respx
 from ideacommon.config import Settings
-from ideacommon.schemas import RunEvent, VerdictRequest
+from ideacommon.schemas import RunCreate, RunEvent, VerdictRequest
 
 from services.orchestrator.src.main import create_app
 from services.orchestrator.src.services.runs import Runs
@@ -39,7 +39,10 @@ async def test_run_lifecycle_and_sse_replay(mismatched: bool) -> None:
 
     upstream = respx.post("http://verdict.test/verdict").mock(side_effect=evaluate)
     trace = respx.post("http://agentops.test/trace").respond(204)
-    settings = Settings(verdict_url="http://verdict.test", agentops_url="http://agentops.test")
+    settings = Settings(
+        _env_file=None,  # type: ignore[call-arg]
+        verdict_url="http://verdict.test", agentops_url="http://agentops.test",
+    )
     repository = MemoryEvents()
     app = create_app()
     async with (
@@ -76,3 +79,33 @@ async def test_run_lifecycle_and_sse_replay(mismatched: bool) -> None:
         assert state.json()["status"] == "done"
         assert event_types == ["run_started", "verdict", "done"]
         assert "event: done" in replay.text
+
+
+@pytest.mark.asyncio
+@respx.mock
+async def test_failed_validation_is_not_reported_as_done() -> None:
+    respx.post("http://validators.test/features").respond(200, json={})
+    respx.post("http://validators.test/scorers/all/run").respond(503)
+    settings = Settings(
+        _env_file=None,
+        validators_url="http://validators.test",
+        verdict_url="http://verdict.test",
+    )
+    repository = MemoryEvents()
+    runs = Runs(settings, repository, httpx.AsyncClient())
+    request = RunCreate.model_validate({
+        "kind": "validate",
+        "idea_text": "Test idea",
+        "profile": {
+            "user_id": "demo", "skills": [], "hours_per_week": 10, "weeks_available": 12,
+            "team_size": 2, "compute": "laptop", "goal": "portfolio", "interests": [],
+        },
+    })
+    state = await runs.start(request)
+
+    await runs.evaluate(state.run_id, request)
+
+    assert runs.get(state.run_id).status == "error"
+    assert [event.type for event in repository.entries[str(state.run_id)]] == [
+        "run_started", "error",
+    ]

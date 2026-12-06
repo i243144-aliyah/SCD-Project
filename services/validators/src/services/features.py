@@ -177,13 +177,13 @@ async def compute_features(
     if analyst_url:
         try:
             resp = await http.post(
-                f"{analyst_url.rstrip('/')}/classify",
+                f"{analyst_url.rstrip('/')}/niches/classify",
                 json={"text": req.idea.text[:500]},
                 timeout=10.0,
             )
             if resp.status_code == 200:
                 data: dict[str, Any] = resp.json()
-                niche_label = str(data.get("niche", "unknown"))
+                niche_label = str(data.get("niche_name") or "unknown")
                 trend_growth = float(data.get("trend_growth", 0.0))
         except (httpx.HTTPError, ValueError, KeyError):
             logger.warning("Analyst classify failed")

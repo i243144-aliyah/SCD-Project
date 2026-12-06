@@ -20,6 +20,7 @@ MODULE_IDS = {
 def make_health_router(
     service_name: str, ready_checks: Sequence[ReadyCheck] = (), *,
     settings: Settings | None = None, module_id: str | None = None,
+    readiness_details: Callable[[], dict[str, object]] | None = None,
 ) -> APIRouter:
     router = APIRouter()
     version = (settings or load_settings()).git_sha
@@ -45,7 +46,8 @@ def make_health_router(
                     code="not_ready", message="Readiness check failed",
                 ))
                 return JSONResponse(error.model_dump(mode="json"), status_code=503)
-        return JSONResponse({"status": "ready"})
+        details = readiness_details() if readiness_details is not None else {}
+        return JSONResponse({"status": "ready", **details})
 
     @router.get("/meta", response_class=JSONResponse)
     async def meta() -> dict[str, str]:

@@ -3,14 +3,19 @@
 from __future__ import annotations
 
 import json
+from pathlib import Path
 from typing import Any
 from unittest.mock import AsyncMock, MagicMock, patch
 
 import pytest
 from fastapi.testclient import TestClient
+from ideacommon.config import Settings
 
 from services.scorer.src.main import create_app
+from services.scorer.src.schemas import ScoreRequest
+from services.scorer.src.services.finetuned import FineTunedScorer
 from services.scorer.src.services.rubrics import load_rubrics
+from services.scorer.src.services.scoring import score_idea
 
 
 @pytest.fixture(autouse=True)
@@ -243,3 +248,34 @@ def test_backends_endpoint(client: TestClient) -> None:
     body = resp.json()
     assert "backends" in body
     assert "primary" in body
+
+
+@pytest.mark.asyncio
+async def test_unavailable_finetuned_model_falls_back_to_base(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.setenv("SCORER_BACKEND", "finetuned")
+    request = ScoreRequest.model_validate({
+        "rubric_id": "demand_pain",
+        "idea": {"title": "Test", "text": "A useful product"},
+        "evidence": [{"id": "card_aabb0011#c0", "text": "Users need this"}],
+    })
+    output = {
+        "score": 3.0,
+        "confidence": 0.7,
+        "evidence_ids": ["card_aabb0011#c0"],
+        "reason": "Evidence shows demand",
+    }
+    llm = AsyncMock()
+    llm.complete = AsyncMock(return_value=_mock_llm_result(output))
+    scorer = FineTunedScorer(Settings(), model_path=tmp_path / "missing.gguf")
+
+    response = await score_idea(
+        request,
+        llm,
+        Settings(llm_model_agent="agent-model", llm_model_large="large-model"),
+        scorer,
+    )
+
+    assert response.score == 3.0
+    assert llm.complete.await_args.kwargs["model"] == "agent-model"

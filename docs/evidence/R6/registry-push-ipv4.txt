@@ -1,0 +1,9 @@
+# command: timeout 240 scripts/push_images.sh --registry idea/gateway:01a3cae-dirty
+# timestamp: 2026-12-06T14:04:46Z
+# pwd: /home/pc/projects/SCD-Project
+
+The push refers to repository [127.0.0.1:5000/idea/gateway]
+3e89c26f3684: Waiting
+failed to do request: Head "https://127.0.0.1:5000/v2/idea/gateway/blobs/sha256:1d17809bf5611fddf57ce7cff8be4f3a1038e192d32172204bd3d5c3c7efeb4c": dial tcp 127.0.0.1:5000: connect: connection refused
+
+# exit_code: 1

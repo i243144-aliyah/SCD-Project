@@ -13,7 +13,9 @@ async def test_health_endpoints(monkeypatch: pytest.MonkeyPatch) -> None:
     transport = ASGITransport(app)
     async with AsyncClient(transport=transport, base_url="http://service.test") as client:
         assert (await client.get("/health")).json() == {"status": "ok"}
-        assert (await client.get("/ready")).json() == {"status": "ready"}
+        assert (await client.get("/ready")).json() == {
+            "status": "ready", "model_loaded": False, "finetuned": "disabled",
+        }
         assert (await client.get("/meta")).json() == {
             "service": "scorer", "module_id": "M10", "version": "test-sha",
         }

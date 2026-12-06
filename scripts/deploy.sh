@@ -42,23 +42,28 @@ cleanup() {
 }
 trap cleanup EXIT
 
-scripts/registry_forward.sh > "$overlay/registry.log" 2>&1 &
-forward_pid=$!
 delivery=(--load)
-for ((attempt = 0; attempt < 20; attempt++)); do
-    if ! kill -0 "$forward_pid" 2>/dev/null; then
-        break
+docker_os=$(docker info --format '{{.OperatingSystem}}')
+if [[ $docker_os != 'Docker Desktop' ]]; then
+    scripts/registry_forward.sh > "$overlay/registry.log" 2>&1 &
+    forward_pid=$!
+    for ((attempt = 0; attempt < 20; attempt++)); do
+        if ! kill -0 "$forward_pid" 2>/dev/null; then
+            break
+        fi
+        if grep -q '^Forwarding from 127.0.0.1:5000' "$overlay/registry.log" &&
+           curl -fsS --max-time 2 http://127.0.0.1:5000/v2/ >/dev/null; then
+            delivery=()
+            break
+        fi
+        sleep 1
+    done
+    if (( ${#delivery[@]} )); then
+        tail -n 10 "$overlay/registry.log" >&2
+        printf '%s\n' 'Registry forward unavailable. Loading images into minikube.' >&2
     fi
-    if grep -q '^Forwarding from 127.0.0.1:5000' "$overlay/registry.log" &&
-       curl -fsS --max-time 2 http://127.0.0.1:5000/v2/ >/dev/null; then
-        delivery=()
-        break
-    fi
-    sleep 1
-done
-if (( ${#delivery[@]} )); then
-    tail -n 10 "$overlay/registry.log" >&2
-    printf '%s\n' 'Registry forward unavailable. Loading images into minikube.' >&2
+else
+    printf '%s\n' 'Docker Desktop uses its own loopback; loading images into minikube.'
 fi
 scripts/push_images.sh "${delivery[@]}" "${images[@]}"
 

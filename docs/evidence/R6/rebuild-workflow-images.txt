@@ -1,0 +1,28 @@
+# command: scripts/build_images.sh orchestrator validators
+# timestamp: 2026-12-06T17:47:35Z
+# pwd: /home/pc/projects/SCD-Project
+
+#15 exporting layers 0.2s done
+#15 exporting manifest sha256:01dea5bed8eb243b974c93da92d470321a70b3c771fc2328cef247715fe158c0 0.1s done
+#15 exporting config sha256:f9def1ee22908203b891fdf96be478df23a20393274f5351c75ae9d965e7c6d2 0.0s done
+#15 exporting attestation manifest sha256:36131ce4498ceb4e70dd3049ca8173b62ce80db2861084d21fe4c3288d96840e
+#15 exporting attestation manifest sha256:36131ce4498ceb4e70dd3049ca8173b62ce80db2861084d21fe4c3288d96840e 0.1s done
+#15 exporting manifest list sha256:7a9f823973995fc91924c43e3b878c5cf10fe3b4cf7643f14f2f29e752138387
+#15 exporting manifest list sha256:7a9f823973995fc91924c43e3b878c5cf10fe3b4cf7643f14f2f29e752138387 0.1s done
+#15 naming to docker.io/idea/orchestrator:01a3cae-dirty done
+#15 unpacking to docker.io/idea/orchestrator:01a3cae-dirty 0.1s done
+#15 DONE 0.9s
+Built idea/orchestrator:01a3cae-dirty (log /tmp/build-orchestrator.log)
+#15 exporting layers 0.3s done
+#15 exporting manifest sha256:ce10ec8f960af92a096a57d8923634e83ddb092009f5134c0e6356e4a054b07b 0.0s done
+#15 exporting config sha256:1804acfd0d47627e3112bf84251aef6dcc205d308af4bb60eb309062a349e114 0.1s done
+#15 exporting attestation manifest sha256:0c28841c35c58336015ca0770125a8448f3bf731c09d5cf2c2334897645c337c 0.1s done
+#15 exporting manifest list sha256:4119aff002001af5c133d4ece934bb0aa5c18c8e62b98b5d1eef7f0991cbcad0
+#15 exporting manifest list sha256:4119aff002001af5c133d4ece934bb0aa5c18c8e62b98b5d1eef7f0991cbcad0 0.1s done
+#15 naming to docker.io/idea/validators:01a3cae-dirty done
+#15 unpacking to docker.io/idea/validators:01a3cae-dirty
+#15 unpacking to docker.io/idea/validators:01a3cae-dirty 0.1s done
+#15 DONE 0.9s
+Built idea/validators:01a3cae-dirty (log /tmp/build-validators.log)
+
+# exit_code: 0

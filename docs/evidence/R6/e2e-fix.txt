@@ -1,0 +1,8 @@
+# command: timeout 600 scripts/e2e_smoke.sh
+# timestamp: 2026-12-06T15:39:01Z
+# pwd: /home/pc/projects/SCD-Project
+
+Run 0b7ebc49-b189-4887-b36b-35786a2b7c06 accepted through ingress
+FAIL run status: {"run_id":"0b7ebc49-b189-4887-b36b-35786a2b7c06","status":"error","verdict":null,"result":{"message":"Run could not finish"}}
+
+# exit_code: 1

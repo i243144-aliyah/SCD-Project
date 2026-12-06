@@ -1,0 +1,15 @@
+# command: bash -c 
+set -euo pipefail
+kubectl --context idea-validator -n idea-validator create job kb-ingestion-r6-manual --from=cronjob/kb-ingestion
+timeout 1800 kubectl --context idea-validator -n idea-validator wait --for=condition=complete job/kb-ingestion-r6-manual --timeout=1790s
+kubectl --context idea-validator -n idea-validator logs job/kb-ingestion-r6-manual
+
+# timestamp: 2026-12-06T16:35:09Z
+# pwd: /home/pc/projects/SCD-Project
+
+job.batch/kb-ingestion-r6-manual created
+job.batch/kb-ingestion-r6-manual condition met
+{"devto": {"added": 4, "embedded": 4, "drops": {}}, "github": {"added": 3, "embedded": 3, "drops": {}}, "hn": {"added": 6, "embedded": 9, "drops": {}}}
+{"elapsed_seconds": 14.26, "peak_rss_mib": 584.7}
+
+# exit_code: 0

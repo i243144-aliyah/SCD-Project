@@ -35,6 +35,12 @@ After deploying the thin slice, `scripts/e2e_smoke.sh` starts a validation
 through ingress and checks the final verdict and streamed completion. For the
 browser check, use the same port forward above, enter an idea, and press
 **Validate**. The event list shows `run_started`, `verdict`, and `done`.
-The run uses the example portfolio verdict. To correlate a smoke run with
+The verdict is calculated from the live evidence and scorer output, so its
+label and score can vary. To correlate a smoke run with
 its service traces, filter `kubectl --context idea-validator -n idea-validator
 logs deployment/agentops` by the run ID printed by the script.
+
+When the CPU GGUF scorer is active, dimension requests queue behind its single
+inference worker, so a full validation can take several minutes. Wait for a
+terminal run status before checking the verdict or SSE stream; scoring or
+verdict-service failures are reported as `error`, not a successful empty result.

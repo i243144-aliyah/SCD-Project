@@ -12,6 +12,8 @@ RUN useradd -m app
 WORKDIR /app
 COPY --from=build /install /usr/local
 COPY services/agentops/src/ ./src/
+COPY services/agentops/alembic.ini ./services/agentops/alembic.ini
+COPY services/agentops/alembic/ ./services/agentops/alembic/
 ARG GIT_SHA=unknown
 ENV GIT_SHA=$GIT_SHA
 USER app

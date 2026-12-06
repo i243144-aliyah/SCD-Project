@@ -20,5 +20,9 @@
 | 2026-12-04 | Codex CLI | P12 restrict Calico network paths and verify denial, allowed egress, and service health in minikube | (human to fill) | (human to fill) |
 | 2026-12-04 | Codex CLI | P13 add scheduled and on-demand scouting, raw JSONL persistence, and Tool Layer-only collection | (human to fill) | (human to fill) |
 | 2026-12-05 | Codex CLI | P14 KB schema, deterministic ingestion, offline embeddings, backfill and snapshot | (human to fill) | (human to fill) |
+| 2026-12-06 | Copilot SDK | Added KB hybrid search/evidence validation and a resumable real-source P27 draft/finalization pipeline | Human review pending (no PR created yet) | Prevent synthetic or unevidenced records from entering training data and preserve resumability. |
+| 2026-12-06 | Copilot SDK | Added scorer prompt v2 versioning and stale-prompt checks for dataset finalization and model evaluation | Human review pending (no PR created yet) | Make prompt changes traceable and ensure evaluation uses examples built from the same prompt version. |
 
 Retrospective entries record observable repository actions and the conversation. They leave the attribution of any separate human code edits for the members to confirm.
+
+| 2026-12-06 | Copilot SDK | Prepare the submission report and identify remaining project deliverables | Generated a formatted report draft, PDF/DOCX, architecture figure, screenshot checklist, and unsigned contribution-table draft; marked missing evidence explicitly. Human review pending; no PR created. | Keep the submission material traceable to real repository evidence and avoid inventing unfinished evaluation results. |

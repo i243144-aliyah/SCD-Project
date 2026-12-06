@@ -223,7 +223,7 @@ check 'registry pull from a policy-selected pod' control_setup
 check 'Calico restrictive control' control_restriction
 check 'Store migration init and readiness' store_init
 check 'service readiness and ingress smoke' timeout 160 scripts/smoke_test.sh
-check 'gateway-to-verdict end-to-end smoke' env P10_VERIFY_LIMITS=0 timeout 105 scripts/e2e_smoke.sh
+check 'gateway-to-verdict end-to-end smoke' env P10_VERIFY_LIMITS=0 timeout 660 scripts/e2e_smoke.sh
 
 printf '\nFailures: %d\n' "$failures"
 (( failures == 0 ))

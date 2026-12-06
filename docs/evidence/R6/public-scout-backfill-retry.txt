@@ -1,0 +1,23 @@
+# command: bash -c 
+set -euo pipefail
+for source in hn github devto; do
+  job="scout-${source}-r6-manual"
+  kubectl --context idea-validator -n idea-validator create job "$job" --from="cronjob/scout-${source}"
+  timeout 540 kubectl --context idea-validator -n idea-validator wait --for=condition=complete "job/$job" --timeout=530s
+  kubectl --context idea-validator -n idea-validator logs "job/$job"
+done
+
+# timestamp: 2026-12-06T16:34:03Z
+# pwd: /home/pc/projects/SCD-Project
+
+job.batch/scout-hn-r6-manual created
+job.batch/scout-hn-r6-manual condition met
+{"added_raw":6,"skipped":0,"errors":0,"pages_used":4,"manifest_path":"/data/raw/manifests.jsonl","status":"complete"}
+job.batch/scout-github-r6-manual created
+job.batch/scout-github-r6-manual condition met
+{"added_raw":3,"skipped":1,"errors":0,"pages_used":4,"manifest_path":"/data/raw/manifests.jsonl","status":"complete"}
+job.batch/scout-devto-r6-manual created
+job.batch/scout-devto-r6-manual condition met
+{"added_raw":4,"skipped":2,"errors":0,"pages_used":6,"manifest_path":"/data/raw/manifests.jsonl","status":"complete"}
+
+# exit_code: 0

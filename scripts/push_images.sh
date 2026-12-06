@@ -27,6 +27,10 @@ for image in "$@"; do
         fi
         printf 'Registry push failed. Loading %s directly into minikube.\n' "$target" >&2
     fi
-    timeout 180 minikube -p idea-validator image load "$target" --overwrite=true
+    load_timeout=180
+    if [[ $image == idea/kb:* || $image == idea/analyst:* ]]; then
+        load_timeout=900
+    fi
+    timeout "$load_timeout" minikube -p idea-validator image load "$target" --overwrite=true
     printf 'Loaded %s. Use imagePullPolicy: IfNotPresent.\n' "$target"
 done

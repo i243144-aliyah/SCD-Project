@@ -1,0 +1,7 @@
+# command: docker compose ps
+# timestamp: 2026-12-06T12:54:36Z
+# pwd: /home/pc/projects/SCD-Project
+
+NAME      IMAGE     COMMAND   SERVICE   CREATED   STATUS    PORTS
+
+# exit_code: 0

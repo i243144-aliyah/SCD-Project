@@ -1,0 +1,15 @@
+# command: bash -c 
+set -euo pipefail
+for source in hn github devto; do
+  job="scout-${source}-r6-manual"
+  kubectl --context idea-validator -n idea-validator create job "$job" --from=cronjob="scout-${source}"
+  timeout 540 kubectl --context idea-validator -n idea-validator wait --for=condition=complete "job/$job" --timeout=530s
+  kubectl --context idea-validator -n idea-validator logs "job/$job"
+done
+
+# timestamp: 2026-12-06T16:33:38Z
+# pwd: /home/pc/projects/SCD-Project
+
+error: the server doesn't have a resource type "cronjob=scout-hn"
+
+# exit_code: 1
