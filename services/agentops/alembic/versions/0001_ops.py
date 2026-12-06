@@ -41,9 +41,9 @@ def upgrade() -> None:
         )
     """)
     for stmt in (
-        "CREATE INDEX IF NOT EXISTS ON ops.traces_index (run_id, ts)",
-        "CREATE INDEX IF NOT EXISTS ON ops.traces_index (agent)",
-        "CREATE INDEX IF NOT EXISTS ON ops.run_summaries (status, started_at)",
+        "CREATE INDEX IF NOT EXISTS ix_traces_index_run_id_ts ON ops.traces_index (run_id, ts)",
+        "CREATE INDEX IF NOT EXISTS ix_traces_index_agent ON ops.traces_index (agent)",
+        "CREATE INDEX IF NOT EXISTS ix_run_summaries_status_started_at ON ops.run_summaries (status, started_at)",
     ):
         op.execute(stmt)
 

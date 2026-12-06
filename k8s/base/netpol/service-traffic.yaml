@@ -2,6 +2,37 @@
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
 metadata:
+  name: analyst-service-traffic
+spec:
+  podSelector:
+    matchLabels:
+      app: analyst
+  policyTypes:
+  - Ingress
+  - Egress
+  ingress:
+  - from:
+    - podSelector:
+        matchLabels:
+          app: orchestrator
+    - podSelector:
+        matchLabels:
+          app: validators
+    ports:
+    - protocol: TCP
+      port: 8000
+  egress:
+  - to:
+    - podSelector:
+        matchLabels:
+          app: postgres
+    ports:
+    - protocol: TCP
+      port: 5432
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
   name: agentops-service-traffic
 spec:
   podSelector:
@@ -19,7 +50,11 @@ spec:
           values:
           - gateway
           - orchestrator
+          - critic
+          - ideation
+          - scorer
           - tool-layer
+          - validators
           - verdict
     ports:
     - protocol: TCP
@@ -43,11 +78,27 @@ spec:
       app: critic
   policyTypes:
   - Ingress
+  - Egress
   ingress:
   - from:
     - podSelector:
         matchLabels:
           app: gateway
+    - podSelector:
+        matchLabels:
+          app: orchestrator
+    ports:
+    - protocol: TCP
+      port: 8000
+  egress:
+  - to:
+    - podSelector:
+        matchExpressions:
+        - key: app
+          operator: In
+          values:
+          - agentops
+          - kb
     ports:
     - protocol: TCP
       port: 8000
@@ -108,6 +159,15 @@ spec:
     - podSelector:
         matchLabels:
           app: tool-layer
+    - podSelector:
+        matchExpressions:
+        - key: app
+          operator: In
+          values:
+          - critic
+          - ideation
+          - orchestrator
+          - validators
     ports:
     - protocol: TCP
       port: 8000
@@ -128,6 +188,9 @@ spec:
     - podSelector:
         matchLabels:
           app: gateway
+    - podSelector:
+        matchLabels:
+          app: orchestrator
     ports:
     - protocol: TCP
       port: 8000
@@ -146,8 +209,126 @@ spec:
           operator: In
           values:
           - agentops
+          - analyst
+          - critic
+          - ideation
+          - kb
+          - orchestrator
           - store
+          - validators
           - verdict
+    ports:
+    - protocol: TCP
+      port: 8000
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: ideation-service-traffic
+spec:
+  podSelector:
+    matchLabels:
+      app: ideation
+  policyTypes:
+  - Ingress
+  - Egress
+  ingress:
+  - from:
+    - podSelector:
+        matchLabels:
+          app: orchestrator
+    ports:
+    - protocol: TCP
+      port: 8000
+  egress:
+  - to:
+    - podSelector:
+        matchLabels:
+          app: agentops
+    ports:
+    - protocol: TCP
+      port: 8000
+  - to:
+    - podSelector:
+        matchLabels:
+          app: kb
+    ports:
+    - protocol: TCP
+      port: 8000
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: validators-service-traffic
+spec:
+  podSelector:
+    matchLabels:
+      app: validators
+  policyTypes:
+  - Ingress
+  - Egress
+  ingress:
+  - from:
+    - podSelector:
+        matchLabels:
+          app: orchestrator
+    ports:
+    - protocol: TCP
+      port: 8000
+  egress:
+  - to:
+    - podSelector:
+        matchLabels:
+          app: agentops
+    ports:
+    - protocol: TCP
+      port: 8000
+  - to:
+    - podSelector:
+        matchLabels:
+          app: analyst
+    ports:
+    - protocol: TCP
+      port: 8000
+  - to:
+    - podSelector:
+        matchLabels:
+          app: kb
+    ports:
+    - protocol: TCP
+      port: 8000
+  - to:
+    - podSelector:
+        matchLabels:
+          app: scorer
+    ports:
+    - protocol: TCP
+      port: 8000
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: scorer-service-traffic
+spec:
+  podSelector:
+    matchLabels:
+      app: scorer
+  policyTypes:
+  - Ingress
+  - Egress
+  ingress:
+  - from:
+    - podSelector:
+        matchLabels:
+          app: validators
+    ports:
+    - protocol: TCP
+      port: 8000
+  egress:
+  - to:
+    - podSelector:
+        matchLabels:
+          app: agentops
     ports:
     - protocol: TCP
       port: 8000
@@ -170,6 +351,7 @@ spec:
           operator: In
           values:
           - agentops
+          - analyst
           - kb
           - store
     ports:

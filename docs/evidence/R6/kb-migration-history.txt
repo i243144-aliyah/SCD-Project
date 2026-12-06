@@ -1,0 +1,8 @@
+# command: docker run --rm --entrypoint alembic idea/kb:01a3cae-dirty -c services/kb/alembic.ini history
+# timestamp: 2026-12-06T14:38:40Z
+# pwd: /home/pc/projects/SCD-Project
+
+0001_kb -> 0002 (head), Add trend_label and top_terms to kb.niches; add kb.niche_gaps.
+<base> -> 0001_kb, Create cards, provenance, chunks, niche statistics and ingestion audit tables.
+
+# exit_code: 0

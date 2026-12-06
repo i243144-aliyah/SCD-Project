@@ -1,0 +1,8 @@
+# command: scripts/e2e_smoke.sh
+# timestamp: 2026-12-06T18:04:46Z
+# pwd: /home/pc/projects/SCD-Project
+
+Run 8042726c-8cf4-49d0-9cc0-49ce2e2dee7c accepted through ingress
+FAIL run status: {"run_id":"8042726c-8cf4-49d0-9cc0-49ce2e2dee7c","status":"error","verdict":null,"result":{"message":"Run could not finish"}}
+
+# exit_code: 1

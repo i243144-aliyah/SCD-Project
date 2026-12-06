@@ -1,0 +1,8 @@
+# command: scripts/e2e_smoke.sh
+# timestamp: 2026-12-06T17:37:55Z
+# pwd: /home/pc/projects/SCD-Project
+
+Run 7322421f-4d38-4d08-9eda-bbf23821ad51 accepted through ingress
+curl: (22) The requested URL returned error: 500
+
+# exit_code: 22

@@ -1,0 +1,21 @@
+# command: bash -c docker tag idea/orchestrator:01a3cae-dirty idea/orchestrator:r7-p29-fix2 && docker tag idea/validators:01a3cae-dirty idea/validators:r7-p29-fix2 && docker tag idea/scorer:01a3cae-dirty idea/scorer:r7-p29-fix2 && scripts/push_images.sh --load idea/orchestrator:r7-p29-fix2 idea/validators:r7-p29-fix2 idea/scorer:r7-p29-fix2 && kubectl --context idea-validator -n idea-validator set image deployment/orchestrator app=localhost:5000/idea/orchestrator:r7-p29-fix2 && kubectl --context idea-validator -n idea-validator set image deployment/validators app=localhost:5000/idea/validators:r7-p29-fix2 && kubectl --context idea-validator -n idea-validator set image deployment/scorer app=localhost:5000/idea/scorer:r7-p29-fix2 && kubectl --context idea-validator -n idea-validator rollout status deployment/orchestrator --timeout=300s && kubectl --context idea-validator -n idea-validator rollout status deployment/validators --timeout=300s && kubectl --context idea-validator -n idea-validator rollout status deployment/scorer --timeout=300s
+# timestamp: 2026-12-06T18:03:08Z
+# pwd: /home/pc/projects/SCD-Project
+
+Loaded localhost:5000/idea/orchestrator:r7-p29-fix2. Use imagePullPolicy: IfNotPresent.
+Loaded localhost:5000/idea/validators:r7-p29-fix2. Use imagePullPolicy: IfNotPresent.
+Loaded localhost:5000/idea/scorer:r7-p29-fix2. Use imagePullPolicy: IfNotPresent.
+deployment.apps/orchestrator image updated
+deployment.apps/validators image updated
+deployment.apps/scorer image updated
+Waiting for deployment "orchestrator" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "orchestrator" rollout to finish: 1 old replicas are pending termination...
+deployment "orchestrator" successfully rolled out
+Waiting for deployment "validators" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "validators" rollout to finish: 1 old replicas are pending termination...
+deployment "validators" successfully rolled out
+Waiting for deployment "scorer" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "scorer" rollout to finish: 1 old replicas are pending termination...
+deployment "scorer" successfully rolled out
+
+# exit_code: 0

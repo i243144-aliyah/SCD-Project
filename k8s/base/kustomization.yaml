@@ -23,6 +23,8 @@ resources:
   - apps/ideation.yaml
   - apps/validators.yaml
   - apps/scorer.yaml
+  - scorer-config.yaml
+  - models-pvc.yaml
   - apps/verdict.yaml
   - apps/critic.yaml
   - apps/agentops.yaml
@@ -34,6 +36,9 @@ patches:
   - path: verdict-config.yaml
   - path: store-migrations.yaml
   - path: kb-migrations.yaml
+  - path: agentops-migrations.yaml
+  - path: kb-resources.yaml
+  - path: scorer-resources.yaml
 images:
   - name: idea/gateway
     newName: localhost:5000/idea/gateway

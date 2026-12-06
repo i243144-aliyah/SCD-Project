@@ -1,0 +1,27 @@
+# command: gh run view 47688936236 --repo i243144-aliyah/SCD-Project --job 146206739138 --log-failed
+# timestamp: 2026-12-06T19:08:14Z
+# pwd: /home/pc/projects/SCD-Project
+
+lint-types	Run python -m ruff check .	﻿2026-12-06T19:02:51.8980276Z ##[group]Run python -m ruff check .
+lint-types	Run python -m ruff check .	2026-12-06T19:02:51.8980581Z [36;1mpython -m ruff check .[0m
+lint-types	Run python -m ruff check .	2026-12-06T19:02:51.9020585Z shell: /usr/bin/bash -e {0}
+lint-types	Run python -m ruff check .	2026-12-06T19:02:51.9020812Z env:
+lint-types	Run python -m ruff check .	2026-12-06T19:02:51.9021037Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+lint-types	Run python -m ruff check .	2026-12-06T19:02:51.9021390Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+lint-types	Run python -m ruff check .	2026-12-06T19:02:51.9021738Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+lint-types	Run python -m ruff check .	2026-12-06T19:02:51.9022044Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+lint-types	Run python -m ruff check .	2026-12-06T19:02:51.9022347Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+lint-types	Run python -m ruff check .	2026-12-06T19:02:51.9022656Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+lint-types	Run python -m ruff check .	2026-12-06T19:02:51.9022938Z ##[endgroup]
+lint-types	Run python -m ruff check .	2026-12-06T19:02:51.9578135Z EXE001 Shebang is present but file is not executable
+lint-types	Run python -m ruff check .	2026-12-06T19:02:51.9578498Z  --> docs/report/build_report.py:1:1
+lint-types	Run python -m ruff check .	2026-12-06T19:02:51.9578750Z   |
+lint-types	Run python -m ruff check .	2026-12-06T19:02:51.9578922Z 1 | #!/usr/bin/env python3
+lint-types	Run python -m ruff check .	2026-12-06T19:02:51.9579182Z   | ^^^^^^^^^^^^^^^^^^^^^^
+lint-types	Run python -m ruff check .	2026-12-06T19:02:51.9579450Z 2 | """Render report.md to the submission PDF and editable DOCX."""
+lint-types	Run python -m ruff check .	2026-12-06T19:02:51.9579739Z   |
+lint-types	Run python -m ruff check .	2026-12-06T19:02:51.9579839Z 
+lint-types	Run python -m ruff check .	2026-12-06T19:02:51.9579907Z Found 1 error.
+lint-types	Run python -m ruff check .	2026-12-06T19:02:51.9598000Z ##[error]Process completed with exit code 1.
+
+# exit_code: 0

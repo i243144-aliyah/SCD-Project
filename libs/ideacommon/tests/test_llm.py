@@ -30,8 +30,9 @@ def ollama_response(text: str) -> dict[str, Any]:
 async def test_records_and_replays_by_canonical_key(tmp_path: Path) -> None:
     mock = respx.post(f"{OLLAMA_URL}/api/chat").respond(200, json=ollama_response('{"answer":4}'))
     settings = Settings(
+        _env_file=None,  # type: ignore[call-arg]
         llm_provider="replay", llm_replay_mode="record",
-        ollama_base_url=OLLAMA_URL, llm_record_dir=tmp_path,
+        ollama_base_url=OLLAMA_URL, llm_record_dir=tmp_path, agentops_url=None,
     )
     async with LLMClient(settings) as client:
         recorded = await client.complete(MESSAGES, schema=Answer)
@@ -67,7 +68,10 @@ async def test_records_and_replays_by_canonical_key(tmp_path: Path) -> None:
 async def test_invalid_output_is_traced(output: str) -> None:
     respx.post(f"{OLLAMA_URL}/api/chat").respond(200, json=ollama_response(output))
     route = respx.post("http://agentops.test/trace").respond(200)
-    settings = Settings(llm_provider="ollama", ollama_base_url=OLLAMA_URL)
+    settings = Settings(
+        _env_file=None,  # type: ignore[call-arg]
+        llm_provider="ollama", ollama_base_url=OLLAMA_URL, agentops_url=None,
+    )
     async with (
         TraceClient("http://agentops.test") as trace,
         LLMClient(settings, trace_client=trace) as client,
@@ -87,7 +91,9 @@ async def test_openai_compatible_request_and_response() -> None:
         "usage": {"prompt_tokens": 20, "completion_tokens": 5},
     })
     settings = Settings(
+        _env_file=None,  # type: ignore[call-arg]
         llm_provider="openai_compat", openai_compat_base_url="http://compatible.test/v1/",
+        agentops_url=None,
     )
     async with LLMClient(settings) as client:
         result = await client.complete(MESSAGES, schema=JSON_SCHEMA, max_tokens=42)
@@ -105,7 +111,10 @@ async def test_openai_compatible_request_and_response() -> None:
 @respx.mock
 async def test_provider_transport_failure() -> None:
     respx.post(f"{OLLAMA_URL}/api/chat").mock(side_effect=httpx.ReadTimeout("timed out"))
-    settings = Settings(llm_provider="ollama", ollama_base_url=OLLAMA_URL)
+    settings = Settings(
+        _env_file=None,  # type: ignore[call-arg]
+        llm_provider="ollama", ollama_base_url=OLLAMA_URL, agentops_url=None,
+    )
     async with LLMClient(settings) as client:
         with pytest.raises(httpx.ReadTimeout):
             await client.complete(MESSAGES)

@@ -1,0 +1,8 @@
+# command: kubectl --context idea-validator -n idea-validator exec deployment/validators -- python -c import httpx; response=httpx.get("http://kb:8000/search", params={"q":"portfolio planner", "limit":20}, timeout=60); print(response.status_code); print(response.text[:1000]); response.raise_for_status()
+# timestamp: 2026-12-06T15:55:18Z
+# pwd: /home/pc/projects/SCD-Project
+
+200
+[]
+
+# exit_code: 0

@@ -14,11 +14,20 @@ EXPECTED = {
     ("gateway", "store", HTTP), ("gateway", "orchestrator", HTTP),
     ("gateway", "critic", HTTP), ("gateway", "agentops", HTTP), ("gateway", "redis", REDIS),
     ("orchestrator", "store", HTTP), ("orchestrator", "verdict", HTTP),
-    ("orchestrator", "agentops", HTTP), ("orchestrator", "redis", REDIS),
+    ("orchestrator", "agentops", HTTP), ("orchestrator", "analyst", HTTP),
+    ("orchestrator", "critic", HTTP), ("orchestrator", "ideation", HTTP),
+    ("orchestrator", "kb", HTTP), ("orchestrator", "orchestrator", HTTP),
+    ("orchestrator", "validators", HTTP), ("orchestrator", "redis", REDIS),
+    ("critic", "agentops", HTTP), ("critic", "kb", HTTP),
+    ("ideation", "agentops", HTTP), ("ideation", "kb", HTTP),
+    ("validators", "agentops", HTTP), ("validators", "analyst", HTTP),
+    ("validators", "kb", HTTP), ("validators", "scorer", HTTP),
+    ("scorer", "agentops", HTTP),
     ("scouts", "tool-layer", HTTP),
     ("tool-layer", "agentops", HTTP), ("tool-layer", "kb", HTTP), ("tool-layer", "redis", REDIS),
     ("store", "postgres", PG), ("store", "redis", REDIS),
-    ("kb", "postgres", PG), ("verdict", "agentops", HTTP), ("agentops", "postgres", PG),
+    ("kb", "postgres", PG), ("analyst", "postgres", PG),
+    ("verdict", "agentops", HTTP), ("agentops", "postgres", PG),
 }
 LLM_CLIENTS = {"orchestrator", "ideation", "validators", "scorer", "critic"}
 
@@ -43,18 +52,19 @@ def test_policy_matrix_has_both_sides_and_no_wildcards() -> None:
             for rule in spec.get(direction, []):
                 assert len(rule["ports"]) == 1 and rule["ports"][0]["protocol"] == "TCP"
                 port = rule["ports"][0]["port"]
-                assert len(rule[peer_field]) == 1
-                selector = rule[peer_field][0]["podSelector"]
-                if "matchLabels" in selector:
-                    peers = [selector["matchLabels"]["app"]]
-                else:
-                    expression, = selector["matchExpressions"]
-                    assert (expression["key"], expression["operator"]) == ("app", "In")
-                    peers = expression["values"]
-                if direction == "ingress":
-                    incoming.update((peer, app, port) for peer in peers)
-                else:
-                    outgoing.update((app, peer, port) for peer in peers)
+                assert rule[peer_field]
+                for peer in rule[peer_field]:
+                    selector = peer["podSelector"]
+                    if "matchLabels" in selector:
+                        peers = [selector["matchLabels"]["app"]]
+                    else:
+                        expression, = selector["matchExpressions"]
+                        assert (expression["key"], expression["operator"]) == ("app", "In")
+                        peers = expression["values"]
+                    if direction == "ingress":
+                        incoming.update((source, app, port) for source in peers)
+                    else:
+                        outgoing.update((app, target, port) for target in peers)
     assert outgoing == incoming == EXPECTED
 
 

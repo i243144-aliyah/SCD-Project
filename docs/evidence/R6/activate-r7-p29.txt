@@ -1,0 +1,12 @@
+# command: scripts/set_scorer_backend.sh finetuned
+# timestamp: 2026-12-06T17:36:50Z
+# pwd: /home/pc/projects/SCD-Project
+
+configmap/scorer-config configured
+deployment.apps/scorer restarted
+Waiting for deployment "scorer" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "scorer" rollout to finish: 1 old replicas are pending termination...
+deployment "scorer" successfully rolled out
+{"status": "ready", "model_loaded": true, "finetuned": "loaded"}
+
+# exit_code: 0

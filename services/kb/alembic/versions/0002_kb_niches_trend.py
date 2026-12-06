@@ -3,7 +3,7 @@
 from alembic import op
 
 revision = "0002"
-down_revision = "0001"
+down_revision = "0001_kb"
 branch_labels = None
 depends_on = None
 
@@ -21,7 +21,10 @@ def upgrade() -> None:
             UNIQUE (niche_a, niche_b)
         )
     """)
-    op.execute("CREATE INDEX IF NOT EXISTS ON kb.niche_gaps (detected_at)")
+    op.execute(
+        "CREATE INDEX IF NOT EXISTS niche_gaps_detected_at_idx "
+        "ON kb.niche_gaps (detected_at)"
+    )
 
 
 def downgrade() -> None:

@@ -1,0 +1,10 @@
+# command: kubectl --context idea-validator -n idea-validator exec postgres-0 -- sh -c psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -tAc "SELECT to_regclass(ops.traces_index) IS NOT NULL AND to_regclass(ops.run_summaries) IS NOT NULL;"
+# timestamp: 2026-12-06T15:38:11Z
+# pwd: /home/pc/projects/SCD-Project
+
+ERROR:  missing FROM-clause entry for table "ops"
+LINE 1: SELECT to_regclass(ops.traces_index) IS NOT NULL AND to_regc...
+                           ^
+command terminated with exit code 1
+
+# exit_code: 1

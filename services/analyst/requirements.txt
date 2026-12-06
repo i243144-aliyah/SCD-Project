@@ -16,6 +16,8 @@ prometheus-client==0.26.0
 pydantic==2.14.4
 pydantic-core==2.50.5
 pydantic-settings==2.16.4
+psycopg==3.3.9
+psycopg-binary==3.3.9
 python-dotenv==1.2.4
 pyyaml==6.0.4
 referencing==0.37.0
@@ -27,5 +29,6 @@ uvicorn==0.55.0
 scikit-learn==1.6.1
 numpy==2.2.6
 scipy==1.15.3
-sentence-transformers>=5.6.0
+sentence-transformers==5.6.0
+torch @ https://download-r2.pytorch.org/whl/cpu/torch-2.15.0%2Bcpu-cp312-cp312-manylinux_2_28_x86_64.whl#sha256=0955c7e3446326293f48af18fad67872fa31dee5a36a87690eb9e5be8b465be3
 pyyaml==6.0.4

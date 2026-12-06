@@ -1,0 +1,7 @@
+# command: timeout 10800 scripts/deploy.sh
+# timestamp: 2026-12-06T15:27:23Z
+# pwd: /home/pc/projects/SCD-Project
+
+Usage: scripts/deploy.sh <tag> (use a versioned image tag)
+
+# exit_code: 1

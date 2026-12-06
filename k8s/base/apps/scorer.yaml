@@ -15,12 +15,32 @@ spec:
       securityContext:
         runAsUser: 1000
         runAsGroup: 1000
+        fsGroup: 1000
       containers:
         - name: app
           image: idea/scorer:unbuilt
+          env:
+            - name: SCORER_BACKEND
+              valueFrom:
+                configMapKeyRef:
+                  name: scorer-config
+                  key: SCORER_BACKEND
+            - name: SCORER_MODEL_PATH
+              valueFrom:
+                configMapKeyRef:
+                  name: scorer-config
+                  key: SCORER_MODEL_PATH
           ports:
             - name: http
               containerPort: 8000
+          volumeMounts:
+            - name: models
+              mountPath: /models
+              readOnly: true
+      volumes:
+        - name: models
+          persistentVolumeClaim:
+            claimName: models-pvc
 ---
 apiVersion: v1
 kind: Service

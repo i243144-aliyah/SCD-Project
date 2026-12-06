@@ -61,15 +61,15 @@ def make_router(settings: Settings) -> APIRouter:
     @router.post("/classify", response_model=ClassifyResponse)
     async def classify_text(req: ClassifyRequest) -> ClassifyResponse:
         """Classify a text snippet into the closest niche using embedding cosine sim."""
+        niches = await list_niches(_db())
+        if not niches:
+            return ClassifyResponse(niche_id=None, niche_name=None, confidence=0.0)
+
         try:
             import numpy as np  # type: ignore[import-not-found]
             from sentence_transformers import SentenceTransformer  # type: ignore[import-not-found]
         except ImportError:
             raise HTTPException(503, detail="embedding model not available")
-
-        niches = await list_niches(_db())
-        if not niches:
-            return ClassifyResponse(niche_id=None, niche_name=None, confidence=0.0)
 
         model = SentenceTransformer("BAAI/bge-small-en-v1.5")
         query_emb = model.encode([req.text])[0]
@@ -90,6 +90,7 @@ def make_router(settings: Settings) -> APIRouter:
             niche_id=niches[best_idx]["id"],
             niche_name=niches[best_idx]["name"],
             confidence=round(sims[best_idx], 4),
+            trend_growth=float(niches[best_idx].get("trend_slope") or 0.0),
         )
 
     @router.post("/refresh", response_model=RefreshResponse)

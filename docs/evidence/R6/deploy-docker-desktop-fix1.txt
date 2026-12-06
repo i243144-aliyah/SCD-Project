@@ -1,0 +1,284 @@
+# command: timeout 10800 scripts/deploy.sh 01a3cae-dirty-r1
+# timestamp: 2026-12-06T14:39:47Z
+# pwd: /home/pc/projects/SCD-Project
+
+#15 exporting to image
+#15 exporting layers done
+#15 exporting manifest sha256:2d4697fd9f469da6678565109a4a495321ce29791cd8e22b8d7b494fa8693083 done
+#15 exporting config sha256:b3a8cd13cef7cd51c5c999e11b4b15814f63945bc86db4482858d0de4d667a17 done
+#15 exporting attestation manifest sha256:b3c8f840bd7a4be4bc067a978fc177592edf50c19173f62c69b1d6b29a8240d4
+#15 exporting attestation manifest sha256:b3c8f840bd7a4be4bc067a978fc177592edf50c19173f62c69b1d6b29a8240d4 0.1s done
+#15 exporting manifest list sha256:e1382e83b47203d33c86e5d5d6d7a5bfa22a01ac7560609870b9e0a1750c1ce3 0.0s done
+#15 naming to docker.io/idea/gateway:01a3cae-dirty done
+#15 unpacking to docker.io/idea/gateway:01a3cae-dirty 0.0s done
+#15 DONE 0.2s
+Built idea/gateway:01a3cae-dirty (log /tmp/build-gateway.log)
+#18 exporting to image
+#18 exporting layers done
+#18 exporting manifest sha256:3ad79fd95b6e4369f2dd5135b1876ca4d13d6af427f1065a33c160b5fac994ed done
+#18 exporting config sha256:0e23386a4efdda5e9f944ad5c30f26cdbdcacd4810369e3bc980da8553ed647b done
+#18 exporting attestation manifest sha256:e9754181abbaa45fb357e6a5bdabc98e24296abc0ac39034ac204b77f7d67653
+#18 exporting attestation manifest sha256:e9754181abbaa45fb357e6a5bdabc98e24296abc0ac39034ac204b77f7d67653 0.1s done
+#18 exporting manifest list sha256:6710a47221419107206fcde5fdd77e5c435b9fb7c9dbcf1035bea078b6c9c408 0.0s done
+#18 naming to docker.io/idea/store:01a3cae-dirty done
+#18 unpacking to docker.io/idea/store:01a3cae-dirty 0.0s done
+#18 DONE 0.2s
+Built idea/store:01a3cae-dirty (log /tmp/build-store.log)
+#15 exporting to image
+#15 exporting layers done
+#15 exporting manifest sha256:3c4431e0cc9fced86a351571542a91a298367acfa2835f0ac78c592148215dda done
+#15 exporting config sha256:6af89ba8ff1e6a9cb703067aaf6ee4547657ffb9b0272c42ce59a87c8b1d884a done
+#15 exporting attestation manifest sha256:2e8c85ba7ec40e7f15fbdc38de64cec58b75e9ce0410ddd85beeccb73e5744ce 0.1s done
+#15 exporting manifest list sha256:b46c68c6a02e75259842276065072f902efe3ab536ee00fbd8bf9641a1a20a06
+#15 exporting manifest list sha256:b46c68c6a02e75259842276065072f902efe3ab536ee00fbd8bf9641a1a20a06 0.0s done
+#15 naming to docker.io/idea/orchestrator:01a3cae-dirty 0.0s done
+#15 unpacking to docker.io/idea/orchestrator:01a3cae-dirty 0.0s done
+#15 DONE 0.3s
+Built idea/orchestrator:01a3cae-dirty (log /tmp/build-orchestrator.log)
+#15 exporting to image
+#15 exporting layers done
+#15 exporting manifest sha256:b5447a00d0dd13d72433bd12a620132baab132f08ff78a10d074368996b0aa83 done
+#15 exporting config sha256:39ba19d3bb6a46c3e77d6ecd5be8b70b28583362bb091b84ef8b4a2ca0081ad7 done
+#15 exporting attestation manifest sha256:a0a1f23658e814330ef38bbd733eeff136d59484c5ff0851016afe1ff4fd174e 0.1s done
+#15 exporting manifest list sha256:e1918fe5918580bc3b0609efb7f94d3267ae4081393d8d7381c5a9aff07ca1b6
+#15 exporting manifest list sha256:e1918fe5918580bc3b0609efb7f94d3267ae4081393d8d7381c5a9aff07ca1b6 0.1s done
+#15 naming to docker.io/idea/scouts:01a3cae-dirty done
+#15 unpacking to docker.io/idea/scouts:01a3cae-dirty 0.0s done
+#15 DONE 0.3s
+Built idea/scouts:01a3cae-dirty (log /tmp/build-scouts.log)
+#16 exporting layers done
+#16 exporting manifest sha256:840c44270a3845f394014e8a2dc63721f9c98f6124bfa14e5d7cc3b61e24358b done
+#16 exporting config sha256:c348ead9399512617f2b9868c6e716ee8e56293e135fcdf1281d98f4b13006d0 done
+#16 exporting attestation manifest sha256:f096ce615f99dc0ffa427688527cddcb49b6dd3b84a6af25ad5b7b368b14c4df
+#16 exporting attestation manifest sha256:f096ce615f99dc0ffa427688527cddcb49b6dd3b84a6af25ad5b7b368b14c4df 0.1s done
+#16 exporting manifest list sha256:e4e5694298ff951eb50cbbe07a74609e04936815ae49d4ca12e81a3530ffda77
+#16 exporting manifest list sha256:e4e5694298ff951eb50cbbe07a74609e04936815ae49d4ca12e81a3530ffda77 0.1s done
+#16 naming to docker.io/idea/tool-layer:01a3cae-dirty 0.0s done
+#16 unpacking to docker.io/idea/tool-layer:01a3cae-dirty 0.0s done
+#16 DONE 0.4s
+Built idea/tool-layer:01a3cae-dirty (log /tmp/build-tool-layer.log)
+#22 exporting manifest sha256:2a900855a8c9a11bad4abd7708a35b13b634576cd2ffac7eadf4cc766d5c9d69 0.1s done
+#22 exporting config sha256:e16eed6cafd10a2eea8ef9d2ab001a21febbe230aacf2f760365a7e364e2d210
+#22 exporting config sha256:e16eed6cafd10a2eea8ef9d2ab001a21febbe230aacf2f760365a7e364e2d210 0.1s done
+#22 exporting attestation manifest sha256:4f9d2b1f860037083bc9314fd875da402fbde8cb57126f46c0862e0b85cce0b3
+#22 exporting attestation manifest sha256:4f9d2b1f860037083bc9314fd875da402fbde8cb57126f46c0862e0b85cce0b3 0.1s done
+#22 exporting manifest list sha256:bbf7c8784d4c8e9e9b40785898ac7393afdee0197ffaabca4b51ab3e5a37ef6b 0.1s done
+#22 naming to docker.io/idea/kb:01a3cae-dirty
+#22 naming to docker.io/idea/kb:01a3cae-dirty done
+#22 unpacking to docker.io/idea/kb:01a3cae-dirty 0.0s done
+#22 DONE 0.5s
+Built idea/kb:01a3cae-dirty (log /tmp/build-kb.log)
+#15 exporting manifest sha256:cb624fab5b7d2c3f72003995a0c1e8c0616099d546bd87a5aec7b2f12fb0140e 0.1s done
+#15 exporting config sha256:975edf3491f01ce792f88934887a444ddc64b0c8f46f1f737a1e3b3375544090
+#15 exporting config sha256:975edf3491f01ce792f88934887a444ddc64b0c8f46f1f737a1e3b3375544090 0.0s done
+#15 exporting attestation manifest sha256:33eeda0c132bf784a6fc519d7119555e9ff681455052d9ff209aee91cd509c0c
+#15 exporting attestation manifest sha256:33eeda0c132bf784a6fc519d7119555e9ff681455052d9ff209aee91cd509c0c 0.1s done
+#15 exporting manifest list sha256:b7e309d8317ab522eb50b374208aa37f04396e9ae4011365562cf6cd1e18ce53
+#15 exporting manifest list sha256:b7e309d8317ab522eb50b374208aa37f04396e9ae4011365562cf6cd1e18ce53 0.1s done
+#15 naming to docker.io/idea/analyst:01a3cae-dirty done
+#15 unpacking to docker.io/idea/analyst:01a3cae-dirty 0.0s done
+#15 DONE 0.5s
+Built idea/analyst:01a3cae-dirty (log /tmp/build-analyst.log)
+#15 exporting to image
+#15 exporting layers done
+#15 exporting manifest sha256:2cf8ff85b69151f6aa38a7b2a12ed1b46583cfa82c71e04f21ca331faf270bb9 done
+#15 exporting config sha256:e5e46e91665c99800bdad91cabca096f368b5f578428f048a088c370ea36d6f3 done
+#15 exporting attestation manifest sha256:ebb87228ce19581c03f585a706afd654a2f4016faa8e4b66abbfa89ec1a499a1 0.1s done
+#15 exporting manifest list sha256:ad682a95ed2cde9ad77289638432db98b25cbd974416459cbeb3007f5f58a68a
+#15 exporting manifest list sha256:ad682a95ed2cde9ad77289638432db98b25cbd974416459cbeb3007f5f58a68a 0.1s done
+#15 naming to docker.io/idea/ideation:01a3cae-dirty done
+#15 unpacking to docker.io/idea/ideation:01a3cae-dirty 0.0s done
+#15 DONE 0.3s
+Built idea/ideation:01a3cae-dirty (log /tmp/build-ideation.log)
+#15 exporting layers done
+#15 exporting manifest sha256:b6136ba4c6eb7003d0da632dae1c3df7176e14261e610728642bb4bb817574ed done
+#15 exporting config sha256:32f7047027950c325374775722bd8667cb1c79fe3a7d06637a535a02ce860b9a 0.0s done
+#15 exporting attestation manifest sha256:b093d5885c3e4d83944af27d1808505ab4834a59c31af926b121cac265a8d113
+#15 exporting attestation manifest sha256:b093d5885c3e4d83944af27d1808505ab4834a59c31af926b121cac265a8d113 0.1s done
+#15 exporting manifest list sha256:a62a7e35315749b7a8b1cb56ed40bb8d2e24f98e05201284f6f661f1f1eb971c
+#15 exporting manifest list sha256:a62a7e35315749b7a8b1cb56ed40bb8d2e24f98e05201284f6f661f1f1eb971c 0.0s done
+#15 naming to docker.io/idea/validators:01a3cae-dirty done
+#15 unpacking to docker.io/idea/validators:01a3cae-dirty 0.0s done
+#15 DONE 0.3s
+Built idea/validators:01a3cae-dirty (log /tmp/build-validators.log)
+#15 exporting layers done
+#15 exporting manifest sha256:ce68d623a012aa951cb4b4bc04c9603705253628f98327ba13b083a868e2d236 0.0s done
+#15 exporting config sha256:713d9de88e5ad7a662e09ccffef65315638d55d98e187e339ead9ebc94da9864 done
+#15 exporting attestation manifest sha256:6d1db4b06af89114b179d48d7a4bb42d4179f797759178defe81549134d082d8
+#15 exporting attestation manifest sha256:6d1db4b06af89114b179d48d7a4bb42d4179f797759178defe81549134d082d8 0.1s done
+#15 exporting manifest list sha256:c4a7d0f5d13052028b653093c857eb11d5dc2e0c2a9fd6dbab441e269e369ac7
+#15 exporting manifest list sha256:c4a7d0f5d13052028b653093c857eb11d5dc2e0c2a9fd6dbab441e269e369ac7 0.0s done
+#15 naming to docker.io/idea/scorer:01a3cae-dirty 0.0s done
+#15 unpacking to docker.io/idea/scorer:01a3cae-dirty 0.0s done
+#15 DONE 0.4s
+Built idea/scorer:01a3cae-dirty (log /tmp/build-scorer.log)
+#16 exporting layers done
+#16 exporting manifest sha256:1c7f1a3d5c30c74a5e6ecc76e521f7f6e12b9e20ef05edafb2ea306f7e7edf2b done
+#16 exporting config sha256:b3072d1e8feccbb0b21e2dd3afae8428675222d9327673b5bc8968a81be530f2 0.0s done
+#16 exporting attestation manifest sha256:cad68ff07cd3d794436088b271481bf083e9a41d9c404b105c44c6590878a88f
+#16 exporting attestation manifest sha256:cad68ff07cd3d794436088b271481bf083e9a41d9c404b105c44c6590878a88f 0.1s done
+#16 exporting manifest list sha256:69921d0c1db37f4807f93a8ac30847c033f6debd9c1a9ce6c4ecac00fe2f8f26
+#16 exporting manifest list sha256:69921d0c1db37f4807f93a8ac30847c033f6debd9c1a9ce6c4ecac00fe2f8f26 0.1s done
+#16 naming to docker.io/idea/verdict:01a3cae-dirty done
+#16 unpacking to docker.io/idea/verdict:01a3cae-dirty 0.0s done
+#16 DONE 0.4s
+Built idea/verdict:01a3cae-dirty (log /tmp/build-verdict.log)
+#15 exporting layers done
+#15 exporting manifest sha256:0c92072b95c21d1957d0658b3a7e2b6903e926d387d4ba1fea30746c0c6ced87 done
+#15 exporting config sha256:11ca049b2bf6aead59e4c68e3905f0f425aa2e29dfc0af8f7197a500ae7643e3 done
+#15 exporting attestation manifest sha256:da4272e27da6a191b7e6d32ea83fb3ac382860e0052b253f3020078db91b8e0d
+#15 exporting attestation manifest sha256:da4272e27da6a191b7e6d32ea83fb3ac382860e0052b253f3020078db91b8e0d 0.2s done
+#15 exporting manifest list sha256:b1644aa75cfa678cd1b97f27600bafc2a4f9ade4533ece01228238560630f139
+#15 exporting manifest list sha256:b1644aa75cfa678cd1b97f27600bafc2a4f9ade4533ece01228238560630f139 0.1s done
+#15 naming to docker.io/idea/critic:01a3cae-dirty done
+#15 unpacking to docker.io/idea/critic:01a3cae-dirty 0.0s done
+#15 DONE 0.4s
+Built idea/critic:01a3cae-dirty (log /tmp/build-critic.log)
+#15 exporting layers done
+#15 exporting manifest sha256:82614648e0ddfaf717856fe696cadd96db3501768e6690f4697b7fad6faacd5e done
+#15 exporting config sha256:3c3d35d4223ecf6719a648757383b4a95c6cec63f6271cdbc2dd84485741c69f done
+#15 exporting attestation manifest sha256:8a5da508a70ed3a027b4b3210fe3ea049f47bc06758be908f248e8b2c9849bfb
+#15 exporting attestation manifest sha256:8a5da508a70ed3a027b4b3210fe3ea049f47bc06758be908f248e8b2c9849bfb 0.1s done
+#15 exporting manifest list sha256:0246461b1eb661a363820878aa5cc866b5d0323388c2d183c6ac149431e10db5
+#15 exporting manifest list sha256:0246461b1eb661a363820878aa5cc866b5d0323388c2d183c6ac149431e10db5 0.1s done
+#15 naming to docker.io/idea/agentops:01a3cae-dirty 0.0s done
+#15 unpacking to docker.io/idea/agentops:01a3cae-dirty 0.0s done
+#15 DONE 0.4s
+Built idea/agentops:01a3cae-dirty (log /tmp/build-agentops.log)
+#16 exporting layers 0.0s done
+#16 exporting manifest sha256:fb6164ab7e43b29fca59eff10f1df6cb6b2ea2de067d720f29c68ba65c6d44e6 done
+#16 exporting config sha256:bcba4f974e38c144ed87668ed8a34eb92ad87979ca611b8884aaf881f0bd5058 done
+#16 exporting attestation manifest sha256:620a476005d889d02e181496a546d52d287b9dd19ed4a663153234e69ed366ff
+#16 exporting attestation manifest sha256:620a476005d889d02e181496a546d52d287b9dd19ed4a663153234e69ed366ff 0.1s done
+#16 exporting manifest list sha256:8f4eb7dfe98823d0568fbbbe148ee62fab20baafd97c656495d5347b4a53048f
+#16 exporting manifest list sha256:8f4eb7dfe98823d0568fbbbe148ee62fab20baafd97c656495d5347b4a53048f 0.1s done
+#16 naming to docker.io/idea/ui:01a3cae-dirty 0.0s done
+#16 unpacking to docker.io/idea/ui:01a3cae-dirty 0.0s done
+#16 DONE 0.4s
+Built idea/ui:01a3cae-dirty (log /tmp/build-ui.log)
+Docker Desktop uses its own loopback; loading images into minikube.
+Loaded localhost:5000/idea/gateway:01a3cae-dirty-r1. Use imagePullPolicy: IfNotPresent.
+Loaded localhost:5000/idea/store:01a3cae-dirty-r1. Use imagePullPolicy: IfNotPresent.
+Loaded localhost:5000/idea/orchestrator:01a3cae-dirty-r1. Use imagePullPolicy: IfNotPresent.
+Loaded localhost:5000/idea/scouts:01a3cae-dirty-r1. Use imagePullPolicy: IfNotPresent.
+Loaded localhost:5000/idea/tool-layer:01a3cae-dirty-r1. Use imagePullPolicy: IfNotPresent.
+Loaded localhost:5000/idea/kb:01a3cae-dirty-r1. Use imagePullPolicy: IfNotPresent.
+Loaded localhost:5000/idea/analyst:01a3cae-dirty-r1. Use imagePullPolicy: IfNotPresent.
+Loaded localhost:5000/idea/ideation:01a3cae-dirty-r1. Use imagePullPolicy: IfNotPresent.
+Loaded localhost:5000/idea/validators:01a3cae-dirty-r1. Use imagePullPolicy: IfNotPresent.
+Loaded localhost:5000/idea/scorer:01a3cae-dirty-r1. Use imagePullPolicy: IfNotPresent.
+Loaded localhost:5000/idea/verdict:01a3cae-dirty-r1. Use imagePullPolicy: IfNotPresent.
+Loaded localhost:5000/idea/critic:01a3cae-dirty-r1. Use imagePullPolicy: IfNotPresent.
+Loaded localhost:5000/idea/agentops:01a3cae-dirty-r1. Use imagePullPolicy: IfNotPresent.
+Loaded localhost:5000/idea/ui:01a3cae-dirty-r1. Use imagePullPolicy: IfNotPresent.
+namespace/idea-validator unchanged
+configmap/common-config unchanged
+configmap/postgres-init-4g9hg8kh5t unchanged
+configmap/tool-layer-config-8mhkk4f8b7 unchanged
+configmap/verdict-config-b829ghct92 unchanged
+service/agentops unchanged
+service/analyst unchanged
+service/critic unchanged
+service/gateway unchanged
+service/ideation unchanged
+service/kb unchanged
+service/orchestrator unchanged
+service/postgres unchanged
+service/redis unchanged
+service/scorer unchanged
+service/scouts unchanged
+service/store unchanged
+service/tool-layer unchanged
+service/ui unchanged
+service/validators unchanged
+service/verdict unchanged
+persistentvolumeclaim/raw-data unchanged
+deployment.apps/agentops configured
+deployment.apps/analyst configured
+deployment.apps/critic configured
+deployment.apps/gateway configured
+deployment.apps/ideation configured
+deployment.apps/kb configured
+deployment.apps/orchestrator configured
+deployment.apps/scorer configured
+deployment.apps/scouts configured
+deployment.apps/store configured
+deployment.apps/tool-layer configured
+deployment.apps/ui configured
+deployment.apps/validators configured
+deployment.apps/verdict configured
+statefulset.apps/postgres configured
+statefulset.apps/redis configured
+cronjob.batch/kb-ingestion configured
+cronjob.batch/scout-devto configured
+cronjob.batch/scout-github configured
+cronjob.batch/scout-hn configured
+ingress.networking.k8s.io/idea-validator-api unchanged
+ingress.networking.k8s.io/idea-validator-ui unchanged
+networkpolicy.networking.k8s.io/agentops-service-traffic unchanged
+networkpolicy.networking.k8s.io/allow-dns unchanged
+networkpolicy.networking.k8s.io/allow-tool-layer-internet unchanged
+networkpolicy.networking.k8s.io/critic-service-traffic unchanged
+networkpolicy.networking.k8s.io/default-deny unchanged
+networkpolicy.networking.k8s.io/gateway-ingress unchanged
+networkpolicy.networking.k8s.io/gateway-service-traffic unchanged
+networkpolicy.networking.k8s.io/kb-service-traffic unchanged
+networkpolicy.networking.k8s.io/orchestrator-service-traffic unchanged
+networkpolicy.networking.k8s.io/postgres-service-traffic unchanged
+networkpolicy.networking.k8s.io/redis-service-traffic unchanged
+networkpolicy.networking.k8s.io/scouts-service-traffic unchanged
+networkpolicy.networking.k8s.io/store-service-traffic unchanged
+networkpolicy.networking.k8s.io/tool-layer-service-traffic unchanged
+networkpolicy.networking.k8s.io/ui-ingress unchanged
+networkpolicy.networking.k8s.io/verdict-service-traffic unchanged
+networkpolicy.networking.k8s.io/agentops-service-traffic unchanged
+networkpolicy.networking.k8s.io/allow-dns unchanged
+networkpolicy.networking.k8s.io/allow-tool-layer-internet unchanged
+networkpolicy.networking.k8s.io/critic-service-traffic unchanged
+networkpolicy.networking.k8s.io/default-deny unchanged
+networkpolicy.networking.k8s.io/gateway-ingress unchanged
+networkpolicy.networking.k8s.io/gateway-service-traffic unchanged
+networkpolicy.networking.k8s.io/kb-service-traffic unchanged
+networkpolicy.networking.k8s.io/orchestrator-service-traffic unchanged
+networkpolicy.networking.k8s.io/postgres-service-traffic unchanged
+networkpolicy.networking.k8s.io/redis-service-traffic unchanged
+networkpolicy.networking.k8s.io/scouts-service-traffic unchanged
+networkpolicy.networking.k8s.io/store-service-traffic unchanged
+networkpolicy.networking.k8s.io/tool-layer-service-traffic unchanged
+networkpolicy.networking.k8s.io/ui-ingress unchanged
+networkpolicy.networking.k8s.io/verdict-service-traffic unchanged
+service/ollama-host unchanged
+Warning: v1 Endpoints is deprecated in v1.33+; use discovery.k8s.io/v1 EndpointSlice
+endpoints/ollama-host configured
+networkpolicy.networking.k8s.io/allow-ollama-egress unchanged
+deployment.apps/critic patched (no change)
+deployment.apps/ideation patched (no change)
+deployment.apps/orchestrator patched (no change)
+deployment.apps/scorer patched (no change)
+deployment.apps/tool-layer patched (no change)
+deployment.apps/validators patched (no change)
+deployment "critic" successfully rolled out
+Waiting for deployment "ideation" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "ideation" rollout to finish: 1 old replicas are pending termination...
+deployment "ideation" successfully rolled out
+Waiting for deployment "orchestrator" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "orchestrator" rollout to finish: 1 old replicas are pending termination...
+deployment "orchestrator" successfully rolled out
+Waiting for deployment "scorer" rollout to finish: 1 old replicas are pending termination...
+deployment "scorer" successfully rolled out
+Waiting for deployment "tool-layer" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "tool-layer" rollout to finish: 1 old replicas are pending termination...
+deployment "tool-layer" successfully rolled out
+Waiting for deployment "validators" rollout to finish: 1 old replicas are pending termination...
+deployment "validators" successfully rolled out
+deployment "gateway" successfully rolled out
+Waiting for deployment "store" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "store" rollout to finish: 1 old replicas are pending termination...
+deployment "store" successfully rolled out
+deployment "orchestrator" successfully rolled out
+deployment "scouts" successfully rolled out
+deployment "tool-layer" successfully rolled out
+Waiting for deployment "kb" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "analyst" rollout to finish: 1 old replicas are pending termination...
+
+# exit_code: 124

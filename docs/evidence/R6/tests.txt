@@ -1,0 +1,85 @@
+# command: make test
+# timestamp: 2026-12-06T12:51:39Z
+# pwd: /home/pc/projects/SCD-Project
+
+============================= test session starts ==============================
+platform linux -- Python 3.12.7, pytest-9.2.0, pluggy-1.7.0
+rootdir: /home/pc/projects/SCD-Project
+configfile: pyproject.toml
+plugins: platformdirs-4.14.9, asyncio-1.5.0, respx-0.23.1, anyio-4.16.0
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=fixture-scope, asyncio_default_test_loop_scope=function
+collected 401 items / 12 deselected / 1 skipped / 389 selected
+
+jobs/evaluation/tests/test_check_leakage.py ........                     [  2%]
+jobs/evaluation/tests/test_label_ui.py .....                             [  3%]
+jobs/evaluation/tests/test_make_candidates.py ........                   [  5%]
+jobs/evaluation/tests/test_resolve_labels.py ........                    [  7%]
+jobs/finetune/tests/test_build_dataset.py .......                        [  9%]
+jobs/finetune/tests/test_evaluate.py ..........                          [ 11%]
+jobs/finetune/tests/test_finalize_dataset.py ........                    [ 13%]
+jobs/finetune/tests/test_train_colab.py ....                             [ 14%]
+jobs/ingestion/tests/test_ingestion.py ..........                        [ 17%]
+libs/ideacommon/tests/test_budget.py ......                              [ 19%]
+libs/ideacommon/tests/test_llm.py ......                                 [ 20%]
+libs/ideacommon/tests/test_readiness.py ..                               [ 21%]
+libs/ideacommon/tests/test_registry.py .......                           [ 22%]
+libs/ideacommon/tests/test_replay.py .......                             [ 24%]
+libs/ideacommon/tests/test_schemas.py ..........                         [ 27%]
+libs/ideacommon/tests/test_service.py ....                               [ 28%]
+libs/ideacommon/tests/test_tracing.py ...                                [ 29%]
+scripts/tests/test_cluster_foundation.py ...                             [ 29%]
+scripts/tests/test_jenkins_ci.py ..                                      [ 30%]
+scripts/tests/test_networkpolicy.py ..                                   [ 30%]
+scripts/tests/test_new_service.py .......                                [ 32%]
+services/agentops/tests/test_health.py ..                                [ 33%]
+services/agentops/tests/test_trace.py .                                  [ 33%]
+services/analyst/tests/test_health.py .                                  [ 33%]
+services/analyst/tests/test_trends.py .....                              [ 34%]
+services/critic/tests/test_check.py ....                                 [ 35%]
+services/critic/tests/test_guard.py .................................... [ 45%]
+.......                                                                  [ 47%]
+services/critic/tests/test_health.py .                                   [ 47%]
+services/gateway/tests/test_guard.py .                                   [ 47%]
+services/gateway/tests/test_health.py ..                                 [ 48%]
+services/gateway/tests/test_validate.py ......                           [ 49%]
+services/ideation/tests/test_health.py .                                 [ 49%]
+services/ideation/tests/test_ideation.py .....                           [ 51%]
+services/kb/tests/test_card_sources.py ..                                [ 51%]
+services/kb/tests/test_health.py ..                                      [ 52%]
+services/kb/tests/test_search.py ...                                     [ 52%]
+services/orchestrator/tests/test_challenge.py .....                      [ 54%]
+services/orchestrator/tests/test_discover_machine.py ........            [ 56%]
+services/orchestrator/tests/test_health.py .                             [ 56%]
+services/orchestrator/tests/test_runs.py ..                              [ 57%]
+services/orchestrator/tests/test_state_machine.py .........              [ 59%]
+services/scorer/tests/test_health.py .                                   [ 59%]
+services/scorer/tests/test_prompt.py .                                   [ 59%]
+services/scorer/tests/test_score.py ..........                           [ 62%]
+services/scouts/tests/test_health.py .                                   [ 62%]
+services/scouts/tests/test_no_internet.py .                              [ 62%]
+services/scouts/tests/test_scouts.py ...........                         [ 65%]
+services/store/tests/test_api.py .....                                   [ 67%]
+services/store/tests/test_cache.py ..                                    [ 67%]
+services/store/tests/test_health.py ...                                  [ 68%]
+services/store/tests/test_service.py .                                   [ 68%]
+services/tool-layer/tests/test_fetch.py ................................ [ 76%]
+.............                                                            [ 80%]
+services/tool-layer/tests/test_health.py ..                              [ 80%]
+services/tool-layer/tests/test_sanitiser.py ............................ [ 87%]
+........                                                                 [ 89%]
+services/validators/tests/test_features.py ....                          [ 91%]
+services/validators/tests/test_gate_inputs.py ....                       [ 92%]
+services/validators/tests/test_health.py .                               [ 92%]
+services/verdict/tests/test_engine.py ......................             [ 97%]
+services/verdict/tests/test_health.py .                                  [ 98%]
+services/verdict/tests/test_verdict.py .......                           [100%]
+
+=============================== warnings summary ===============================
+.venv/lib/python3.12/site-packages/fastapi/testclient.py:1
+  /home/pc/projects/SCD-Project/.venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+========== 389 passed, 1 skipped, 12 deselected, 1 warning in 26.37s ===========
+
+# exit_code: 0

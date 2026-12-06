@@ -10,6 +10,7 @@ from pydantic import BaseModel, Field
 class EvidenceItem(BaseModel):
     id: str
     text: str
+    source: str = "retrieved"
 
 
 class IdeaInput(BaseModel):

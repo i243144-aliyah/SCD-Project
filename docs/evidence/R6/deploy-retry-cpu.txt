@@ -1,0 +1,409 @@
+# command: timeout 10800 scripts/deploy.sh 01a3cae-dirty
+# timestamp: 2026-12-06T13:48:32Z
+# pwd: /home/pc/projects/SCD-Project
+
+#15 exporting layers done
+#15 exporting manifest sha256:2d4697fd9f469da6678565109a4a495321ce29791cd8e22b8d7b494fa8693083 done
+#15 exporting config sha256:b3a8cd13cef7cd51c5c999e11b4b15814f63945bc86db4482858d0de4d667a17 done
+#15 exporting attestation manifest sha256:74c52057d2fd353d6b0396e0b691b6570d3e82d1001b8a9f340811c2ebf1fcc9
+#15 exporting attestation manifest sha256:74c52057d2fd353d6b0396e0b691b6570d3e82d1001b8a9f340811c2ebf1fcc9 0.1s done
+#15 exporting manifest list sha256:41ff2188642bf8b20e4d10d82bdaebc58b46727d068d9f2944c245ce44f959bb 0.1s done
+#15 naming to docker.io/idea/gateway:01a3cae-dirty
+#15 naming to docker.io/idea/gateway:01a3cae-dirty done
+#15 unpacking to docker.io/idea/gateway:01a3cae-dirty 0.0s done
+#15 DONE 0.4s
+Built idea/gateway:01a3cae-dirty (log /tmp/build-gateway.log)
+#18 exporting layers 0.0s done
+#18 exporting manifest sha256:3ad79fd95b6e4369f2dd5135b1876ca4d13d6af427f1065a33c160b5fac994ed done
+#18 exporting config sha256:0e23386a4efdda5e9f944ad5c30f26cdbdcacd4810369e3bc980da8553ed647b 0.0s done
+#18 exporting attestation manifest sha256:bac11752eb83f5cb4a321fca24e7b56c181c9b091786d348fd4dd962a229851e
+#18 exporting attestation manifest sha256:bac11752eb83f5cb4a321fca24e7b56c181c9b091786d348fd4dd962a229851e 0.3s done
+#18 exporting manifest list sha256:194b7d80825628f9c75cc3c25491aab8dde3d26161a50a90e2a1efe2fb481b45
+#18 exporting manifest list sha256:194b7d80825628f9c75cc3c25491aab8dde3d26161a50a90e2a1efe2fb481b45 0.0s done
+#18 naming to docker.io/idea/store:01a3cae-dirty done
+#18 unpacking to docker.io/idea/store:01a3cae-dirty 0.0s done
+#18 DONE 0.6s
+Built idea/store:01a3cae-dirty (log /tmp/build-store.log)
+#15 exporting layers done
+#15 exporting manifest sha256:3c4431e0cc9fced86a351571542a91a298367acfa2835f0ac78c592148215dda done
+#15 exporting config sha256:6af89ba8ff1e6a9cb703067aaf6ee4547657ffb9b0272c42ce59a87c8b1d884a done
+#15 exporting attestation manifest sha256:56d33d620e9d5fe9f19374f8027e316afb1958180f9348542ef21fec7242893a
+#15 exporting attestation manifest sha256:56d33d620e9d5fe9f19374f8027e316afb1958180f9348542ef21fec7242893a 0.1s done
+#15 exporting manifest list sha256:c057f9923bdc6324141e925204f1b1f23986039274d728855c49f86b627d5ecf 0.1s done
+#15 naming to docker.io/idea/orchestrator:01a3cae-dirty
+#15 naming to docker.io/idea/orchestrator:01a3cae-dirty done
+#15 unpacking to docker.io/idea/orchestrator:01a3cae-dirty 0.0s done
+#15 DONE 0.4s
+Built idea/orchestrator:01a3cae-dirty (log /tmp/build-orchestrator.log)
+#15 exporting to image
+#15 exporting layers 0.0s done
+#15 exporting manifest sha256:b5447a00d0dd13d72433bd12a620132baab132f08ff78a10d074368996b0aa83 done
+#15 exporting config sha256:39ba19d3bb6a46c3e77d6ecd5be8b70b28583362bb091b84ef8b4a2ca0081ad7 done
+#15 exporting attestation manifest sha256:68447278edf4b3711fbe6832ddadb3e2804fd4a8666ad57501e2810d98660af3 0.1s done
+#15 exporting manifest list sha256:c00b65322e918b6d70194e4b628f6a66f886ce8fb4a0e1e2456e127506cc34bf
+#15 exporting manifest list sha256:c00b65322e918b6d70194e4b628f6a66f886ce8fb4a0e1e2456e127506cc34bf 0.1s done
+#15 naming to docker.io/idea/scouts:01a3cae-dirty done
+#15 unpacking to docker.io/idea/scouts:01a3cae-dirty 0.0s done
+#15 DONE 0.4s
+Built idea/scouts:01a3cae-dirty (log /tmp/build-scouts.log)
+#16 exporting manifest sha256:840c44270a3845f394014e8a2dc63721f9c98f6124bfa14e5d7cc3b61e24358b done
+#16 exporting config sha256:c348ead9399512617f2b9868c6e716ee8e56293e135fcdf1281d98f4b13006d0 done
+#16 exporting attestation manifest sha256:10f0289c841335b26ce77f042203d36963afb24349f55fd12e8f5f83d1eae97f
+#16 exporting attestation manifest sha256:10f0289c841335b26ce77f042203d36963afb24349f55fd12e8f5f83d1eae97f 0.1s done
+#16 exporting manifest list sha256:a27d4c0eb4e9dce42189758aa5fae4900cd65ee619daf261c2707cd9be954ed0
+#16 exporting manifest list sha256:a27d4c0eb4e9dce42189758aa5fae4900cd65ee619daf261c2707cd9be954ed0 0.2s done
+#16 naming to docker.io/idea/tool-layer:01a3cae-dirty
+#16 naming to docker.io/idea/tool-layer:01a3cae-dirty 0.0s done
+#16 unpacking to docker.io/idea/tool-layer:01a3cae-dirty 0.0s done
+#16 DONE 0.6s
+Built idea/tool-layer:01a3cae-dirty (log /tmp/build-tool-layer.log)
+#22 exporting layers 0.0s done
+#22 exporting manifest sha256:16cf5b3f6fa4a91fc638e670f51e79a0eeae321df0c900a3daa3657e1ac3a418 0.0s done
+#22 exporting config sha256:9dd6513b4708377a2153efc7ef6fb2c4ea4b57dd41bc2a96574abb29b91df6d0 done
+#22 exporting attestation manifest sha256:a4e4d345494cd4001316b7d09d5078551b4b0f5827d52b5dc3ba77628764f2cb
+#22 exporting attestation manifest sha256:a4e4d345494cd4001316b7d09d5078551b4b0f5827d52b5dc3ba77628764f2cb 0.1s done
+#22 exporting manifest list sha256:28727fef4d04640660b8ea7e625af6260524efae74e4f13c552d6bdd3bf8d815
+#22 exporting manifest list sha256:28727fef4d04640660b8ea7e625af6260524efae74e4f13c552d6bdd3bf8d815 0.0s done
+#22 naming to docker.io/idea/kb:01a3cae-dirty 0.0s done
+#22 unpacking to docker.io/idea/kb:01a3cae-dirty 0.0s done
+#22 DONE 0.4s
+Built idea/kb:01a3cae-dirty (log /tmp/build-kb.log)
+#15 exporting layers done
+#15 exporting manifest sha256:2af2fd1422888bc1cf5a1dc3c56f01f3411e34c31e636917545344f488cbc4e4 0.1s done
+#15 exporting config sha256:149f928828d1470bf4d6120477b6f9f05ebcd3dcedabb0d7dc973f6bf0ac0756 0.0s done
+#15 exporting attestation manifest sha256:2267ce5e632b0242771c7f17cbcf4456ac8d96fce289ba735a0bc8fb8cc1d921
+#15 exporting attestation manifest sha256:2267ce5e632b0242771c7f17cbcf4456ac8d96fce289ba735a0bc8fb8cc1d921 0.2s done
+#15 exporting manifest list sha256:7875e144abf12abf6421df2baa98d82df9af0bda861709580756d7d26f9aaaac
+#15 exporting manifest list sha256:7875e144abf12abf6421df2baa98d82df9af0bda861709580756d7d26f9aaaac 0.1s done
+#15 naming to docker.io/idea/analyst:01a3cae-dirty done
+#15 unpacking to docker.io/idea/analyst:01a3cae-dirty 0.0s done
+#15 DONE 0.6s
+Built idea/analyst:01a3cae-dirty (log /tmp/build-analyst.log)
+#15 exporting manifest sha256:2cf8ff85b69151f6aa38a7b2a12ed1b46583cfa82c71e04f21ca331faf270bb9 0.2s done
+#15 exporting config sha256:e5e46e91665c99800bdad91cabca096f368b5f578428f048a088c370ea36d6f3
+#15 exporting config sha256:e5e46e91665c99800bdad91cabca096f368b5f578428f048a088c370ea36d6f3 1.7s done
+#15 exporting attestation manifest sha256:f65568a1e66b2c373ffaae737736e1655aed27dfed263cf56ae6d53b819ae1be
+#15 exporting attestation manifest sha256:f65568a1e66b2c373ffaae737736e1655aed27dfed263cf56ae6d53b819ae1be 0.2s done
+#15 exporting manifest list sha256:6e99937c84d7dea357ada05b9d8d7a20a54a965e664552b115bb44313881cb43
+#15 exporting manifest list sha256:6e99937c84d7dea357ada05b9d8d7a20a54a965e664552b115bb44313881cb43 0.1s done
+#15 naming to docker.io/idea/ideation:01a3cae-dirty done
+#15 unpacking to docker.io/idea/ideation:01a3cae-dirty 0.1s done
+#15 DONE 4.4s
+Built idea/ideation:01a3cae-dirty (log /tmp/build-ideation.log)
+#15 exporting layers 0.5s done
+#15 exporting manifest sha256:b6136ba4c6eb7003d0da632dae1c3df7176e14261e610728642bb4bb817574ed 0.0s done
+#15 exporting config sha256:32f7047027950c325374775722bd8667cb1c79fe3a7d06637a535a02ce860b9a 0.1s done
+#15 exporting attestation manifest sha256:078120f57eddc763c3ee91b88b96d7f9efcb1a595dcc7b9a4f4362ad488f2246
+#15 exporting attestation manifest sha256:078120f57eddc763c3ee91b88b96d7f9efcb1a595dcc7b9a4f4362ad488f2246 0.6s done
+#15 exporting manifest list sha256:646fb42bc8a41c813edb4fc8e14047742c9975cca6e03d34e471b0e5f666c048
+#15 exporting manifest list sha256:646fb42bc8a41c813edb4fc8e14047742c9975cca6e03d34e471b0e5f666c048 0.1s done
+#15 naming to docker.io/idea/validators:01a3cae-dirty 0.0s done
+#15 unpacking to docker.io/idea/validators:01a3cae-dirty 0.1s done
+#15 DONE 1.5s
+Built idea/validators:01a3cae-dirty (log /tmp/build-validators.log)
+#15 exporting layers 0.5s done
+#15 exporting manifest sha256:ce68d623a012aa951cb4b4bc04c9603705253628f98327ba13b083a868e2d236 0.0s done
+#15 exporting config sha256:713d9de88e5ad7a662e09ccffef65315638d55d98e187e339ead9ebc94da9864 0.0s done
+#15 exporting attestation manifest sha256:e877c845d8075851534de4c166a1694e8a398c578cd935f48f5f5351792a7977
+#15 exporting attestation manifest sha256:e877c845d8075851534de4c166a1694e8a398c578cd935f48f5f5351792a7977 0.2s done
+#15 exporting manifest list sha256:fc12d262a15c42e00c006f74d618f2675ba66668a15ac93440ad095024b20641
+#15 exporting manifest list sha256:fc12d262a15c42e00c006f74d618f2675ba66668a15ac93440ad095024b20641 0.1s done
+#15 naming to docker.io/idea/scorer:01a3cae-dirty 0.0s done
+#15 unpacking to docker.io/idea/scorer:01a3cae-dirty 0.1s done
+#15 DONE 1.2s
+Built idea/scorer:01a3cae-dirty (log /tmp/build-scorer.log)
+#16 exporting layers 1.7s done
+#16 exporting manifest sha256:1c7f1a3d5c30c74a5e6ecc76e521f7f6e12b9e20ef05edafb2ea306f7e7edf2b 0.0s done
+#16 exporting config sha256:b3072d1e8feccbb0b21e2dd3afae8428675222d9327673b5bc8968a81be530f2 0.0s done
+#16 exporting attestation manifest sha256:98a9205a95aa09fa35fb40ed4b709d68c566a210af0ae71d04486b1296c73e82
+#16 exporting attestation manifest sha256:98a9205a95aa09fa35fb40ed4b709d68c566a210af0ae71d04486b1296c73e82 0.1s done
+#16 exporting manifest list sha256:640912ebeb7b0880108cf548f6bb761db64662f1eb2e85da8477dabdcac1a8eb 0.0s done
+#16 naming to docker.io/idea/verdict:01a3cae-dirty
+#16 naming to docker.io/idea/verdict:01a3cae-dirty 0.0s done
+#16 unpacking to docker.io/idea/verdict:01a3cae-dirty 0.1s done
+#16 DONE 2.2s
+Built idea/verdict:01a3cae-dirty (log /tmp/build-verdict.log)
+#15 exporting layers 0.5s done
+#15 exporting manifest sha256:0c92072b95c21d1957d0658b3a7e2b6903e926d387d4ba1fea30746c0c6ced87 0.1s done
+#15 exporting config sha256:11ca049b2bf6aead59e4c68e3905f0f425aa2e29dfc0af8f7197a500ae7643e3
+#15 exporting config sha256:11ca049b2bf6aead59e4c68e3905f0f425aa2e29dfc0af8f7197a500ae7643e3 0.0s done
+#15 exporting attestation manifest sha256:f64b2af1b39aecfcb50404b3ac964d9f8157aa943cbfa2f03a4e060430eed056 0.1s done
+#15 exporting manifest list sha256:7fac14996d264faa49e6092a36c9f922fe497b83c9848446bb11d90e6bbc2699
+#15 exporting manifest list sha256:7fac14996d264faa49e6092a36c9f922fe497b83c9848446bb11d90e6bbc2699 0.1s done
+#15 naming to docker.io/idea/critic:01a3cae-dirty done
+#15 unpacking to docker.io/idea/critic:01a3cae-dirty 0.1s done
+#15 DONE 1.1s
+Built idea/critic:01a3cae-dirty (log /tmp/build-critic.log)
+#15 exporting manifest sha256:82614648e0ddfaf717856fe696cadd96db3501768e6690f4697b7fad6faacd5e
+#15 exporting manifest sha256:82614648e0ddfaf717856fe696cadd96db3501768e6690f4697b7fad6faacd5e 0.0s done
+#15 exporting config sha256:3c3d35d4223ecf6719a648757383b4a95c6cec63f6271cdbc2dd84485741c69f 0.1s done
+#15 exporting attestation manifest sha256:1f5af95574060dd5a98fc8743c8a8028f3c7fabb274da02f393c9e39aaaa9454 0.1s done
+#15 exporting manifest list sha256:ecf5e27e4298008dcae337f672645dbafb7cc014958716fcb7b6d22930b07fbe
+#15 exporting manifest list sha256:ecf5e27e4298008dcae337f672645dbafb7cc014958716fcb7b6d22930b07fbe 0.0s done
+#15 naming to docker.io/idea/agentops:01a3cae-dirty 0.0s done
+#15 unpacking to docker.io/idea/agentops:01a3cae-dirty
+#15 unpacking to docker.io/idea/agentops:01a3cae-dirty 1.9s done
+#15 DONE 7.3s
+Built idea/agentops:01a3cae-dirty (log /tmp/build-agentops.log)
+#16 exporting manifest sha256:fb6164ab7e43b29fca59eff10f1df6cb6b2ea2de067d720f29c68ba65c6d44e6 0.2s done
+#16 exporting config sha256:bcba4f974e38c144ed87668ed8a34eb92ad87979ca611b8884aaf881f0bd5058
+#16 exporting config sha256:bcba4f974e38c144ed87668ed8a34eb92ad87979ca611b8884aaf881f0bd5058 0.1s done
+#16 exporting attestation manifest sha256:88d3c5cb51ab4bea2c023e1445c9d9574686e8a2a7b1111fc600b6948c02df4f 0.1s done
+#16 exporting manifest list sha256:1079439df2704cbfbc9f592a9cedfabb465675b1bb01a56666e775307671b0ed
+#16 exporting manifest list sha256:1079439df2704cbfbc9f592a9cedfabb465675b1bb01a56666e775307671b0ed 0.0s done
+#16 naming to docker.io/idea/ui:01a3cae-dirty done
+#16 unpacking to docker.io/idea/ui:01a3cae-dirty
+#16 unpacking to docker.io/idea/ui:01a3cae-dirty 0.2s done
+#16 DONE 1.8s
+Built idea/ui:01a3cae-dirty (log /tmp/build-ui.log)
+The push refers to repository [localhost:5000/idea/gateway]
+3e89c26f3684: Waiting
+55d50df38522: Waiting
+1159a78e645f: Waiting
+40748add9f4f: Waiting
+30cf67d7101c: Waiting
+e3e428093f5e: Waiting
+286d8c291daa: Waiting
+5c9b3794335c: Waiting
+6b9e8af4b299: Waiting
+40748add9f4f: Waiting
+30cf67d7101c: Waiting
+e3e428093f5e: Waiting
+286d8c291daa: Waiting
+5c9b3794335c: Waiting
+6b9e8af4b299: Waiting
+3e89c26f3684: Waiting
+55d50df38522: Waiting
+1159a78e645f: Waiting
+30cf67d7101c: Waiting
+e3e428093f5e: Waiting
+286d8c291daa: Waiting
+5c9b3794335c: Waiting
+6b9e8af4b299: Waiting
+3e89c26f3684: Waiting
+55d50df38522: Waiting
+1159a78e645f: Waiting
+40748add9f4f: Waiting
+30cf67d7101c: Waiting
+e3e428093f5e: Waiting
+286d8c291daa: Waiting
+5c9b3794335c: Waiting
+6b9e8af4b299: Waiting
+3e89c26f3684: Waiting
+55d50df38522: Waiting
+1159a78e645f: Waiting
+40748add9f4f: Waiting
+55d50df38522: Waiting
+1159a78e645f: Waiting
+40748add9f4f: Waiting
+30cf67d7101c: Waiting
+e3e428093f5e: Waiting
+286d8c291daa: Waiting
+5c9b3794335c: Waiting
+6b9e8af4b299: Waiting
+3e89c26f3684: Waiting
+
+... 18439 lines omitted ...
+
+888918404e76: Waiting
+bbc35ecd83b1: Waiting
+286d8c291daa: Waiting
+b0281015470a: Waiting
+40748add9f4f: Waiting
+30cf67d7101c: Waiting
+9787cb39537b: Waiting
+888918404e76: Waiting
+bbc35ecd83b1: Waiting
+286d8c291daa: Waiting
+17e569f37bf2: Waiting
+2c144ff0ec95: Waiting
+e3e428093f5e: Waiting
+c09b5b10a32e: Waiting
+5c9b3794335c: Waiting
+1159a78e645f: Waiting
+bbc35ecd83b1: Waiting
+286d8c291daa: Waiting
+17e569f37bf2: Waiting
+2c144ff0ec95: Waiting
+e3e428093f5e: Waiting
+c09b5b10a32e: Waiting
+5c9b3794335c: Waiting
+1159a78e645f: Waiting
+b0281015470a: Waiting
+40748add9f4f: Waiting
+30cf67d7101c: Waiting
+9787cb39537b: Waiting
+888918404e76: Waiting
+e3e428093f5e: Waiting
+c09b5b10a32e: Waiting
+5c9b3794335c: Waiting
+1159a78e645f: Waiting
+b0281015470a: Waiting
+40748add9f4f: Waiting
+30cf67d7101c: Waiting
+9787cb39537b: Waiting
+888918404e76: Waiting
+bbc35ecd83b1: Waiting
+286d8c291daa: Waiting
+17e569f37bf2: Waiting
+2c144ff0ec95: Waiting
+40748add9f4f: Waiting
+30cf67d7101c: Waiting
+9787cb39537b: Waiting
+888918404e76: Waiting
+bbc35ecd83b1: Waiting
+286d8c291daa: Waiting
+17e569f37bf2: Waiting
+2c144ff0ec95: Waiting
+e3e428093f5e: Waiting
+c09b5b10a32e: Waiting
+5c9b3794335c: Waiting
+1159a78e645f: Waiting
+b0281015470a: Waiting
+2c144ff0ec95: Waiting
+e3e428093f5e: Waiting
+c09b5b10a32e: Waiting
+5c9b3794335c: Waiting
+1159a78e645f: Waiting
+b0281015470a: Waiting
+40748add9f4f: Waiting
+30cf67d7101c: Waiting
+9787cb39537b: Waiting
+888918404e76: Waiting
+bbc35ecd83b1: Waiting
+286d8c291daa: Waiting
+17e569f37bf2: Waiting
+bbc35ecd83b1: Waiting
+286d8c291daa: Waiting
+17e569f37bf2: Waiting
+2c144ff0ec95: Waiting
+e3e428093f5e: Waiting
+c09b5b10a32e: Waiting
+5c9b3794335c: Waiting
+1159a78e645f: Waiting
+b0281015470a: Waiting
+40748add9f4f: Waiting
+30cf67d7101c: Waiting
+9787cb39537b: Waiting
+888918404e76: Waiting
+b0281015470a: Waiting
+40748add9f4f: Waiting
+30cf67d7101c: Waiting
+9787cb39537b: Waiting
+888918404e76: Waiting
+bbc35ecd83b1: Waiting
+286d8c291daa: Waiting
+17e569f37bf2: Waiting
+2c144ff0ec95: Waiting
+e3e428093f5e: Waiting
+c09b5b10a32e: Waiting
+5c9b3794335c: Waiting
+1159a78e645f: Waiting
+888918404e76: Waiting
+bbc35ecd83b1: Waiting
+286d8c291daa: Waiting
+17e569f37bf2: Waiting
+2c144ff0ec95: Waiting
+e3e428093f5e: Waiting
+c09b5b10a32e: Waiting
+5c9b3794335c: Waiting
+1159a78e645f: Waiting
+b0281015470a: Waiting
+40748add9f4f: Waiting
+30cf67d7101c: Waiting
+9787cb39537b: Waiting
+c09b5b10a32e: Waiting
+5c9b3794335c: Waiting
+1159a78e645f: Waiting
+b0281015470a: Waiting
+40748add9f4f: Waiting
+30cf67d7101c: Waiting
+9787cb39537b: Waiting
+888918404e76: Waiting
+bbc35ecd83b1: Waiting
+286d8c291daa: Waiting
+17e569f37bf2: Waiting
+2c144ff0ec95: Waiting
+e3e428093f5e: Waiting
+b0281015470a: Waiting
+40748add9f4f: Waiting
+30cf67d7101c: Waiting
+9787cb39537b: Waiting
+888918404e76: Waiting
+bbc35ecd83b1: Waiting
+286d8c291daa: Waiting
+17e569f37bf2: Waiting
+2c144ff0ec95: Waiting
+e3e428093f5e: Waiting
+c09b5b10a32e: Waiting
+5c9b3794335c: Waiting
+1159a78e645f: Waiting
+e3e428093f5e: Waiting
+c09b5b10a32e: Waiting
+5c9b3794335c: Waiting
+1159a78e645f: Waiting
+b0281015470a: Waiting
+40748add9f4f: Waiting
+30cf67d7101c: Waiting
+9787cb39537b: Waiting
+888918404e76: Waiting
+bbc35ecd83b1: Waiting
+286d8c291daa: Waiting
+17e569f37bf2: Waiting
+2c144ff0ec95: Waiting
+40748add9f4f: Waiting
+30cf67d7101c: Waiting
+9787cb39537b: Waiting
+888918404e76: Waiting
+bbc35ecd83b1: Waiting
+286d8c291daa: Waiting
+17e569f37bf2: Waiting
+2c144ff0ec95: Waiting
+e3e428093f5e: Waiting
+c09b5b10a32e: Waiting
+5c9b3794335c: Waiting
+1159a78e645f: Waiting
+b0281015470a: Waiting
+e3e428093f5e: Waiting
+c09b5b10a32e: Waiting
+5c9b3794335c: Waiting
+1159a78e645f: Waiting
+b0281015470a: Waiting
+40748add9f4f: Waiting
+30cf67d7101c: Waiting
+9787cb39537b: Waiting
+888918404e76: Waiting
+bbc35ecd83b1: Waiting
+286d8c291daa: Waiting
+17e569f37bf2: Waiting
+2c144ff0ec95: Waiting
+30cf67d7101c: Waiting
+9787cb39537b: Waiting
+888918404e76: Waiting
+bbc35ecd83b1: Waiting
+286d8c291daa: Waiting
+17e569f37bf2: Waiting
+2c144ff0ec95: Waiting
+e3e428093f5e: Waiting
+c09b5b10a32e: Waiting
+5c9b3794335c: Waiting
+1159a78e645f: Waiting
+b0281015470a: Waiting
+40748add9f4f: Waiting
+bbc35ecd83b1: Waiting
+286d8c291daa: Waiting
+17e569f37bf2: Waiting
+2c144ff0ec95: Waiting
+e3e428093f5e: Waiting
+c09b5b10a32e: Waiting
+5c9b3794335c: Waiting
+1159a78e645f: Waiting
+b0281015470a: Waiting
+40748add9f4f: Waiting
+30cf67d7101c: Waiting
+9787cb39537b: Waiting
+888918404e76: Waiting
+failed to do request: Head "https://localhost:5000/v2/idea/kb/blobs/sha256:08c4c34f92805d5b5b1eb90679f978e4e0978c7f35eb25c788f3026409d961c8": dial tcp [::1]:5000: i/o timeout
+Registry push failed. Loading localhost:5000/idea/kb:01a3cae-dirty directly into minikube.
+
+# exit_code: 124

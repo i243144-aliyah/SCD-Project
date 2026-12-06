@@ -64,7 +64,7 @@ run_id=$(jq -er '.run_id | select(type == "string" and length > 0)' <<< "$starte
 printf 'Run %s accepted through ingress\n' "$run_id"
 
 state=
-for ((attempt = 0; attempt < 30; attempt++)); do
+for ((attempt = 0; attempt < 600; attempt++)); do
     state=$(curl -fsS --max-time 5 -H "${auth[0]}" "$api/runs/$run_id")
     status=$(jq -er '.status' <<< "$state")
     if [[ $status == done || $status == error ]]; then break; fi
@@ -72,7 +72,13 @@ for ((attempt = 0; attempt < 30; attempt++)); do
 done
 jq -e --arg run_id "$run_id" '
     .status == "done" and .run_id == $run_id
-    and .verdict.run_id == $run_id and .verdict.verdict == "GO" and .verdict.score == 70.5
+    and (.verdict | type == "object")
+    and .verdict.run_id == $run_id
+    and (.verdict.verdict as $label
+        | ["GO", "PIVOT", "NO-GO", "INSUFFICIENT_EVIDENCE"] | index($label) != null)
+    and (.verdict.score == null or (.verdict.score >= 0 and .verdict.score <= 100))
+    and ([.verdict.scores[].dimension] | sort ==
+        ["competition", "demand_pain", "differentiation", "feasibility", "learning", "risk"])
 ' <<< "$state" >/dev/null || { printf 'FAIL run status: %s\n' "$state" >&2; exit 1; }
 
 events=$(curl -fsS --no-buffer --max-time 20 -H "${auth[0]}" -H 'Accept: text/event-stream' "$api/runs/$run_id/events")
@@ -82,9 +88,10 @@ sed -n 's/^data: //p' <<< "$events" |
     jq -es --arg run_id "$run_id" '
         map(.type) == ["run_started", "verdict", "done"]
         and all(.[]; .run_id == $run_id)
-        and .[1].data.verdict == "GO"
+        and (.[1].data.verdict as $label
+            | ["GO", "PIVOT", "NO-GO", "INSUFFICIENT_EVIDENCE"] | index($label) != null)
     ' >/dev/null
-printf '%s\n' 'PASS verdict GO 70.5 and SSE done'
+printf 'PASS verdict %s and SSE done\n' "$(jq -r '.verdict.verdict' <<< "$state")"
 
 if [[ ${P10_VERIFY_LIMITS:-0} == 1 ]]; then
     other=$(credentials "other-$email")

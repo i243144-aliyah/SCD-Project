@@ -1,0 +1,7 @@
+# command: .venv/bin/python -m jobs.finetune.finalize_dataset --dry-run
+# timestamp: 2026-12-06T12:54:01Z
+# pwd: /home/pc/projects/SCD-Project
+
+No real drafts found at /home/pc/projects/SCD-Project/data/finetune/drafts_real.jsonl
+
+# exit_code: 1

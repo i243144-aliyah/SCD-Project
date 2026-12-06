@@ -1,0 +1,17 @@
+# command: timeout 90 docker push host.docker.internal:5000/idea/gateway:01a3cae-dirty
+# timestamp: 2026-12-06T14:12:38Z
+# pwd: /home/pc/projects/SCD-Project
+
+The push refers to repository [host.docker.internal:5000/idea/gateway]
+286d8c291daa: Waiting
+1159a78e645f: Waiting
+6b9e8af4b299: Waiting
+30cf67d7101c: Waiting
+40748add9f4f: Waiting
+3e89c26f3684: Waiting
+55d50df38522: Waiting
+e3e428093f5e: Waiting
+5c9b3794335c: Waiting
+failed to do request: Head "https://host.docker.internal:5000/v2/idea/gateway/blobs/sha256:30cf67d7101c07c55eef20970bc403fbde5f8600c2c4c38b4881a2da4fffb0b6": http: server gave HTTP response to HTTPS client
+
+# exit_code: 1

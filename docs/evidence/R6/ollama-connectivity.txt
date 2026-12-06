@@ -1,0 +1,7 @@
+# command: kubectl --context idea-validator -n idea-validator exec deploy/scorer -- python -c import json, urllib.request; data=json.load(urllib.request.urlopen("http://ollama-host:11434/api/tags", timeout=8)); print("reachable models:", ", ".join(sorted(item["name"] for item in data["models"])))
+# timestamp: 2026-12-06T16:36:28Z
+# pwd: /home/pc/projects/SCD-Project
+
+reachable models: llama3.2:3b, nomic-embed-text:v1.5, qwen2.5:3b, qwen2.5:3b-instruct, qwen2.5:7b, qwen2.5:7b-instruct
+
+# exit_code: 0

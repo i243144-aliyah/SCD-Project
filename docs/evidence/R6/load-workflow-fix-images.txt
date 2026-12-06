@@ -1,0 +1,8 @@
+# command: scripts/push_images.sh --load idea/orchestrator:r7-p29-fix1 idea/validators:r7-p29-fix1
+# timestamp: 2026-12-06T17:48:07Z
+# pwd: /home/pc/projects/SCD-Project
+
+Loaded localhost:5000/idea/orchestrator:r7-p29-fix1. Use imagePullPolicy: IfNotPresent.
+Loaded localhost:5000/idea/validators:r7-p29-fix1. Use imagePullPolicy: IfNotPresent.
+
+# exit_code: 0

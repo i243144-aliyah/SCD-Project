@@ -7,17 +7,24 @@ both an egress rule for the caller and an ingress rule for the callee.
 
 ## Service allow matrix
 
-| Caller | Allowed namespace targets | Reason |
+| Workload | Allowed peers and direction | Reason |
 |---|---|---|
-| gateway | store, orchestrator, critic, agentops on TCP 8000 and redis on TCP 6379 | Public API, optional input guard, traces, rate limits and SSE |
-| orchestrator | store, verdict, agentops on TCP 8000 and redis on TCP 6379 | Persist runs, evaluate verdicts, trace and publish events |
-| scouts | tool-layer on TCP 8000 | Fetch through M5 |
-| tool-layer | agentops and kb on TCP 8000 and redis on TCP 6379 | Trace calls, look up existing card sources, and enforce cache, budgets and rate limits |
-| store | postgres on TCP 5432 and redis on TCP 6379 | Store repositories, Alembic init container, readiness and cache |
-| kb | postgres on TCP 5432 | Knowledge base readiness |
-| verdict | agentops on TCP 8000 | Verdict traces |
-| agentops | postgres on TCP 5432 | AgentOps readiness |
-| analyst, ideation, validators, scorer, critic, ui, postgres, redis | No in-namespace application destinations | Current pods need DNS and their stated exceptions only |
+| gateway | Outbound to store, orchestrator, critic, agentops (TCP 8000) and redis (TCP 6379) | Public API, optional input guard, traces, rate limits and SSE |
+| orchestrator | Outbound to store, verdict, agentops, analyst, critic, ideation, kb, validators, itself (TCP 8000) and redis (TCP 6379) | Run orchestration, discovery, validation, traces and events |
+| scouts | Outbound to tool-layer (TCP 8000) | Fetch through M5 |
+| tool-layer | Outbound to agentops and kb (TCP 8000) and redis (TCP 6379) | Trace calls, look up existing card sources, and enforce cache, budgets and rate limits |
+| store | Outbound to postgres (TCP 5432) and redis (TCP 6379); inbound from gateway and orchestrator (TCP 8000) | Persist application data, migrations, readiness and cache |
+| kb | Outbound to postgres (TCP 5432); inbound from tool-layer, critic, ideation, orchestrator and validators (TCP 8000) | Knowledge base storage and search |
+| analyst | Outbound to postgres (TCP 5432); inbound from orchestrator and validators (TCP 8000) | Niche queries and readiness |
+| critic | Outbound to agentops and kb (TCP 8000); inbound from gateway and orchestrator (TCP 8000) | Input checks, evidence checks and LLM traces |
+| ideation | Outbound to agentops and kb (TCP 8000); inbound from orchestrator (TCP 8000) | Generate ideas, retrieve neighbors and emit LLM traces |
+| validators | Outbound to agentops, analyst, kb and scorer (TCP 8000); inbound from orchestrator (TCP 8000) | Build features, score ideas and emit LLM traces |
+| scorer | Outbound to agentops (TCP 8000); inbound from validators (TCP 8000) | Score requests and LLM traces |
+| verdict | Outbound to agentops (TCP 8000); inbound from orchestrator (TCP 8000) | Verdict traces |
+| agentops | Outbound to postgres (TCP 5432); inbound from gateway, orchestrator, tool-layer, verdict, critic, ideation, validators and scorer (TCP 8000) | Store traces and run summaries |
+| postgres | Inbound from store, kb, analyst and agentops (TCP 5432) | Application database |
+| redis | Inbound from gateway, orchestrator, store and tool-layer (TCP 6379) | Rate limits, run events and caches |
+| ui | No in-namespace application destinations | Static UI; ingress-nginx is its only application ingress |
 
 Only `tool-layer` carries `egress-internet=true`. Its public IPv4 rule allows
 TCP 443 and excludes RFC 1918, loopback and link-local ranges.

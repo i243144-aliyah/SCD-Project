@@ -1,0 +1,28 @@
+# command: env IMAGE_TAG=01a3cae-dirty scripts/build_images.sh analyst kb
+# timestamp: 2026-12-06T14:31:54Z
+# pwd: /home/pc/projects/SCD-Project
+
+#15 exporting layers 84.0s done
+#15 exporting manifest sha256:353f8d17a99bac02ab4c4a966b809d4254b860451f6a0d358ec5b27d32967da0 0.0s done
+#15 exporting config sha256:9a5a2c5d402619f6a30b7247a6c5e600ff56907bc143867cc602c336cef9f51c 0.0s done
+#15 exporting attestation manifest sha256:3e049a65de538e58277682a6676ab8e26cda92c02ceba2ffee738cbcd85fe3dd 0.1s done
+#15 exporting manifest list sha256:e92f923a9198e1d95c796d5139f147b41da7f754cb60b14d9f8a181a7cd93310
+#15 exporting manifest list sha256:e92f923a9198e1d95c796d5139f147b41da7f754cb60b14d9f8a181a7cd93310 0.0s done
+#15 naming to docker.io/idea/analyst:01a3cae-dirty done
+#15 unpacking to docker.io/idea/analyst:01a3cae-dirty
+#15 unpacking to docker.io/idea/analyst:01a3cae-dirty 31.6s done
+#15 DONE 115.9s
+Built idea/analyst:01a3cae-dirty (log /tmp/build-analyst.log)
+#22 exporting config sha256:4763430286b7fa8005622f19940eae2e21533d9ddeeffd56dc75747c4dc1a189
+#22 exporting config sha256:4763430286b7fa8005622f19940eae2e21533d9ddeeffd56dc75747c4dc1a189 0.1s done
+#22 exporting attestation manifest sha256:611961b534c30ff7ecdfa50aac21e0f82bade8f103ec50f45fcb5f31a27d79fe
+#22 exporting attestation manifest sha256:611961b534c30ff7ecdfa50aac21e0f82bade8f103ec50f45fcb5f31a27d79fe 0.2s done
+#22 exporting manifest list sha256:4e5ab604939e5d904c187a88624d5bc2a9eac6d19f59d7f48d1f666937ba625d
+#22 exporting manifest list sha256:4e5ab604939e5d904c187a88624d5bc2a9eac6d19f59d7f48d1f666937ba625d 0.1s done
+#22 naming to docker.io/idea/kb:01a3cae-dirty done
+#22 unpacking to docker.io/idea/kb:01a3cae-dirty
+#22 unpacking to docker.io/idea/kb:01a3cae-dirty 0.2s done
+#22 DONE 1.3s
+Built idea/kb:01a3cae-dirty (log /tmp/build-kb.log)
+
+# exit_code: 0

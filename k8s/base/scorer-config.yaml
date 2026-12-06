@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: scorer-config
+data:
+  SCORER_BACKEND: ollama_base
+  SCORER_MODEL_PATH: /models/scorer.gguf
