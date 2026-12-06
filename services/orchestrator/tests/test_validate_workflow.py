@@ -1,4 +1,5 @@
 import json
+from typing import Any, cast
 from uuid import UUID
 
 import httpx
@@ -20,7 +21,7 @@ async def test_verdict_uses_valid_idea_reference(persisted: bool) -> None:
     verdict_route = respx.post("http://verdict.test/verdict").respond(
         200, json={"verdict": "GO"},
     )
-    settings = Settings(
+    settings = cast(Any, Settings)(
         _env_file=None,
         validators_url="http://validators.test",
         verdict_url="http://verdict.test",
@@ -47,7 +48,7 @@ async def test_verdict_uses_valid_idea_reference(persisted: bool) -> None:
 @respx.mock
 async def test_scoring_http_error_fails_workflow() -> None:
     respx.post("http://validators.test/scorers/all/run").respond(503)
-    settings = Settings(_env_file=None, validators_url="http://validators.test")
+    settings = cast(Any, Settings)(_env_file=None, validators_url="http://validators.test")
 
     async with httpx.AsyncClient() as http:
         workflow = ValidateWorkflow(
@@ -66,7 +67,7 @@ async def test_scoring_http_error_fails_workflow() -> None:
 async def test_verdict_http_error_fails_workflow() -> None:
     respx.post("http://validators.test/gate_inputs").respond(200, json={})
     respx.post("http://verdict.test/verdict").respond(422)
-    settings = Settings(
+    settings = cast(Any, Settings)(
         _env_file=None,
         validators_url="http://validators.test",
         verdict_url="http://verdict.test",

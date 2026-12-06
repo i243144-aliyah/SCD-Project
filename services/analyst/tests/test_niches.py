@@ -4,10 +4,12 @@ import builtins
 import sys
 from math import sqrt
 from types import ModuleType
-from typing import Any
+from typing import Any, cast
 
 import pytest
+from fastapi.routing import APIRoute
 from ideacommon.config import Settings
+from pydantic import SecretStr
 
 from services.analyst.src.routes import niches
 from services.analyst.src.schemas import ClassifyRequest
@@ -30,8 +32,11 @@ async def test_empty_classification_skips_embedding_dependencies(
     monkeypatch.setattr(builtins, "__import__", guarded_import)
     monkeypatch.setattr(niches, "list_niches", list_niches)
 
-    router = niches.make_router(Settings(database_url="postgresql://test"))
-    endpoint = next(route.endpoint for route in router.routes if route.path == "/niches/classify")
+    router = niches.make_router(Settings(database_url=SecretStr("postgresql://test")))
+    endpoint = next(
+        route.endpoint for route in router.routes
+        if isinstance(route, APIRoute) and route.path == "/niches/classify"
+    )
     response = await endpoint(ClassifyRequest(text="An app for developers"))
 
     assert response.niche_id is None
@@ -58,21 +63,24 @@ async def test_classification_returns_niche_trend(
     def norm(vector: list[float]) -> float:
         return sqrt(sum(value * value for value in vector))
 
-    numpy = ModuleType("numpy")
+    numpy = cast(Any, ModuleType("numpy"))
     numpy.dot = dot
     numpy.linalg = ModuleType("numpy.linalg")
     numpy.linalg.norm = norm
     numpy.argmax = lambda values: max(range(len(values)), key=values.__getitem__)
 
-    sentence_transformers = ModuleType("sentence_transformers")
+    sentence_transformers = cast(Any, ModuleType("sentence_transformers"))
     sentence_transformers.SentenceTransformer = FakeSentenceTransformer
     monkeypatch.setitem(sys.modules, "numpy", numpy)
     monkeypatch.setitem(sys.modules, "numpy.linalg", numpy.linalg)
     monkeypatch.setitem(sys.modules, "sentence_transformers", sentence_transformers)
     monkeypatch.setattr(niches, "list_niches", list_niches)
 
-    router = niches.make_router(Settings(database_url="postgresql://test"))
-    endpoint = next(route.endpoint for route in router.routes if route.path == "/niches/classify")
+    router = niches.make_router(Settings(database_url=SecretStr("postgresql://test")))
+    endpoint = next(
+        route.endpoint for route in router.routes
+        if isinstance(route, APIRoute) and route.path == "/niches/classify"
+    )
     response = await endpoint(ClassifyRequest(text="An app for developers"))
 
     assert response.niche_name == "Developer Tools"

@@ -1,0 +1,8 @@
+# command: env PYTHONPATH=.:libs/ideacommon timeout 30 .venv/bin/python -m pytest jobs/finetune/tests/test_evaluate.py services/analyst/tests/test_niches.py services/analyst/tests/test_gaps.py services/orchestrator/tests/test_validate_workflow.py -q
+# timestamp: 2026-12-06T18:55:23Z
+# pwd: /home/pc/projects/SCD-Project
+
+................                                                         [100%]
+16 passed, 1 skipped in 1.11s
+
+# exit_code: 0

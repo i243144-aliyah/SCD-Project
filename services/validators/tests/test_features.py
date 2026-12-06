@@ -7,7 +7,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 from services.validators.src.main import create_app
-from services.validators.src.schemas import FeaturesRequest
+from services.validators.src.schemas import FeaturesRequest, IdeaInput, ProfileInput
 from services.validators.src.services.features import compute_features
 
 
@@ -106,8 +106,8 @@ async def test_analyst_classification_maps_niche_and_trend() -> None:
         )
 
     request = FeaturesRequest(
-        idea={"title": "Project", "text": "An app for developers"},
-        profile={"skills": [], "hours_per_week": 10, "weeks_available": 10},
+        idea=IdeaInput(title="Project", text="An app for developers"),
+        profile=ProfileInput(skills=[], hours_per_week=10, weeks_available=10),
     )
     async with httpx.AsyncClient(transport=httpx.MockTransport(handler)) as http:
         result = await compute_features(request, None, "http://analyst", http)

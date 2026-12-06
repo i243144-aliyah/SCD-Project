@@ -4,9 +4,9 @@ from typing import Any
 
 import pytest
 
-numpy = pytest.importorskip("numpy")
-
 from services.analyst.src.services.gaps import detect_gaps
+
+pytest.importorskip("numpy")
 
 
 def _make_embedding(values: list[float]) -> str:

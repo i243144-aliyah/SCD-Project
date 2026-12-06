@@ -1,3 +1,4 @@
+from typing import Any, cast
 from uuid import UUID
 
 import httpx
@@ -39,8 +40,8 @@ async def test_run_lifecycle_and_sse_replay(mismatched: bool) -> None:
 
     upstream = respx.post("http://verdict.test/verdict").mock(side_effect=evaluate)
     trace = respx.post("http://agentops.test/trace").respond(204)
-    settings = Settings(
-        _env_file=None,  # type: ignore[call-arg]
+    settings = cast(Any, Settings)(
+        _env_file=None,
         verdict_url="http://verdict.test", agentops_url="http://agentops.test",
     )
     repository = MemoryEvents()
@@ -86,7 +87,7 @@ async def test_run_lifecycle_and_sse_replay(mismatched: bool) -> None:
 async def test_failed_validation_is_not_reported_as_done() -> None:
     respx.post("http://validators.test/features").respond(200, json={})
     respx.post("http://validators.test/scorers/all/run").respond(503)
-    settings = Settings(
+    settings = cast(Any, Settings)(
         _env_file=None,
         validators_url="http://validators.test",
         verdict_url="http://verdict.test",
