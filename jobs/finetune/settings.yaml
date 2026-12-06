@@ -28,7 +28,7 @@ training:
   lr_scheduler_type: "cosine"
   warmup_ratio: 0.03
   weight_decay: 0.01
-  bf16: true
+  fp16: true
   eval_steps_per_epoch: 1
   save_strategy: "epoch"
   train_on_assistant_only: true
